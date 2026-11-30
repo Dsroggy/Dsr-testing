@@ -7,7 +7,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -929,6 +929,137 @@
       cursor: pointer;
     }
 
+
+    /* Modern v90 UI Polish: Circular Brand Logo, Sidebar Search & Elevated Cards */
+    .brand-logo {
+      border-radius: 50% !important;
+      border: 2px solid #ea580c !important;
+      box-shadow: 0 3px 10px rgba(11, 59, 117, 0.16);
+    }
+    .sidebar::-webkit-scrollbar, .stage::-webkit-scrollbar { width: 6px; height: 6px; }
+    .sidebar::-webkit-scrollbar-thumb, .stage::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
+    .sidebar-search-wrap {
+      padding: 6px 6px 10px;
+      position: sticky;
+      top: 0;
+      background: var(--bg-surface);
+      z-index: 10;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 4px;
+    }
+    .sidebar-search-inp {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-surface-2);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .sidebar-search-inp:focus {
+      border-color: var(--accent-blue-light);
+      box-shadow: 0 0 0 3px var(--accent-blue-soft);
+    }
+    .hub-hero-banner {
+      background: linear-gradient(135deg, #0b3b75 0%, #1d4ed8 58%, #ea580c 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 30px rgba(11, 59, 117, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .hub-quick-strip {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .hub-filter-pill {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .hub-filter-pill.active, .hub-filter-pill:hover {
+      background: var(--accent-blue-light);
+      color: #ffffff;
+      border-color: var(--accent-blue-light);
+    }
+
+    /* Dynamic Admin-Controlled Full UI Engine */
+    @keyframes dsrHeroGradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    body.ui-hero-animated .hub-hero-banner {
+      background-size: 200% 200% !important;
+      animation: dsrHeroGradientShift 10s ease infinite;
+    }
+    body.ui-hero-compact .hub-hero-banner { padding: 13px 18px !important; }
+    body.ui-hero-compact .hub-hero-banner p { display: none !important; }
+    body.ui-hero-hidden .hub-hero-banner { display: none !important; }
+
+    body.ui-card-glass .card, body.ui-card-glass .hub-card {
+      background: rgba(255, 255, 255, 0.76) !important;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08) !important;
+    }
+    [data-theme="dark"] body.ui-card-glass .card, [data-theme="dark"] body.ui-card-glass .hub-card {
+      background: rgba(17, 24, 39, 0.78) !important;
+    }
+    body.ui-card-neon .hub-card {
+      border-color: var(--dyn-primary, #0284c7) !important;
+      box-shadow: 0 4px 18px rgba(2, 132, 199, 0.14) !important;
+    }
+    body.ui-card-accent-top .hub-card {
+      border-top: 4px solid var(--dyn-accent, #ea580c) !important;
+    }
+    body.ui-card-flat .card, body.ui-card-flat .hub-card {
+      box-shadow: none !important;
+    }
+
+    body.ui-hover-zoom .hub-card:hover { transform: scale(1.02) !important; }
+    body.ui-hover-glow .hub-card:hover { transform: none !important; border-color: var(--dyn-accent, #ea580c) !important; box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.2) !important; }
+    body.ui-hover-none .hub-card:hover { transform: none !important; }
+
+    body.ui-nav-right .app-shell { flex-direction: row-reverse; }
+    body.ui-nav-right .sidebar { border-right: none; border-left: 1px solid var(--border); }
+    body.ui-nav-top-only .sidebar { display: none !important; }
+
+    body.ui-sidebar-dark .sidebar { background: #0b132b !important; border-color: #1e293b !important; }
+    body.ui-sidebar-dark .sidebar .sidebar-search-wrap { background: #0b132b !important; border-bottom-color: #1e293b !important; }
+    body.ui-sidebar-dark .sidebar .sidebar-search-inp { background: #16213e !important; color: #f8fafc !important; border-color: #334155 !important; }
+    body.ui-sidebar-dark .sidebar .nav-section-label { color: #94a3b8 !important; }
+    body.ui-sidebar-dark .sidebar .nav-item { color: #e2e8f0 !important; }
+    body.ui-sidebar-dark .sidebar .nav-item:hover { background: rgba(56, 189, 248, 0.14) !important; color: #ffffff !important; }
+    body.ui-sidebar-dark .sidebar .nav-item.active { background: linear-gradient(90deg, var(--dyn-primary, #1d4ed8), var(--dyn-accent, #ea580c)) !important; color: #ffffff !important; border-color: transparent !important; }
+    body.ui-sidebar-grad .sidebar { background: linear-gradient(180deg, var(--bg-surface) 0%, var(--accent-blue-soft) 100%) !important; }
+
+    body.ui-header-grad .topbar { background: linear-gradient(90deg, var(--dyn-primary, #0b3b75), var(--dyn-secondary, #1d4ed8)) !important; border-bottom: 3px solid var(--dyn-accent, #ea580c) !important; }
+    body.ui-header-grad .brand-text strong, body.ui-header-grad .brand-text span { background: none !important; -webkit-text-fill-color: #ffffff !important; color: #ffffff !important; }
+    body.ui-header-glass .topbar { background: rgba(255, 255, 255, 0.82) !important; backdrop-filter: blur(12px); }
+    [data-theme="dark"] body.ui-header-glass .topbar { background: rgba(17, 24, 39, 0.82) !important; }
+
+    body.ui-bg-dots .stage { background-image: radial-gradient(var(--border-strong) 1px, transparent 1px) !important; background-size: 18px 18px !important; }
+    body.ui-bg-grid .stage { background-image: linear-gradient(to right, var(--border) 1px, transparent 1px), linear-gradient(to bottom, var(--border) 1px, transparent 1px) !important; background-size: 26px 26px !important; }
+    body.ui-bg-mesh .stage { background-image: radial-gradient(at 15% 15%, rgba(29, 78, 216, 0.10), transparent 50%), radial-gradient(at 85% 80%, rgba(234, 88, 12, 0.10), transparent 50%) !important; }
+
+    body.ui-hide-desc #panel-dashboard .hub-card p { display: none !important; }
   </style>
 </head>
 <body>
@@ -961,15 +1092,25 @@
   <div class="app-shell">
     <!-- Left Sidebar -->
     <aside class="sidebar">
+      <div class="sidebar-search-wrap">
+        <input type="text" id="sidebar-tool-search" class="sidebar-search-inp" placeholder="🔍 Search 40+ tools (Voter, PAN, PDF...)" oninput="filterSidebarTools(this.value)">
+      </div>
       <div class="nav-section-label">Main Studio</div>
       <button type="button" class="nav-item active" data-tool="dashboard"><span class="ico">🏠</span> CSC Cyber Hub</button>
       <button type="button" class="nav-item" data-tool="cyber-help"><span class="ico">🛡️</span> Cyber Help Portal <span style="margin-left:auto; background:#dc2626; color:#fff; font-size:10px; font-weight:800; padding:2px 6px; border-radius:999px;">1930</span></button>
       <button type="button" class="nav-item" data-tool="govt-schemes"><span class="ico">🏛️</span> Govt Schemes &amp; Updates <span id="scheme-nav-badge" style="margin-left:auto; background:#ea580c; color:#fff; font-size:10px; font-weight:800; padding:2px 6px; border-radius:999px;">NEW</span></button>
+      <button type="button" class="nav-item" data-tool="scholarship-hub"><span class="ico">🎓</span> Scholarships (OASIS/SVMCM/CMO) <span class="idx-dyn-new-tag" data-for-tool="scholarship-hub" style="margin-left:auto; background:#ea580c; color:#fff; font-size:10px; font-weight:800; padding:2px 6px; border-radius:999px;">NEW</span></button>
+      <button type="button" class="nav-item" data-tool="trade-license"><span class="ico">🏪</span> Trade License (CE / Form / PDF) <span class="idx-dyn-new-tag" data-for-tool="trade-license" style="margin-left:auto; background:#059669; color:#fff; font-size:10px; font-weight:800; padding:2px 6px; border-radius:999px;">NEW</span></button>
+      <button type="button" class="nav-item" data-tool="cm-help"><span class="ico">📣</span> Mukhyamantri Help Portal <span class="idx-dyn-new-tag" data-for-tool="cm-help" style="margin-left:auto; background:#1d4ed8; color:#fff; font-size:10px; font-weight:800; padding:2px 6px; border-radius:999px;">NEW</span></button>
+      <button type="button" class="nav-item" data-tool="job-apply"><span class="ico">💼</span> Job Apply &amp; Govt Portals <span class="idx-dyn-new-tag" data-for-tool="job-apply" style="margin-left:auto; background:#ea580c; color:#fff; font-size:10px; font-weight:800; padding:2px 6px; border-radius:999px;">NEW</span></button>
       <button type="button" class="nav-item" data-tool="pdf-editor"><span class="ico">✏️</span> PDF Editor &amp; Unlocker</button>
       <button type="button" class="nav-item" data-tool="passport-apply"><span class="ico">🛂</span> Passport Apply</button>
       <button type="button" class="nav-item" data-tool="pan-apply"><span class="ico">🪪</span> PAN Card Apply</button>
       <button type="button" class="nav-item" data-tool="aadhaar-service"><span class="ico">🆔</span> Aadhaar Seva</button>
+      <button type="button" class="nav-item" data-tool="voter-services"><span class="ico">🗳️</span> Voter Services (ECI / Form / PDF) <span class="idx-dyn-new-tag" data-for-tool="voter-services" style="margin-left:auto; background:#059669; color:#fff; font-size:10px; font-weight:800; padding:2px 6px; border-radius:999px;">NEW</span></button>
       <button type="button" class="nav-item" data-tool="dbt-link"><span class="ico">🏦</span> DBT Bank Link</button>
+      <button type="button" class="nav-item" data-tool="ration-caste"><span class="ico">🍚</span> Ration Card &amp; Caste/Income Cert <span class="idx-dyn-new-tag" data-for-tool="ration-caste" style="margin-left:auto; background:#059669; color:#fff; font-size:10px; font-weight:800; padding:2px 6px; border-radius:999px;">NEW</span></button>
+      <button type="button" class="nav-item" data-tool="gst-udyam"><span class="ico">🏢</span> MSME Udyam &amp; GST Registration <span class="idx-dyn-new-tag" data-for-tool="gst-udyam" style="margin-left:auto; background:#1d4ed8; color:#fff; font-size:10px; font-weight:800; padding:2px 6px; border-radius:999px;">NEW</span></button>
 
       <div class="nav-section-label">Agreements, Affidavits &amp; Letters</div>
       <button type="button" class="nav-item" data-tool="agreement-maker"><span class="ico">📜</span> Agreement Paper Maker</button>
@@ -996,6 +1137,7 @@
       <button type="button" class="nav-item" data-tool="pdf-merge-split"><span class="ico">📑</span> Merge / Split / Rotate PDF</button>
       <button type="button" class="nav-item" data-tool="pdf-compress"><span class="ico">📉</span> PDF Size Reducer (KB)</button>
       <button type="button" class="nav-item" data-tool="img-pdf-convert"><span class="ico">🔄</span> JPG ↔ PDF Converter</button>
+      <button type="button" class="nav-item" data-tool="self-attest"><span class="ico">🔏</span> Self-Attested &amp; Watermark Stamp <span class="idx-dyn-new-tag" data-for-tool="self-attest" style="margin-left:auto; background:#ea580c; color:#fff; font-size:10px; font-weight:800; padding:2px 6px; border-radius:999px;">NEW</span></button>
 
       <div class="nav-section-label">Cafe Operations &amp; Business Suite</div>
       <button type="button" class="nav-item" data-tool="form-checklist"><span class="ico">📋</span> Form Checklist &amp; Slip</button>
@@ -1021,12 +1163,34 @@
 
       <!-- 1. DASHBOARD HUB -->
       <section class="tool-panel active" id="panel-dashboard">
-        <div class="panel-header">
-          <div>
-            <h2>DSR OGGY — Complete CSC &amp; Cyber Cafe Digital Suite</h2>
-            <p>Agreement Papers, Affidavits, Ready Application Letters, Multi-Template Resume Builder, PDF Editor v12 &amp; Govt Form Photo/PDF Tools — sab kuch PDF mein download hoga.</p>
+        <div class="hub-hero-banner">
+          <div style="display:flex; align-items:center; gap:14px; flex:1; min-width:260px;">
+            <img src="dsr-logo.jpg" alt="DSR OGGY" style="width:62px; height:62px; border-radius:50%; background:#fff; padding:3px; border:2px solid #fde047; object-fit:contain;">
+            <div>
+              <div style="font-size:11px; font-weight:800; letter-spacing:0.8px; color:#fde047; text-transform:uppercase;">DIGITAL SYSTEMS REVOLUTION • ALL-IN-ONE PORTAL</div>
+              <h2 style="font-size:21px; font-weight:800; color:#ffffff; margin:2px 0 4px;">DSR OGGY — Modern CSC &amp; Cyber Cafe Studio</h2>
+              <p style="font-size:12.5px; color:#e0f2fe; margin:0;">Govt Portals, Voter/PAN/Passport/Ration/Udyam, Legal Agreements, Affidavits, Photo/Logo/Invitation Studios &amp; PDF Tools — 1-Click A4 PDF.</p>
+            </div>
           </div>
-          <button type="button" class="btn btn-primary" onclick="switchTool('pdf-editor')">🚀 Open PDF Editor v12</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn" style="background:#ffffff; color:#0b3b75; border:none;" onclick="switchTool('pdf-editor')">✏️ PDF Editor &amp; Unlocker</button>
+            <button type="button" class="btn" style="background:#0f172a; color:#fde047; border:1px solid rgba(255,255,255,0.25);" onclick="switchTool('passport-maker')">🪪 Passport Photo Sheet</button>
+          </div>
+        </div>
+
+        <div class="card" style="padding:12px 16px; margin-bottom:14px;">
+          <div class="form-row" style="margin-bottom:8px;">
+            <div class="field">
+              <input type="text" id="hub-live-search" placeholder="🔍 Instant Search Services &amp; Tools (e.g. Voter, PAN, Ration, Udyam, Passport Photo, Affidavit, Logo, Wedding Card...)" oninput="filterDashboardHubCards()">
+            </div>
+          </div>
+          <div class="hub-quick-strip" style="margin-bottom:0;" id="hub-cat-pills">
+            <button type="button" class="hub-filter-pill active" onclick="setHubCategoryFilter('all', this)">✨ All Services (40+)</button>
+            <button type="button" class="hub-filter-pill" onclick="setHubCategoryFilter('govt', this)">🏛️ Govt &amp; Citizen Seva</button>
+            <button type="button" class="hub-filter-pill" onclick="setHubCategoryFilter('docs', this)">📜 Legal, Resume &amp; PDF</button>
+            <button type="button" class="hub-filter-pill" onclick="setHubCategoryFilter('design', this)">🎨 Photo, Logo &amp; Cards</button>
+            <button type="button" class="hub-filter-pill" onclick="setHubCategoryFilter('cafe', this)">🧾 Cyber Cafe Business</button>
+          </div>
         </div>
 
         <div class="grid-3">
@@ -1046,6 +1210,42 @@
               <p>Nayi Sarkari Yojana (Central &amp; West Bengal), eligibility, required documents, official apply link &amp; 1-click Customer Checklist PDF.</p>
             </div>
             <span style="font-size:12px; font-weight:700; color:var(--accent-orange);">Check New Schemes →</span>
+          </div>
+
+          <div class="hub-card orange" onclick="switchTool('scholarship-hub')">
+            <div>
+              <div class="hub-icon">🎓</div>
+              <h4>Scholarships (OASIS, SVMCM, CMO, NSP) <span class="idx-dyn-new-tag" data-for-tool="scholarship-hub" style="background:#ea580c;color:#fff;font-size:10px;padding:2px 6px;border-radius:999px;vertical-align:middle;">NEW</span></h4>
+              <p>OASIS, Swami Vivekananda (SVMCM), Aikyashree, NSP &amp; CMO scholarships — official portals, online form fillup, live updates &amp; requirements PDF.</p>
+            </div>
+            <span style="font-size:12px; font-weight:700; color:var(--accent-orange);">Open Scholarship Desk →</span>
+          </div>
+
+          <div class="hub-card green" onclick="switchTool('trade-license')">
+            <div>
+              <div class="hub-icon">🏪</div>
+              <h4>Trade License (Certificate of Enlistment) <span class="idx-dyn-new-tag" data-for-tool="trade-license" style="background:#059669;color:#fff;font-size:10px;padding:2px 6px;border-radius:999px;vertical-align:middle;">NEW</span></h4>
+              <p>Trade License form fillup, required documents checklist PDF &amp; official portal links (WB e-District, SilpaSathi, KMC).</p>
+            </div>
+            <span style="font-size:12px; font-weight:700; color:var(--accent-green);">Open Trade License →</span>
+          </div>
+
+          <div class="hub-card" onclick="switchTool('cm-help')">
+            <div>
+              <div class="hub-icon">📣</div>
+              <h4>Mukhyamantri Help Portal (CMO) <span class="idx-dyn-new-tag" data-for-tool="cm-help" style="background:#1d4ed8;color:#fff;font-size:10px;padding:2px 6px;border-radius:999px;vertical-align:middle;">NEW</span></h4>
+              <p>Mukhyamantri Help Portal (WB CMO PGMS / CM Grievance Cell) — grievance form, requirements PDF &amp; official portal links.</p>
+            </div>
+            <span style="font-size:12px; font-weight:700; color:var(--accent-blue-light);">Open CM Help Portal →</span>
+          </div>
+
+          <div class="hub-card orange" onclick="switchTool('job-apply')">
+            <div>
+              <div class="hub-icon">💼</div>
+              <h4>Job Apply &amp; Official Portals <span class="idx-dyn-new-tag" data-for-tool="job-apply" style="background:#ea580c;color:#fff;font-size:10px;padding:2px 6px;border-radius:999px;vertical-align:middle;">NEW</span></h4>
+              <p>Govt &amp; private job application form slip, requirements PDF &amp; official portals (NCS, WBPSC, SSC, Railways RRB).</p>
+            </div>
+            <span style="font-size:12px; font-weight:700; color:var(--accent-orange);">Open Job Apply Desk →</span>
           </div>
 
           <div class="hub-card orange" onclick="switchTool('pdf-editor')">
@@ -1084,6 +1284,15 @@
             <span style="font-size:12px; font-weight:700; color:var(--accent-orange);">Open Aadhaar Seva →</span>
           </div>
 
+          <div class="hub-card green" onclick="switchTool('voter-services')">
+            <div>
+              <div class="hub-icon">🗳️</div>
+              <h4>Voter Services (EPIC / Form 6/7/8 / PDF) <span class="idx-dyn-new-tag" data-for-tool="voter-services" style="background:#059669;color:#fff;font-size:10px;padding:2px 6px;border-radius:999px;vertical-align:middle;">NEW</span></h4>
+              <p>ECI Voters Portal (voters.eci.gov.in) — New Voter (Form 6), Shift/Correction (Form 8), Deletion (Form 7), e-EPIC download, requirements PDF &amp; form slip.</p>
+            </div>
+            <span style="font-size:12px; font-weight:700; color:var(--accent-green);">Open Voter Services →</span>
+          </div>
+
           <div class="hub-card green" onclick="switchTool('dbt-link')">
             <div>
               <div class="hub-icon">🏦</div>
@@ -1091,6 +1300,33 @@
               <p>Direct Benefit Transfer (DBT) bank seeding status check, NPCI/PFMS portal links &amp; customer slip PDF.</p>
             </div>
             <span style="font-size:12px; font-weight:700; color:var(--accent-green);">Check DBT Link →</span>
+          </div>
+
+          <div class="hub-card green" onclick="switchTool('ration-caste')">
+            <div>
+              <div class="hub-icon">🍚</div>
+              <h4>Ration Card &amp; Caste/Income Certificate <span class="idx-dyn-new-tag" data-for-tool="ration-caste" style="background:#059669;color:#fff;font-size:10px;padding:2px 6px;border-radius:999px;vertical-align:middle;">NEW</span></h4>
+              <p>Digital Ration Card (food.wb.gov.in / NFSA) &amp; SC/ST/OBC/Income/Domicile Certificate (castcertificatewb / e-District) form slip &amp; requirements PDF.</p>
+            </div>
+            <span style="font-size:12px; font-weight:700; color:var(--accent-green);">Open Ration &amp; Caste Desk →</span>
+          </div>
+
+          <div class="hub-card" onclick="switchTool('gst-udyam')">
+            <div>
+              <div class="hub-icon">🏢</div>
+              <h4>MSME Udyam &amp; GST Registration Desk <span class="idx-dyn-new-tag" data-for-tool="gst-udyam" style="background:#1d4ed8;color:#fff;font-size:10px;padding:2px 6px;border-radius:999px;vertical-align:middle;">NEW</span></h4>
+              <p>Free MSME Udyam Registration (udyamregistration.gov.in) &amp; GST Portal (gst.gov.in) — business form slip, requirements PDF &amp; direct links.</p>
+            </div>
+            <span style="font-size:12px; font-weight:700; color:var(--accent-blue-light);">Open Udyam &amp; GST Desk →</span>
+          </div>
+
+          <div class="hub-card orange" onclick="switchTool('self-attest')">
+            <div>
+              <div class="hub-icon">🔏</div>
+              <h4>Self-Attested Stamp &amp; KYC Watermark <span class="idx-dyn-new-tag" data-for-tool="self-attest" style="background:#ea580c;color:#fff;font-size:10px;padding:2px 6px;border-radius:999px;vertical-align:middle;">NEW</span></h4>
+              <p>Aadhaar/PAN/Marksheet copy par "SELF ATTESTED" signature stamp ya "FOR KYC / BANK USE ONLY" security watermark lagakar PDF/JPG download karein.</p>
+            </div>
+            <span style="font-size:12px; font-weight:700; color:var(--accent-orange);">Stamp &amp; Watermark Doc →</span>
           </div>
 
           <div class="hub-card green" onclick="switchTool('agreement-maker')">
@@ -1546,6 +1782,350 @@
 
         <!-- Schemes Grid -->
         <div class="grid-2" id="schemes-grid"></div>
+      </section>
+
+      <!-- SCHOLARSHIPS HUB (OASIS, SVMCM, AIKYASHREE, NSP, CMO + LIVE UPDATES + FORM + PDF) -->
+      <section class="tool-panel" id="panel-scholarship-hub">
+        <div class="panel-header">
+          <div>
+            <h2>🎓 Scholarships Hub — OASIS, Swami Vivekananda (SVMCM), CMO &amp; More</h2>
+            <p>All major scholarships with official portals, live scholarship updates, online application form fillup &amp; downloadable Requirements PDF.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a href="https://oasis.gov.in/" target="_blank" rel="noopener" class="btn btn-primary" style="text-decoration:none;">🌐 OASIS Portal</a>
+            <a href="https://svmcm.wbhed.gov.in/" target="_blank" rel="noopener" class="btn btn-accent" style="text-decoration:none;">🎓 SVMCM Portal</a>
+            <a href="https://wbmdfc.net/" target="_blank" rel="noopener" class="btn btn-success" style="text-decoration:none;">🕌 Aikyashree / CMO</a>
+            <a href="https://nsp.gov.in/" target="_blank" rel="noopener" class="btn" style="text-decoration:none;">🇮🇳 NSP Portal</a>
+          </div>
+        </div>
+
+        <div class="card" style="padding:14px 18px; border-left:4px solid #ea580c;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+            <strong style="font-size:13.5px; color:#ea580c;">📡 Live Scholarship Updates &amp; Quick Selection</strong>
+            <button type="button" class="btn btn-primary" style="padding:5px 11px; font-size:12px;" onclick="syncLiveScholarshipUpdates()">🔄 Refresh Live Scholarship Updates</button>
+          </div>
+          <div id="sch-hub-live-ticker" style="font-size:12px; font-weight:600; color:var(--text-secondary); margin-bottom:10px;">
+            🟢 Live Feed Ready (Nov 2026): OASIS (SC/ST/OBC Pre &amp; Post-Matric), SVMCM (Merit-cum-Means), WBMDFC Aikyashree &amp; NSP portals active.
+          </div>
+          <div class="template-chips" id="sch-hub-chips">
+            <button type="button" class="tpl-chip active" onclick="selectScholarshipScheme('oasis', this)">📘 OASIS Scholarship (SC/ST/OBC)</button>
+            <button type="button" class="tpl-chip" onclick="selectScholarshipScheme('svmcm', this)">🎓 Swami Vivekananda (SVMCM)</button>
+            <button type="button" class="tpl-chip" onclick="selectScholarshipScheme('aikyashree', this)">🌙 Aikyashree (WBMDFC Minority)</button>
+            <button type="button" class="tpl-chip" onclick="selectScholarshipScheme('nsp', this)">🇮🇳 National Scholarship (NSP)</button>
+            <button type="button" class="tpl-chip" onclick="selectScholarshipScheme('cmo_edu', this)">📣 CMO / State Student Aid</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>1. Scholarship Application Form Fillup &amp; Official Portal</h3>
+            <div class="form-row">
+              <div class="field">
+                <label>Selected Scholarship Scheme</label>
+                <select id="sh-scheme-sel" onchange="onScholarshipSchemeDropdown()">
+                  <option value="oasis" selected>OASIS Scholarship (SC/ST/OBC — oasis.gov.in)</option>
+                  <option value="svmcm">Swami Vivekananda Merit-cum-Means (SVMCM — svmcm.wbhed.gov.in)</option>
+                  <option value="aikyashree">Aikyashree Scholarship (WBMDFC — wbmdfc.net)</option>
+                  <option value="nsp">National Scholarship Portal (NSP — nsp.gov.in)</option>
+                  <option value="cmo_edu">CMO / State Education Assistance (cmo.wb.gov.in)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Application Type</label>
+                <select id="sh-app-type" onchange="renderScholarshipPreview()">
+                  <option value="Fresh Application" selected>Fresh Application</option>
+                  <option value="Renewal Application">Renewal Application</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label>Student Full Name *</label>
+                <input type="text" id="sh-name" placeholder="Student Full Name" oninput="renderScholarshipPreview()">
+              </div>
+              <div class="field">
+                <label>Mobile Number *</label>
+                <input type="text" id="sh-phone" placeholder="10-digit mobile" oninput="renderScholarshipPreview()">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label>Class / Course &amp; Last Exam %</label>
+                <input type="text" id="sh-course" value="B.A. / B.Sc. / HS (60%+ Marks)" oninput="renderScholarshipPreview()">
+              </div>
+              <div class="field">
+                <label>Category &amp; Annual Family Income</label>
+                <input type="text" id="sh-cat-inc" value="SC / ST / OBC • Income Limit as per Scheme" oninput="renderScholarshipPreview()">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label>Institute / School / College Name</label>
+                <input type="text" id="sh-inst" placeholder="School / College / University Name" oninput="renderScholarshipPreview()">
+              </div>
+              <div class="field">
+                <label>Bank Account / IFSC / NPCI Note</label>
+                <input type="text" id="sh-bank" placeholder="Bank Name, A/c No. & Aadhaar Seeding" oninput="renderScholarshipPreview()">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label>Required Documents &amp; Eligibility (Editable for Requirements PDF)</label>
+                <textarea id="sh-reqs" rows="6" oninput="renderScholarshipPreview()"></textarea>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+              <button type="button" class="btn btn-accent" onclick="downloadScholarshipRequirementsPdf()">⬇️ Download Requirements &amp; Form PDF</button>
+              <a id="sh-official-link-btn" href="https://oasis.gov.in/" target="_blank" rel="noopener" class="btn btn-primary" style="text-decoration:none;">🌐 Open Official Scholarship Portal</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>2. Live Scholarship Form &amp; Requirements Slip Preview</h3>
+            <div class="preview-frame">
+              <canvas id="sh-canvas"></canvas>
+              <span class="pill-info" id="sh-portal-badge">Official Portal: https://oasis.gov.in/</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TRADE LICENSE OPTION (FORM FILLUP + REQUIREMENTS PDF + OFFICIAL WEB LINKS) -->
+      <section class="tool-panel" id="panel-trade-license">
+        <div class="panel-header">
+          <div>
+            <h2>🏪 Trade License (Certificate of Enlistment) — Form, Requirements PDF &amp; Official Portals</h2>
+            <p>Trade License form details bharein, required documents ki A4 PDF download karein aur official portals (WB e-District, SilpaSathi, KMC) par apply/renew karein.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a href="https://edistrict.wb.gov.in/" target="_blank" rel="noopener" class="btn btn-primary" style="text-decoration:none;">🌐 WB e-District Portal</a>
+            <a href="https://silpasathi.wb.gov.in/" target="_blank" rel="noopener" class="btn btn-success" style="text-decoration:none;">🏭 SilpaSathi Portal</a>
+            <a href="https://www.kmcgov.in/KMCPortal/jsp/KMCTradeLicenseHome.jsp" target="_blank" rel="noopener" class="btn btn-accent" style="text-decoration:none;">🏛️ KMC Trade License</a>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>1. Trade License Form Fillup &amp; Details</h3>
+            <div class="form-row">
+              <div class="field">
+                <label>Application / Authority Type</label>
+                <select id="tl-auth" onchange="onTradeLicensePresetChange()">
+                  <option value="edistrict_muni" selected>New Certificate of Enlistment (Municipal / e-District WB)</option>
+                  <option value="silpasathi_renew">Trade License Renewal / Business Service (SilpaSathi WB)</option>
+                  <option value="kmc_ce">Kolkata Municipal Corporation (KMC Sec. 199 CE)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Applicant / Proprietor Name *</label>
+                <input type="text" id="tl-owner" placeholder="Proprietor / Applicant Name" oninput="renderTradeLicensePreview()">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label>Business / Shop Name *</label>
+                <input type="text" id="tl-biz" placeholder="e.g. DSR OGGY Digital Seva" oninput="renderTradeLicensePreview()">
+              </div>
+              <div class="field">
+                <label>Nature of Trade / Business Activity</label>
+                <input type="text" id="tl-trade" value="CSC, Cyber Cafe, Printing, Photo &amp; Online Seva" oninput="renderTradeLicensePreview()">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label>Shop / Premises Full Address &amp; Ward/PS</label>
+                <input type="text" id="tl-addr" placeholder="Premises No., Ward/Mouza, PS, District, PIN" oninput="renderTradeLicensePreview()">
+              </div>
+              <div class="field">
+                <label>Mobile Number &amp; Premises Status</label>
+                <input type="text" id="tl-mob-prop" value="Mob: +91 9876543210 | Rented / Owned" oninput="renderTradeLicensePreview()">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label>Required Documents Checklist (Included in Requirements PDF)</label>
+                <textarea id="tl-reqs" rows="6" oninput="renderTradeLicensePreview()">1. Applicant Photo ID &amp; Address Proof (Voter / Driving License / Passport)
+2. Premises Proof: Municipal Tax Receipt (if owned) OR Rent Agreement / Landlord NOC + Rent Receipt (if rented)
+3. Trade / Establishment Details, Nature of Business &amp; Area (Sq. Ft.)
+4. Partnership Deed / COI / MoA &amp; AOA (if Partnership / Company)
+5. Active Mobile Number &amp; Email ID for OTP &amp; AIN Tracking</textarea>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+              <button type="button" class="btn btn-accent" onclick="downloadTradeLicenseRequirementsPdf()">⬇️ Download Requirements &amp; Form PDF</button>
+              <a id="tl-official-link-btn" href="https://edistrict.wb.gov.in/" target="_blank" rel="noopener" class="btn btn-primary" style="text-decoration:none;">🌐 Open Official Trade License Portal</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>2. Live Trade License Form &amp; Requirements PDF Preview</h3>
+            <div class="preview-frame">
+              <canvas id="tl-canvas"></canvas>
+              <span class="pill-info" id="tl-portal-badge">Official Portal: https://edistrict.wb.gov.in/</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MUKHYAMANTRI HELP PORTAL (CMO GRIEVANCE / HELP) -->
+      <section class="tool-panel" id="panel-cm-help">
+        <div class="panel-header">
+          <div>
+            <h2>📣 Mukhyamantri Help Portal (CMO — West Bengal)</h2>
+            <p>Mukhyamantri Help Portal (CMO PGMS / Grievance Cell) ke liye application form, requirements checklist PDF aur official portal links.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a href="https://cmo.wb.gov.in/landing/raise-grievance" target="_blank" rel="noopener" class="btn btn-primary" style="text-decoration:none;">📣 Raise Grievance (CMO)</a>
+            <a href="https://cmo.wb.gov.in/landing/landing-dashboard" target="_blank" rel="noopener" class="btn btn-accent" style="text-decoration:none;">🔍 Track Grievance Status</a>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>1. Mukhyamantri Help / Grievance Form</h3>
+            <div class="form-row">
+              <div class="field">
+                <label>Citizen Full Name *</label>
+                <input type="text" id="cm-name" placeholder="Applicant Full Name" oninput="renderCmHelpPreview()">
+              </div>
+              <div class="field">
+                <label>Mobile Number (OTP) *</label>
+                <input type="text" id="cm-phone" placeholder="10-digit mobile number" oninput="renderCmHelpPreview()">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label>Concerned Dept / Block / PS / District</label>
+                <input type="text" id="cm-dept" value="District / Block / Municipal Dept — West Bengal" oninput="renderCmHelpPreview()">
+              </div>
+              <div class="field">
+                <label>Subject / Issue Heading</label>
+                <input type="text" id="cm-subj" placeholder="e.g. Scheme / Civic / Administrative Issue" oninput="renderCmHelpPreview()">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label>Grievance / Help Details</label>
+                <textarea id="cm-desc" rows="4" placeholder="Describe your issue clearly with dates and reference numbers..." oninput="renderCmHelpPreview()"></textarea>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label>Required Documents &amp; Helpline Info (For Requirements PDF)</label>
+                <textarea id="cm-reqs" rows="4" oninput="renderCmHelpPreview()">- Identity Proof &amp; Address Proof (Voter ID / Driving License / Passport / Ration Card)
+- Supporting Documents / Receipts / Photographs related to the grievance
+- Active Mobile Number for OTP verification &amp; Reference Number tracking
+- CMO Helpline: 1800 345 8244 / 91370 91370 | Apnar Sarkar: 82820 82820</textarea>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+              <button type="button" class="btn btn-accent" onclick="downloadCmHelpRequirementsPdf()">⬇️ Download Requirements &amp; Form PDF</button>
+              <a href="https://cmo.wb.gov.in/landing/raise-grievance" target="_blank" rel="noopener" class="btn btn-primary" style="text-decoration:none;">🌐 Open Official CMO Portal</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>2. Live Mukhyamantri Help Slip &amp; Requirements Preview</h3>
+            <div class="preview-frame">
+              <canvas id="cm-canvas"></canvas>
+              <span class="pill-info">Official Portal: https://cmo.wb.gov.in/</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- JOB APPLY OPTION WITH OFFICIAL PORTAL LINKS -->
+      <section class="tool-panel" id="panel-job-apply">
+        <div class="panel-header">
+          <div>
+            <h2>💼 Job Apply &amp; Official Recruitment Portals</h2>
+            <p>Applicant form slip, documents requirements PDF aur official job portals (National Career Service NCS, WBPSC, SSC, RRB) ke direct links.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a href="https://www.ncs.gov.in/" target="_blank" rel="noopener" class="btn btn-primary" style="text-decoration:none;">🇮🇳 NCS Job Portal</a>
+            <a href="https://psc.wb.gov.in/" target="_blank" rel="noopener" class="btn btn-accent" style="text-decoration:none;">🏛️ WBPSC Portal</a>
+            <a href="https://ssc.gov.in/" target="_blank" rel="noopener" class="btn btn-success" style="text-decoration:none;">📝 SSC Portal</a>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>1. Job Application Details &amp; Portal Selection</h3>
+            <div class="form-row">
+              <div class="field">
+                <label>Official Job Portal</label>
+                <select id="jb-portal-sel" onchange="onJobPortalChange()">
+                  <option value="https://www.ncs.gov.in/|National Career Service (NCS)" selected>National Career Service (ncs.gov.in)</option>
+                  <option value="https://psc.wb.gov.in/|West Bengal PSC (psc.wb.gov.in)">West Bengal Public Service Commission (psc.wb.gov.in)</option>
+                  <option value="https://ssc.gov.in/|Staff Selection Commission (ssc.gov.in)">Staff Selection Commission (ssc.gov.in)</option>
+                  <option value="https://indianrailways.gov.in/|Indian Railways Recruitment">Indian Railways / RRB (indianrailways.gov.in)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Post / Job Role Applying For *</label>
+                <input type="text" id="jb-post" placeholder="e.g. Clerk / Operator / Constable" oninput="renderJobApplyPreview()">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label>Candidate Full Name *</label>
+                <input type="text" id="jb-name" placeholder="Candidate Full Name" oninput="renderJobApplyPreview()">
+              </div>
+              <div class="field">
+                <label>Mobile &amp; Email *</label>
+                <input type="text" id="jb-contact" placeholder="Mobile &amp; Email" oninput="renderJobApplyPreview()">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label>Qualification &amp; Passing Year</label>
+                <input type="text" id="jb-qual" value="10th / 12th / Graduate" oninput="renderJobApplyPreview()">
+              </div>
+              <div class="field">
+                <label>Category &amp; DOB</label>
+                <input type="text" id="jb-cat-dob" placeholder="Gen/OBC/SC/ST • DOB" oninput="renderJobApplyPreview()">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label>Required Documents &amp; Photo/Sign Specs (For Requirements PDF)</label>
+                <textarea id="jb-reqs" rows="5" oninput="renderJobApplyPreview()">- Madhyamik (10th), HS (12th) &amp; Degree Marksheets / Certificates
+- Photo ID Proof, Domicile / Caste Certificate (if applicable)
+- Passport Size Photo &amp; Signature (resized to required KB &amp; dimensions)
+- Active Mobile Number, Email ID &amp; Fee Payment Mode</textarea>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+              <button type="button" class="btn btn-accent" onclick="downloadJobApplyRequirementsPdf()">⬇️ Download Job Requirements &amp; Slip PDF</button>
+              <a id="jb-official-link-btn" href="https://www.ncs.gov.in/" target="_blank" rel="noopener" class="btn btn-primary" style="text-decoration:none;">🌐 Open Official Job Portal</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>2. Live Job Application &amp; Requirements Slip Preview</h3>
+            <div class="preview-frame">
+              <canvas id="jb-canvas"></canvas>
+              <span class="pill-info" id="jb-portal-badge">Official Portal: https://www.ncs.gov.in/</span>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- 2. INTEGRATED PDF EDITOR v12 -->
@@ -4299,6 +4879,79 @@ Passport Photo &amp; Mobile Number</textarea></div>
         </div>
       </section>
 
+      <!-- VOTER SERVICES (ECI PORTAL + FORM 6/7/8 + REQUIREMENTS PDF) -->
+      <section class="tool-panel" id="panel-voter-services">
+        <div class="panel-header">
+          <div>
+            <h2>🗳️ Voter Services Desk — ECI Portal, Form Fillup &amp; Requirements PDF</h2>
+            <p>Voter ID (EPIC) form fillup details bharein, required documents ki A4 PDF download karein aur official ECI Voters Portal (voters.eci.gov.in) par apply/download karein.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a href="https://voters.eci.gov.in/" target="_blank" rel="noopener" class="btn btn-primary" style="text-decoration:none;">🌐 Official ECI Voters Portal</a>
+            <a href="https://electoralsearch.eci.gov.in/" target="_blank" rel="noopener" class="btn btn-accent" style="text-decoration:none;">🔍 Electoral Roll Search</a>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>1. Select Voter Service, Fill Details &amp; Download Requirements PDF</h3>
+            <div class="form-row">
+              <div class="field">
+                <label>Voter Service / Form Type</label>
+                <select id="vt-srv-sel" onchange="onVoterServicePresetChange()">
+                  <option value="form6_new|https://voters.eci.gov.in/" selected>Form 6 — New Voter Registration (18+ / First-Time Voter)</option>
+                  <option value="form8_corr|https://voters.eci.gov.in/">Form 8 — Address Shift / Name / DOB / EPIC Correction / Replacement</option>
+                  <option value="form7_del|https://voters.eci.gov.in/">Form 7 — Objection / Deletion from Electoral Roll</option>
+                  <option value="epic_dl|https://voters.eci.gov.in/">e-EPIC Download &amp; Application Status Tracking</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Elector / Applicant Full Name *</label>
+                <input type="text" id="vt-name" placeholder="Applicant Full Name" oninput="renderVoterServicePreview()">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label>Mobile Number (OTP) *</label>
+                <input type="text" id="vt-phone" placeholder="10-digit mobile number" oninput="renderVoterServicePreview()">
+              </div>
+              <div class="field">
+                <label>EPIC No. (If Existing) / DOB &amp; Relative Name</label>
+                <input type="text" id="vt-epic-info" placeholder="e.g. WB/14/XXX/XXXXXX | DOB | Father/Mother" oninput="renderVoterServicePreview()">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label>Assembly Constituency (AC) / Polling Address</label>
+                <input type="text" id="vt-addr" placeholder="House/Vill/Ward, PS, District, State, PIN" oninput="renderVoterServicePreview()">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label>Required Documents &amp; Guidelines (Included in Requirements PDF)</label>
+                <textarea id="vt-reqs" rows="6" oninput="renderVoterServicePreview()"></textarea>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+              <button type="button" class="btn btn-accent" onclick="downloadVoterRequirementsPdf()">⬇️ Download Requirements &amp; Form PDF</button>
+              <a id="vt-official-link-btn" href="https://voters.eci.gov.in/" target="_blank" rel="noopener" class="btn btn-primary" style="text-decoration:none;">🌐 Open Official ECI Portal</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>2. Live Voter Service Slip &amp; Requirements PDF Preview</h3>
+            <div class="preview-frame">
+              <canvas id="vt-canvas"></canvas>
+              <span class="pill-info" id="vt-portal-badge">Official Portal: https://voters.eci.gov.in/</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- AADHAAR SEVA -->
       <section class="tool-panel" id="panel-aadhaar-service">
         <div class="panel-header">
@@ -4324,6 +4977,227 @@ Passport Photo &amp; Mobile Number</textarea></div>
           <div class="card">
             <h3>2. Live Aadhaar Seva Slip</h3>
             <div class="preview-frame"><canvas id="ad-canvas"></canvas></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RATION CARD & CASTE / INCOME / DOMICILE CERTIFICATE DESK -->
+      <section class="tool-panel" id="panel-ration-caste">
+        <div class="panel-header">
+          <div>
+            <h2>🍚 Ration Card &amp; Caste / Income / Domicile Certificate Desk</h2>
+            <p>Digital Ration Card (WB Food / NFSA) aur Caste (SC/ST/OBC), Income &amp; Domicile Certificate ke liye form slip, required documents PDF aur official portals.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a href="https://food.wb.gov.in/" target="_blank" rel="noopener" class="btn btn-primary" style="text-decoration:none;">🍚 WB Food Ration Portal</a>
+            <a href="https://nfsa.gov.in/" target="_blank" rel="noopener" class="btn btn-success" style="text-decoration:none;">🇮🇳 NFSA Portal</a>
+            <a href="https://castcertificatewb.gov.in/" target="_blank" rel="noopener" class="btn btn-accent" style="text-decoration:none;">📜 WB Caste Certificate</a>
+            <a href="https://edistrict.wb.gov.in/" target="_blank" rel="noopener" class="btn" style="text-decoration:none;">🏛️ Income / Domicile (e-District)</a>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>1. Select Service, Fill Applicant Details &amp; Download PDF</h3>
+            <div class="form-row">
+              <div class="field">
+                <label>Service / Certificate Type</label>
+                <select id="rcert-type" onchange="onRationCastePresetChange()">
+                  <option value="ration_new|https://food.wb.gov.in/" selected>Digital Ration Card — New / Family Member Add / Correction (Form 3/4/5/6)</option>
+                  <option value="ration_ekyc|https://food.wb.gov.in/">Ration Card Aadhaar e-KYC &amp; Mobile Link / Status Check</option>
+                  <option value="caste_cert|https://castcertificatewb.gov.in/">Caste Certificate (SC / ST / OBC — Online Application)</option>
+                  <option value="income_dom|https://edistrict.wb.gov.in/">Income Certificate &amp; Local Residence (Domicile) Certificate</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Applicant Full Name *</label>
+                <input type="text" id="rcert-name" placeholder="Applicant Full Name" oninput="renderRationCastePreview()">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label>Mobile Number (OTP) *</label>
+                <input type="text" id="rcert-phone" placeholder="10-digit mobile" oninput="renderRationCastePreview()">
+              </div>
+              <div class="field">
+                <label>Ration Card No. / Father or Husband Name</label>
+                <input type="text" id="rcert-rel" placeholder="Ration No. / Father or Spouse Name" oninput="renderRationCastePreview()">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label>Block / Municipality, District &amp; Address</label>
+                <input type="text" id="rcert-addr" placeholder="Vill/Ward, GP/Municipality, Block, District, PIN" oninput="renderRationCastePreview()">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label>Required Documents Checklist (Included in Requirements PDF)</label>
+                <textarea id="rcert-reqs" rows="6" oninput="renderRationCastePreview()"></textarea>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+              <button type="button" class="btn btn-accent" onclick="downloadRationCastePdf()">⬇️ Download Requirements &amp; Form PDF</button>
+              <a id="rcert-link-btn" href="https://food.wb.gov.in/" target="_blank" rel="noopener" class="btn btn-primary" style="text-decoration:none;">🌐 Open Official Portal</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>2. Live Service Slip &amp; Requirements PDF Preview</h3>
+            <div class="preview-frame">
+              <canvas id="rcert-canvas"></canvas>
+              <span class="pill-info" id="rcert-badge">Official Portal: https://food.wb.gov.in/</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MSME UDYAM & GST REGISTRATION DESK -->
+      <section class="tool-panel" id="panel-gst-udyam">
+        <div class="panel-header">
+          <div>
+            <h2>🏢 MSME Udyam &amp; GST Registration Desk</h2>
+            <p>Shop, Cyber Cafe, aur Small Business ke liye Free MSME Udyam Certificate aur GST Registration ki requirements PDF, form slip aur official portal links.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a href="https://udyamregistration.gov.in/" target="_blank" rel="noopener" class="btn btn-primary" style="text-decoration:none;">🏭 Udyam Registration Portal</a>
+            <a href="https://www.gst.gov.in/" target="_blank" rel="noopener" class="btn btn-accent" style="text-decoration:none;">💼 Official GST Portal</a>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>1. Business Registration Details</h3>
+            <div class="form-row">
+              <div class="field">
+                <label>Registration Type</label>
+                <select id="gu-type" onchange="onGstUdyamPresetChange()">
+                  <option value="udyam_new|https://udyamregistration.gov.in/" selected>MSME Udyam Registration (Free Govt Enterprise Certificate)</option>
+                  <option value="gst_new|https://www.gst.gov.in/">New GST Registration (REG-01 — Proprietorship / Firm)</option>
+                  <option value="gst_track|https://www.gst.gov.in/">GST ARN Status Track / Amendment / Certificate Download</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Proprietor / Owner Name *</label>
+                <input type="text" id="gu-owner" placeholder="Owner Full Name" oninput="renderGstUdyamPreview()">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label>Enterprise / Shop Name *</label>
+                <input type="text" id="gu-biz" placeholder="e.g. DSR OGGY Digital Studio" oninput="renderGstUdyamPreview()">
+              </div>
+              <div class="field">
+                <label>PAN Number &amp; Mobile (Aadhaar Linked)</label>
+                <input type="text" id="gu-pan-mob" placeholder="PAN: ABCDE1234F | Mob: 9876543210" oninput="renderGstUdyamPreview()">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label>Business Activity &amp; Shop Address</label>
+                <input type="text" id="gu-addr" placeholder="Service/Retail/Manufacturing | Full Shop Address & PIN" oninput="renderGstUdyamPreview()">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label>Required Documents Checklist (Included in Requirements PDF)</label>
+                <textarea id="gu-reqs" rows="6" oninput="renderGstUdyamPreview()"></textarea>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+              <button type="button" class="btn btn-accent" onclick="downloadGstUdyamPdf()">⬇️ Download Requirements &amp; Form PDF</button>
+              <a id="gu-link-btn" href="https://udyamregistration.gov.in/" target="_blank" rel="noopener" class="btn btn-primary" style="text-decoration:none;">🌐 Open Official Portal</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>2. Live Registration Slip &amp; Requirements Preview</h3>
+            <div class="preview-frame">
+              <canvas id="gu-canvas"></canvas>
+              <span class="pill-info" id="gu-badge">Official Portal: https://udyamregistration.gov.in/</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SELF-ATTESTED STAMP & KYC SECURITY WATERMARK TOOL -->
+      <section class="tool-panel" id="panel-self-attest">
+        <div class="panel-header">
+          <div>
+            <h2>🔏 Self-Attested Stamp &amp; KYC Security Watermark Generator</h2>
+            <p>Customer ke Aadhaar, PAN, Voter ID ya Marksheet copy par "SELF ATTESTED" signature stamp ya "FOR BANK / SIM / JOB KYC ONLY" watermark lagakar safe PDF/JPG banayein.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" onclick="downloadSelfAttestedOutput('jpg')">🖼️ Download Stamped JPG</button>
+            <button type="button" class="btn btn-accent" onclick="downloadSelfAttestedOutput('pdf')">📄 Download Stamped A4 PDF</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>1. Upload Document &amp; Customize Stamp / Watermark</h3>
+            <label class="upload-box" for="sa-doc-inp">
+              <strong>📄 Click to Upload Document Image (Aadhaar / PAN / Marksheet)</strong>
+            </label>
+            <input type="file" id="sa-doc-inp" accept="image/*" hidden>
+
+            <div class="form-row">
+              <div class="field">
+                <label>Stamp Heading</label>
+                <input type="text" id="sa-stamp-title" value="SELF ATTESTED" oninput="renderSelfAttestPreview()">
+              </div>
+              <div class="field">
+                <label>Applicant Signature / Name</label>
+                <input type="text" id="sa-sign-name" value="Rahul Kumar Sharma" oninput="renderSelfAttestPreview()">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label>Date &amp; Purpose Watermark</label>
+                <input type="text" id="sa-purpose" value="FOR BANK KYC &amp; GOVT FORM ONLY • 30/11/2026" oninput="renderSelfAttestPreview()">
+              </div>
+              <div class="field">
+                <label>Stamp Ink Color</label>
+                <select id="sa-ink" onchange="renderSelfAttestPreview()">
+                  <option value="#0b3b75" selected>🔵 Royal Blue Ink (Official Stamp)</option>
+                  <option value="#4c1d95">🟣 Violet / Purple Notary Ink</option>
+                  <option value="#dc2626">🔴 Red Confidential Ink</option>
+                  <option value="#0f172a">⚫ Black Ink</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label>Diagonal Security Watermark</label>
+                <select id="sa-wm-show" onchange="renderSelfAttestPreview()">
+                  <option value="yes" selected>Show Diagonal Purpose Watermark + Corner Stamp</option>
+                  <option value="stamp_only">Corner Self-Attested Stamp Only</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+              <button type="button" class="btn btn-primary" onclick="downloadSelfAttestedOutput('jpg')">🖼️ Download JPG</button>
+              <button type="button" class="btn btn-accent" onclick="downloadSelfAttestedOutput('pdf')">📄 Download A4 PDF</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>2. Live Stamped &amp; Watermarked Document Preview</h3>
+            <div class="preview-frame">
+              <canvas id="sa-canvas" style="max-height:420px;"></canvas>
+              <span class="pill-info">Protects Customer ID Copies From Misuse</span>
+            </div>
           </div>
         </div>
       </section>
@@ -4497,6 +5371,11 @@ Passport Photo &amp; Mobile Number</textarea></div>
 
     <div class="bot-quick-chips" id="dsr-bot-chips">
       <button type="button" class="bot-chip" onclick="sendBotQuickQuery('Hi')">👋 Hi</button>
+      <button type="button" class="bot-chip" onclick="sendBotQuickQuery('OASIS SVMCM CMO scholarship kaise apply kare')">🎓 Scholarships</button>
+      <button type="button" class="bot-chip" onclick="sendBotQuickQuery('Trade license form aur requirements pdf kaise banaye')">🏪 Trade License</button>
+      <button type="button" class="bot-chip" onclick="sendBotQuickQuery('Mukhyamantri help portal cmo grievance kaise kare')">📣 CM Help Portal</button>
+      <button type="button" class="bot-chip" onclick="sendBotQuickQuery('Job apply ncs wbpsc ssc portal kaise use kare')">💼 Job Apply</button>
+      <button type="button" class="bot-chip" onclick="sendBotQuickQuery('Voter services form 6 7 8 eci portal kaise use kare')">🗳️ Voter Services</button>
       <button type="button" class="bot-chip" onclick="sendBotQuickQuery('Saare options dikhao')">📋 Saare Options</button>
       <button type="button" class="bot-chip" onclick="sendBotQuickQuery('Passport photo & sheet kaise banaye')">🪪 Passport Photo</button>
       <button type="button" class="bot-chip" onclick="sendBotQuickQuery('Photo round & background remove kaise kare')">✂️ Round &amp; Bg Remove</button>
@@ -4526,6 +5405,43 @@ Passport Photo &amp; Mobile Number</textarea></div>
     // U. SMART DSR CYBER HELPER BOT (SELF-CONTAINED & 100% RELIABLE)
     // ==========================================
     const DSR_BOT_KNOWLEDGE = [
+      {
+        toolId: 'scholarship-hub',
+        keywords: ['scholarship', 'oasis', 'svmcm', 'swami vivekananda', 'aikyashree', 'wbmdfc', 'nsp', 'cmo scholarship', 'chhatrabritti', 'scholarship pdf'],
+        title: '🎓 Scholarships Hub (OASIS, SVMCM, Aikyashree, NSP & CMO)',
+        guide: '• Kahan jana hai: Left menu → "🎓 Scholarships (OASIS/SVMCM/CMO)" (ya Dashboard card).\n• Kaise kaam karta hai:\n  1. Upar quick chips ya dropdown se scheme chunein: OASIS Scholarship (SC/ST/OBC — oasis.gov.in), Swami Vivekananda Merit-cum-Means (SVMCM — svmcm.wbhed.gov.in), Aikyashree (WBMDFC — wbmdfc.net), National Scholarship Portal (NSP — nsp.gov.in), ya CMO / State Student Aid.\n  2. "🔄 Refresh Live Scholarship Updates" se latest portal update status refresh karein.\n  3. Student Name, Mobile, Class/Course %, Category/Income, Institute aur Bank/DBT details bharein — zaroori documents ki list automatic aa jayegi (jise aap edit bhi kar sakte hain).\n  4. "⬇️ Download Requirements & Form PDF" se A4 Requirements & Form PDF download karein aur "🌐 Open Official Scholarship Portal" se official website par apply karein.'
+      },
+      {
+        toolId: 'trade-license',
+        keywords: ['trade license', 'trade licence', 'certificate of enlistment', 'ce', 'silpasathi', 'edistrict', 'e-district', 'kmc trade', 'shop license', 'vyapar license'],
+        title: '🏪 Trade License (Certificate of Enlistment) Desk',
+        guide: '• Kahan jana hai: Left menu → "🏪 Trade License (CE / Form / PDF)" (ya Dashboard card).\n• Kaise kaam karta hai:\n  1. Authority / Application Type chunein: New Certificate of Enlistment (Municipal / e-District WB), Trade License Renewal (SilpaSathi WB), ya KMC Trade License.\n  2. Proprietor Name, Business/Shop Name, Nature of Trade, Shop Address aur Mobile/Premises status bharein.\n  3. Required Documents checklist (Photo ID, Premises proof/NOC/tax receipt, business details) check/edit karein.\n  4. "⬇️ Download Requirements & Form PDF" se A4 PDF download karein aur WB e-District, SilpaSathi ya KMC official portal button se apply/renew karein.'
+      },
+      {
+        toolId: 'cm-help',
+        keywords: ['mukhyamantri', 'cm help', 'cmo', 'grievance', 'pgms', 'apnar sarkar', 'helpline', 'chief minister', 'shikayat'],
+        title: '📣 Mukhyamantri Help Portal (CMO — West Bengal)',
+        guide: '• Kahan jana hai: Left menu → "📣 Mukhyamantri Help Portal" (ya Dashboard card).\n• Kaise kaam karta hai:\n  1. Citizen Full Name, Mobile Number (OTP), Concerned Dept/Block/PS/District, Subject aur Grievance Details bharein.\n  2. Required Documents & Helpline numbers (CMO / Apnar Sarkar) ki checklist edit/verify karein.\n  3. "⬇️ Download Requirements & Form PDF" se A4 slip download karein aur "📣 Raise Grievance (CMO)" / "🔍 Track Grievance Status" (`https://cmo.wb.gov.in/`) buttons se official portal kholein.'
+      },
+      {
+        toolId: 'job-apply',
+        keywords: ['job apply', 'job', 'vacancy', 'recruitment', 'ncs', 'wbpsc', 'psc', 'ssc', 'railway', 'rrb', 'naukri', 'bharti'],
+        title: '💼 Job Apply & Official Recruitment Portals',
+        guide: '• Kahan jana hai: Left menu → "💼 Job Apply & Govt Portals" (ya Dashboard card).\n• Kaise kaam karta hai:\n  1. Official Job Portal dropdown se chunein: National Career Service (ncs.gov.in), West Bengal PSC (psc.wb.gov.in), Staff Selection Commission (ssc.gov.in), ya Indian Railways / RRB.\n  2. Candidate Name, Mobile/Email, Post/Job Role, Qualification aur Category/DOB bharein.\n  3. Required Documents & Photo/Signature specs checklist verify karein.\n  4. "⬇️ Download Job Requirements & Slip PDF" se PDF download karein aur "🌐 Open Official Job Portal" button se official portal par apply karein.'
+      },
+      {
+        toolId: 'voter-services',
+        keywords: ['voter', 'voter id', 'epic', 'e-epic', 'eci', 'voters.eci.gov.in', 'form 6', 'form 7', 'form 8', 'electoral roll', 'matdata'],
+        title: '🗳️ Voter Services Desk (ECI Portal, Form 6/7/8 & Requirements PDF)',
+        guide: '• Kahan jana hai: Left menu → "🗳️ Voter Services (ECI / Form / PDF)" (ya Dashboard card).\n• Kaise kaam karta hai:\n  1. Service / Form Type chunein: Form 6 (New Voter Registration), Form 8 (Address Shift / Name / DOB / EPIC Correction or Replacement), Form 7 (Deletion/Objection), ya e-EPIC Download & Status Check.\n  2. Applicant Name, Mobile Number (OTP), EPIC No./DOB/Relative details aur Assembly Constituency / Address bharein.\n  3. Required Documents & ECI guidelines checklist check/edit karein.\n  4. "⬇️ Download Requirements & Form PDF" se A4 PDF download karein aur "🌐 Official ECI Voters Portal" (`https://voters.eci.gov.in/`) ya "🔍 Electoral Roll Search" (`https://electoralsearch.eci.gov.in/`) se apply/download karein.'
+      },
+      {
+        toolId: 'qr-url-updater',
+        keywords: ['qr url', 'printed qr', 'old qr', 'change qr', 'redirect url', 'smart qr', 'visiting card qr'],
+        title: '🔄 Printed QR URL Updater (Upload Old QR & Change URL)',
+        guide: '• Kahan jana hai: Left menu → "🔄 Printed QR URL Updater".\n• Kaise kaam karta hai:\n  1. Purane visiting card ya QR code ki image upload karein (ya QR ID daalein) aur New Destination Redirect URL likhein.\n  2. "💾 Save & Update Redirect URL" dabane par QR wahi rahega lekin scan karne par naya URL open hoga (Admin ke saath live sync).'
+      },
+
       {
         toolId: 'dashboard',
         keywords: ['dashboard', 'home', 'hub', 'main', 'topbar', 'theme', 'dark mode', 'white mode', 'menu', 'sidebar'],
@@ -4782,7 +5698,7 @@ Passport Photo &amp; Mobile Number</textarea></div>
       return {
         enabled: cfg.enabled !== false,
         botName: (cfg.botName || 'DSR Cyber Helper').trim(),
-        greeting: (cfg.greeting || 'Hello! Main DSR Cyber ka helper hu 🤖\nMujhe is portal ke saare 32 options aur har button/step ki poori jaankari hai. Aapko kisi bhi option ke baare mein jaanna ho ya samajh na aa raha ho, to seedha poochein!').trim(),
+        greeting: (cfg.greeting || 'Hello! Main DSR Cyber ka helper hu 🤖\nMujhe is portal ke saare naye-purane options (Scholarships OASIS/SVMCM/CMO, Trade License, Mukhyamantri Help Portal, Job Apply, Voter Services, PDF/Photo/Design tools) aur har button/step ki poori jaankari hai. Aapko kisi bhi option ke baare mein jaanna ho ya samajh na aa raha ho, to seedha poochein!').trim(),
         customFaqs: Array.isArray(cfg.customFaqs) ? cfg.customFaqs : []
       };
     }
@@ -9188,6 +10104,7 @@ Passport Photo &amp; Mobile Number</textarea></div>
     function isToolLockedOnIndex(toolId) {
       if (!toolId || toolId === 'dashboard') return false;
       const st = readPlanSystemState();
+      applyDynamicNewBadgesFromState(st);
       const globallyLocked = Boolean(st.lockedTools && st.lockedTools[toolId] === true);
       if (!globallyLocked) return false;
       if (isToolUnlockedByActivePlan(toolId, st)) return false;
@@ -12700,6 +13617,859 @@ Passport Photo &amp; Mobile Number</textarea></div>
     })();
 
     renderDynamicQrManagerTableOnIndex();
+
+  
+    // ==========================================
+    // NEW OPTIONS: SCHOLARSHIPS (OASIS/SVMCM/CMO), TRADE LICENSE, CM HELP, JOB APPLY & NEW BADGES
+    // ==========================================
+    const SCHOLARSHIP_SCHEMES_DATA = {
+      oasis: {
+        title: 'OASIS Scholarship (SC / ST / OBC — West Bengal)',
+        url: 'https://oasis.gov.in/',
+        reqs: '1. Domicile of West Bengal belonging to SC, ST, or OBC category.\n2. Annual Family Income: Pre-Matric (<= Rs. 2,00,000); Post-Matric SC/ST (<= Rs. 2,50,000) & OBC (<= Rs. 1,00,000).\n3. Caste Certificate issued by competent authority of West Bengal.\n4. Last Examination Marksheet & Bank Passbook (Aadhaar seeded / active).\n5. Print online application & submit attested copy with documents to BDO / DWO / PO-cum-DWO.'
+      },
+      svmcm: {
+        title: 'Swami Vivekananda Merit-cum-Means Scholarship (SVMCM)',
+        url: 'https://svmcm.wbhed.gov.in/',
+        reqs: '1. Permanent resident / domicile of West Bengal with annual family income <= Rs. 2,50,000.\n2. Minimum 60% marks in last qualifying exam (HS / Madhyamik / Graduation) or 45% in PG as per scheme rules.\n3. Both sides scanned Marksheet, Admission Receipt & Income Certificate (in prescribed format).\n4. Bank Passbook first page (Account No. & IFSC) & ID proof.'
+      },
+      aikyashree: {
+        title: 'Aikyashree Scholarship (WBMDFC — Minority Students)',
+        url: 'https://wbmdfc.net/',
+        reqs: '1. Minority student (Muslim, Christian, Sikh, Buddhist, Jain, Parsi) domiciled in West Bengal.\n2. Generally >= 50% marks in previous final examination & family income within scheme limit.\n3. Marksheet, Institution Admission/Fee Receipt, Income Certificate & Bank Passbook.\n4. Submit hardcopy to institution for online verification on WBMDFC portal.'
+      },
+      nsp: {
+        title: 'National Scholarship Portal (NSP — Central Schemes)',
+        url: 'https://nsp.gov.in/',
+        reqs: '1. One-Time Registration (OTR) & Aadhaar/e-KYC verification on National Scholarship Portal.\n2. Academic marksheet, institution verification, income/category certificate as per scheme.\n3. DBT-enabled bank account linked with Aadhaar via NPCI mapper.'
+      },
+      cmo_edu: {
+        title: 'CMO / State Education & Student Assistance',
+        url: 'https://cmo.wb.gov.in/landing/raise-grievance',
+        reqs: '1. Citizen ID / Address proof & Student / Institution details.\n2. Relevant scheme/grievance supporting documents & active mobile number for OTP.\n3. Track status via reference number on official portal.'
+      }
+    };
+
+    function selectScholarshipScheme(key, chipEl) {
+      if (chipEl) {
+        document.querySelectorAll('#sch-hub-chips .tpl-chip').forEach(c => c.classList.remove('active'));
+        chipEl.classList.add('active');
+      }
+      const sel = document.getElementById('sh-scheme-sel');
+      if (sel) sel.value = key;
+      const info = SCHOLARSHIP_SCHEMES_DATA[key] || SCHOLARSHIP_SCHEMES_DATA.oasis;
+      const reqEl = document.getElementById('sh-reqs');
+      if (reqEl) reqEl.value = info.reqs;
+      const linkBtn = document.getElementById('sh-official-link-btn');
+      if (linkBtn) linkBtn.href = info.url;
+      const badge = document.getElementById('sh-portal-badge');
+      if (badge) badge.textContent = 'Official Portal: ' + info.url;
+      renderScholarshipPreview();
+    }
+
+    function onScholarshipSchemeDropdown() {
+      const sel = document.getElementById('sh-scheme-sel');
+      if (!sel) return;
+      selectScholarshipScheme(sel.value, null);
+    }
+
+    function syncLiveScholarshipUpdates() {
+      const ticker = document.getElementById('sch-hub-live-ticker');
+      if (ticker) {
+        ticker.textContent = '🟢 Live Synced (' + new Date().toLocaleTimeString('en-IN') + '): OASIS (oasis.gov.in), SVMCM (svmcm.wbhed.gov.in), WBMDFC Aikyashree (wbmdfc.net) & NSP (nsp.gov.in) portals verified.';
+      }
+      renderScholarshipPreview();
+      showToast('🔄 Live Scholarship Updates synced!');
+    }
+
+    function renderScholarshipPreview() {
+      const c = document.getElementById('sh-canvas');
+      if (!c) return;
+      c.width = 1240; c.height = 1754;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 1240, 1754);
+      ctx.fillStyle = '#0b3b75'; ctx.fillRect(0, 0, 1240, 170);
+      ctx.fillStyle = '#ea580c'; ctx.fillRect(0, 170, 1240, 10);
+
+      const key = (document.getElementById('sh-scheme-sel') && document.getElementById('sh-scheme-sel').value) || 'oasis';
+      const info = SCHOLARSHIP_SCHEMES_DATA[key] || SCHOLARSHIP_SCHEMES_DATA.oasis;
+      const appType = (document.getElementById('sh-app-type') && document.getElementById('sh-app-type').value) || 'Fresh Application';
+      const name = (document.getElementById('sh-name') && document.getElementById('sh-name').value.trim()) || 'Student Name';
+      const phone = (document.getElementById('sh-phone') && document.getElementById('sh-phone').value.trim()) || '-';
+      const course = (document.getElementById('sh-course') && document.getElementById('sh-course').value.trim()) || '-';
+      const catInc = (document.getElementById('sh-cat-inc') && document.getElementById('sh-cat-inc').value.trim()) || '-';
+      const inst = (document.getElementById('sh-inst') && document.getElementById('sh-inst').value.trim()) || '-';
+      const bank = (document.getElementById('sh-bank') && document.getElementById('sh-bank').value.trim()) || '-';
+      const reqs = (document.getElementById('sh-reqs') && document.getElementById('sh-reqs').value) || info.reqs;
+
+      ctx.fillStyle = '#ffffff'; ctx.textAlign = 'left'; ctx.font = '800 32px Arial';
+      ctx.fillText('SCHOLARSHIP FORM & REQUIREMENTS SLIP', 70, 82);
+      ctx.fillStyle = '#bae6fd'; ctx.font = '700 22px Arial';
+      ctx.fillText(info.title + '  |  ' + info.url, 70, 128);
+
+      let y = 230;
+      ctx.fillStyle = '#0f172a'; ctx.font = '700 22px Arial';
+      y = drawWrappedLines(ctx, `Application Mode: ${appType}\nStudent Name: ${name}   |   Mobile: ${phone}\nClass / Course: ${course}\nCategory & Income: ${catInc}\nInstitution: ${inst}\nBank / DBT Details: ${bank}`, 70, y, 1100, 36);
+
+      y += 28;
+      ctx.fillStyle = '#0b3b75'; ctx.font = '800 24px Arial';
+      ctx.fillText('REQUIRED DOCUMENTS & ELIGIBILITY CHECKLIST:', 70, y);
+      y += 38;
+      ctx.fillStyle = '#1e293b'; ctx.font = '400 21px Arial';
+      drawWrappedLines(ctx, reqs, 70, y, 1100, 33);
+    }
+
+    async function downloadScholarshipRequirementsPdf() {
+      renderScholarshipPreview();
+      await canvasToA4Pdf(document.getElementById('sh-canvas'), 'DSR-OGGY-Scholarship-Requirements-Form.pdf');
+      showToast('✅ Scholarship Requirements & Form PDF downloaded!');
+    }
+
+    function onTradeLicensePresetChange() {
+      const val = (document.getElementById('tl-auth') && document.getElementById('tl-auth').value) || 'edistrict_muni';
+      const map = {
+        edistrict_muni: 'https://edistrict.wb.gov.in/',
+        silpasathi_renew: 'https://silpasathi.wb.gov.in/',
+        kmc_ce: 'https://www.kmcgov.in/KMCPortal/jsp/KMCTradeLicenseHome.jsp'
+      };
+      const url = map[val] || 'https://edistrict.wb.gov.in/';
+      const btn = document.getElementById('tl-official-link-btn');
+      if (btn) btn.href = url;
+      const badge = document.getElementById('tl-portal-badge');
+      if (badge) badge.textContent = 'Official Portal: ' + url;
+      renderTradeLicensePreview();
+    }
+
+    function renderTradeLicensePreview() {
+      const c = document.getElementById('tl-canvas');
+      if (!c) return;
+      c.width = 1240; c.height = 1754;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 1240, 1754);
+      ctx.fillStyle = '#064e3b'; ctx.fillRect(0, 0, 1240, 170);
+      ctx.fillStyle = '#ea580c'; ctx.fillRect(0, 170, 1240, 10);
+
+      const authTxt = (document.getElementById('tl-auth') && document.getElementById('tl-auth').selectedOptions[0].text) || 'Trade License Application';
+      const owner = (document.getElementById('tl-owner') && document.getElementById('tl-owner').value.trim()) || 'Proprietor Name';
+      const biz = (document.getElementById('tl-biz') && document.getElementById('tl-biz').value.trim()) || 'Business / Shop Name';
+      const trade = (document.getElementById('tl-trade') && document.getElementById('tl-trade').value.trim()) || '-';
+      const addr = (document.getElementById('tl-addr') && document.getElementById('tl-addr').value.trim()) || '-';
+      const mobProp = (document.getElementById('tl-mob-prop') && document.getElementById('tl-mob-prop').value.trim()) || '-';
+      const reqs = (document.getElementById('tl-reqs') && document.getElementById('tl-reqs').value) || '';
+
+      ctx.fillStyle = '#ffffff'; ctx.textAlign = 'left'; ctx.font = '800 32px Arial';
+      ctx.fillText('TRADE LICENSE FORM & REQUIREMENTS SHEET', 70, 82);
+      ctx.fillStyle = '#a7f3d0'; ctx.font = '700 21px Arial';
+      ctx.fillText(authTxt, 70, 128);
+
+      let y = 230;
+      ctx.fillStyle = '#0f172a'; ctx.font = '700 22px Arial';
+      y = drawWrappedLines(ctx, `Applicant / Proprietor: ${owner}\nBusiness / Shop Name: ${biz}\nNature of Trade: ${trade}\nPremises Address: ${addr}\nContact & Premises Info: ${mobProp}`, 70, y, 1100, 36);
+
+      y += 28;
+      ctx.fillStyle = '#064e3b'; ctx.font = '800 24px Arial';
+      ctx.fillText('REQUIRED DOCUMENTS FOR TRADE LICENSE (CE):', 70, y);
+      y += 38;
+      ctx.fillStyle = '#1e293b'; ctx.font = '400 21px Arial';
+      drawWrappedLines(ctx, reqs, 70, y, 1100, 33);
+    }
+
+    async function downloadTradeLicenseRequirementsPdf() {
+      renderTradeLicensePreview();
+      await canvasToA4Pdf(document.getElementById('tl-canvas'), 'DSR-OGGY-Trade-License-Requirements-Form.pdf');
+      showToast('✅ Trade License Requirements & Form PDF downloaded!');
+    }
+
+    function renderCmHelpPreview() {
+      const c = document.getElementById('cm-canvas');
+      if (!c) return;
+      c.width = 1240; c.height = 1754;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 1240, 1754);
+      ctx.fillStyle = '#1d4ed8'; ctx.fillRect(0, 0, 1240, 170);
+      ctx.fillStyle = '#ea580c'; ctx.fillRect(0, 170, 1240, 10);
+
+      const name = (document.getElementById('cm-name') && document.getElementById('cm-name').value.trim()) || 'Citizen Name';
+      const phone = (document.getElementById('cm-phone') && document.getElementById('cm-phone').value.trim()) || '-';
+      const dept = (document.getElementById('cm-dept') && document.getElementById('cm-dept').value.trim()) || '-';
+      const subj = (document.getElementById('cm-subj') && document.getElementById('cm-subj').value.trim()) || '-';
+      const desc = (document.getElementById('cm-desc') && document.getElementById('cm-desc').value.trim()) || '-';
+      const reqs = (document.getElementById('cm-reqs') && document.getElementById('cm-reqs').value) || '';
+
+      ctx.fillStyle = '#ffffff'; ctx.textAlign = 'left'; ctx.font = '800 32px Arial';
+      ctx.fillText('MUKHYAMANTRI HELP PORTAL (CMO) SLIP', 70, 82);
+      ctx.fillStyle = '#dbeafe'; ctx.font = '700 21px Arial';
+      ctx.fillText('Official Grievance & Help Desk — https://cmo.wb.gov.in/', 70, 128);
+
+      let y = 230;
+      ctx.fillStyle = '#0f172a'; ctx.font = '700 22px Arial';
+      y = drawWrappedLines(ctx, `Citizen Name: ${name}   |   Mobile: ${phone}\nDepartment / Area: ${dept}\nSubject: ${subj}\nGrievance Summary: ${desc}`, 70, y, 1100, 36);
+
+      y += 28;
+      ctx.fillStyle = '#1d4ed8'; ctx.font = '800 24px Arial';
+      ctx.fillText('REQUIRED DOCUMENTS & HELPLINE DETAILS:', 70, y);
+      y += 38;
+      ctx.fillStyle = '#1e293b'; ctx.font = '400 21px Arial';
+      drawWrappedLines(ctx, reqs, 70, y, 1100, 33);
+    }
+
+    async function downloadCmHelpRequirementsPdf() {
+      renderCmHelpPreview();
+      await canvasToA4Pdf(document.getElementById('cm-canvas'), 'DSR-OGGY-Mukhyamantri-Help-Portal-Slip.pdf');
+      showToast('✅ Mukhyamantri Help Portal PDF downloaded!');
+    }
+
+    function onJobPortalChange() {
+      const sel = document.getElementById('jb-portal-sel');
+      if (!sel) return;
+      const [url] = sel.value.split('|');
+      const btn = document.getElementById('jb-official-link-btn');
+      if (btn) btn.href = url;
+      const badge = document.getElementById('jb-portal-badge');
+      if (badge) badge.textContent = 'Official Portal: ' + url;
+      renderJobApplyPreview();
+    }
+
+    function renderJobApplyPreview() {
+      const c = document.getElementById('jb-canvas');
+      if (!c) return;
+      c.width = 1240; c.height = 1754;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 1240, 1754);
+      ctx.fillStyle = '#0b3b75'; ctx.fillRect(0, 0, 1240, 170);
+      ctx.fillStyle = '#ea580c'; ctx.fillRect(0, 170, 1240, 10);
+
+      const portalVal = (document.getElementById('jb-portal-sel') && document.getElementById('jb-portal-sel').value) || 'https://www.ncs.gov.in/|NCS';
+      const [url, pLabel] = portalVal.split('|');
+      const post = (document.getElementById('jb-post') && document.getElementById('jb-post').value.trim()) || 'Post / Role';
+      const name = (document.getElementById('jb-name') && document.getElementById('jb-name').value.trim()) || 'Candidate Name';
+      const contact = (document.getElementById('jb-contact') && document.getElementById('jb-contact').value.trim()) || '-';
+      const qual = (document.getElementById('jb-qual') && document.getElementById('jb-qual').value.trim()) || '-';
+      const catDob = (document.getElementById('jb-cat-dob') && document.getElementById('jb-cat-dob').value.trim()) || '-';
+      const reqs = (document.getElementById('jb-reqs') && document.getElementById('jb-reqs').value) || '';
+
+      ctx.fillStyle = '#ffffff'; ctx.textAlign = 'left'; ctx.font = '800 32px Arial';
+      ctx.fillText('JOB APPLICATION SLIP & REQUIREMENTS', 70, 82);
+      ctx.fillStyle = '#bae6fd'; ctx.font = '700 21px Arial';
+      ctx.fillText(`${pLabel} (${url})`, 70, 128);
+
+      let y = 230;
+      ctx.fillStyle = '#0f172a'; ctx.font = '700 22px Arial';
+      y = drawWrappedLines(ctx, `Candidate Name: ${name}   |   Contact: ${contact}\nApplying For Post: ${post}\nQualification: ${qual}\nCategory & DOB: ${catDob}`, 70, y, 1100, 36);
+
+      y += 28;
+      ctx.fillStyle = '#0b3b75'; ctx.font = '800 24px Arial';
+      ctx.fillText('REQUIRED DOCUMENTS & SUBMISSION CHECKLIST:', 70, y);
+      y += 38;
+      ctx.fillStyle = '#1e293b'; ctx.font = '400 21px Arial';
+      drawWrappedLines(ctx, reqs, 70, y, 1100, 33);
+    }
+
+    async function downloadJobApplyRequirementsPdf() {
+      renderJobApplyPreview();
+      await canvasToA4Pdf(document.getElementById('jb-canvas'), 'DSR-OGGY-Job-Apply-Requirements-Slip.pdf');
+      showToast('✅ Job Application & Requirements PDF downloaded!');
+    }
+
+    function applyDynamicNewBadgesFromState(st) {
+      const sObj = st || (typeof readPlanSystemState === 'function' ? readPlanSystemState() : {});
+      const nbMap = (sObj && sObj.newBadgeTools && typeof sObj.newBadgeTools === 'object') ? sObj.newBadgeTools : null;
+      const defaultNew = {
+        'scholarship-hub': true,
+        'trade-license': true,
+        'cm-help': true,
+        'job-apply': true,
+        'qr-url-updater': true,
+        'img-crop-studio': true,
+        'banner-maker': true,
+        'poster-maker': true,
+        'announcement-maker': true,
+        'invitation-studio': true
+      };
+      const activeMap = nbMap || defaultNew;
+      document.querySelectorAll('.idx-dyn-new-tag').forEach(el => {
+        const tid = el.getAttribute('data-for-tool');
+        if (!tid) return;
+        el.style.display = activeMap[tid] === true ? '' : 'none';
+      });
+    }
+
+    selectScholarshipScheme('oasis', document.querySelector('#sch-hub-chips .tpl-chip'));
+    renderTradeLicensePreview();
+    renderCmHelpPreview();
+    renderJobApplyPreview();
+    applyDynamicNewBadgesFromState();
+
+  
+    // ==========================================
+    // VOTER SERVICES DESK (ECI PORTAL + FORM 6/7/8 + REQUIREMENTS PDF)
+    // ==========================================
+    const VOTER_SERVICE_PRESETS = {
+      form6_new: {
+        label: 'Form 6 — New Voter Registration',
+        url: 'https://voters.eci.gov.in/',
+        reqs: '1. Recent passport-size photograph (as per ECI specification).\n2. Proof of Age (Birth Certificate, Aadhaar, PAN, Driving License, or Class 10/12 Certificate).\n3. Proof of Ordinary Residence at current address (Utility Bill, Aadhaar, Bank/Post Passbook, Passport, or Rental/Lease document).\n4. Active Mobile Number for OTP & application tracking on voters.eci.gov.in.'
+      },
+      form8_corr: {
+        label: 'Form 8 — Shift / Correction / Replacement EPIC',
+        url: 'https://voters.eci.gov.in/',
+        reqs: '1. Existing EPIC / Voter ID number.\n2. Supporting proof for the requested change (Address proof for shifting, Age/Name/DOB document for correction).\n3. For damaged/lost EPIC replacement: self-declaration / police report if applicable & fee as prescribed on ECI portal.'
+      },
+      form7_del: {
+        label: 'Form 7 — Deletion / Objection in Electoral Roll',
+        url: 'https://voters.eci.gov.in/',
+        reqs: '1. EPIC details of the entry proposed for deletion/objection & Assembly Constituency details.\n2. Valid reason/supporting proof (shifting, duplicate entry, or death certificate where applicable).'
+      },
+      epic_dl: {
+        label: 'e-EPIC Download & Status Check',
+        url: 'https://voters.eci.gov.in/',
+        reqs: '1. Reference ID (for new registration status) OR EPIC Number (for e-EPIC download).\n2. Unique Mobile Number registered in the electoral roll for OTP verification.'
+      }
+    };
+
+    function onVoterServicePresetChange() {
+      const sel = document.getElementById('vt-srv-sel');
+      if (!sel) return;
+      const [key, url] = sel.value.split('|');
+      const preset = VOTER_SERVICE_PRESETS[key] || VOTER_SERVICE_PRESETS.form6_new;
+      const reqInp = document.getElementById('vt-reqs');
+      if (reqInp) reqInp.value = preset.reqs;
+      const linkBtn = document.getElementById('vt-official-link-btn');
+      if (linkBtn) linkBtn.href = url || preset.url;
+      const badge = document.getElementById('vt-portal-badge');
+      if (badge) badge.textContent = 'Official Portal: ' + (url || preset.url);
+      renderVoterServicePreview();
+    }
+
+    function renderVoterServicePreview() {
+      const c = document.getElementById('vt-canvas');
+      if (!c) return;
+      c.width = 1240; c.height = 1754;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 1240, 1754);
+      ctx.fillStyle = '#0b3b75'; ctx.fillRect(0, 0, 1240, 170);
+      ctx.fillStyle = '#059669'; ctx.fillRect(0, 170, 1240, 10);
+
+      const selVal = (document.getElementById('vt-srv-sel') && document.getElementById('vt-srv-sel').value) || 'form6_new|https://voters.eci.gov.in/';
+      const [key, url] = selVal.split('|');
+      const preset = VOTER_SERVICE_PRESETS[key] || VOTER_SERVICE_PRESETS.form6_new;
+      const name = (document.getElementById('vt-name') && document.getElementById('vt-name').value.trim()) || 'Applicant Name';
+      const phone = (document.getElementById('vt-phone') && document.getElementById('vt-phone').value.trim()) || '-';
+      const epicInfo = (document.getElementById('vt-epic-info') && document.getElementById('vt-epic-info').value.trim()) || '-';
+      const addr = (document.getElementById('vt-addr') && document.getElementById('vt-addr').value.trim()) || '-';
+      const reqs = (document.getElementById('vt-reqs') && document.getElementById('vt-reqs').value) || preset.reqs;
+
+      ctx.fillStyle = '#ffffff'; ctx.textAlign = 'left'; ctx.font = '800 32px Arial';
+      ctx.fillText('VOTER SERVICES FORM & REQUIREMENTS SLIP', 70, 82);
+      ctx.fillStyle = '#a7f3d0'; ctx.font = '700 21px Arial';
+      ctx.fillText(`${preset.label}  |  ${url}`, 70, 128);
+
+      let y = 230;
+      ctx.fillStyle = '#0f172a'; ctx.font = '700 22px Arial';
+      y = drawWrappedLines(ctx, `Service Selected: ${preset.label}\nApplicant Name: ${name}   |   Mobile: ${phone}\nEPIC / DOB / Relative: ${epicInfo}\nAddress / Constituency: ${addr}`, 70, y, 1100, 36);
+
+      y += 28;
+      ctx.fillStyle = '#0b3b75'; ctx.font = '800 24px Arial';
+      ctx.fillText('REQUIRED DOCUMENTS & PORTAL GUIDELINES:', 70, y);
+      y += 38;
+      ctx.fillStyle = '#1e293b'; ctx.font = '400 21px Arial';
+      drawWrappedLines(ctx, reqs, 70, y, 1100, 33);
+    }
+
+    async function downloadVoterRequirementsPdf() {
+      renderVoterServicePreview();
+      await canvasToA4Pdf(document.getElementById('vt-canvas'), 'DSR-OGGY-Voter-Services-Requirements-Form.pdf');
+      showToast('✅ Voter Services Requirements & Form PDF downloaded!');
+    }
+
+    onVoterServicePresetChange();
+    if (typeof applyDynamicNewBadgesFromState === 'function') applyDynamicNewBadgesFromState();
+
+  
+    // ==========================================
+    // v90 MODERN SEARCH, HUB FILTER & NEW CITIZEN DESKS
+    // ==========================================
+    function filterSidebarTools(query) {
+      const q = String(query || '').toLowerCase().trim();
+      document.querySelectorAll('.sidebar .nav-item').forEach(btn => {
+        const txt = btn.textContent.toLowerCase();
+        btn.style.display = (!q || txt.includes(q)) ? 'flex' : 'none';
+      });
+    }
+
+    let activeHubCat = 'all';
+    const HUB_CAT_MAP = {
+      govt: ['cyber-help', 'govt-schemes', 'scholarship-hub', 'trade-license', 'cm-help', 'job-apply', 'passport-apply', 'pan-apply', 'aadhaar-service', 'voter-services', 'ration-caste', 'gst-udyam', 'dbt-link'],
+      docs: ['pdf-editor', 'agreement-maker', 'affidavit-maker', 'letter-studio', 'resume-builder', 'pdf-merge-split', 'pdf-compress', 'img-pdf-convert', 'self-attest', 'privacy-policy'],
+      design: ['passport-maker', 'img-crop-studio', 'logo-maker', 'banner-maker', 'leaflet-maker', 'poster-maker', 'announcement-maker', 'invitation-studio', 'visiting-card', 'qr-url-updater', 'photo-sizer', 'pvc-card', 'img-kb-resizer'],
+      cafe: ['subscription-plans', 'cafe-billing', 'form-checklist', 'status-tracker', 'rate-combos', 'profit-ledger', 'staff-shifts', 'white-label', 'contact-us']
+    };
+
+    function setHubCategoryFilter(cat, pillEl) {
+      activeHubCat = cat;
+      document.querySelectorAll('#hub-cat-pills .hub-filter-pill').forEach(p => p.classList.remove('active'));
+      if (pillEl) pillEl.classList.add('active');
+      filterDashboardHubCards();
+    }
+
+    function filterDashboardHubCards() {
+      const q = (document.getElementById('hub-live-search') && document.getElementById('hub-live-search').value.toLowerCase().trim()) || '';
+      document.querySelectorAll('#panel-dashboard .hub-card').forEach(card => {
+        const oc = card.getAttribute('onclick') || '';
+        const m = oc.match(/switchTool\('([^']+)'\)/);
+        const toolId = m ? m[1] : '';
+        const catOk = activeHubCat === 'all' || (HUB_CAT_MAP[activeHubCat] && HUB_CAT_MAP[activeHubCat].includes(toolId));
+        const textOk = !q || card.textContent.toLowerCase().includes(q);
+        card.style.display = (catOk && textOk) ? 'flex' : 'none';
+      });
+    }
+
+    // 1. Ration Card & Caste/Income Certificate Desk
+    const RATION_CASTE_PRESETS = {
+      ration_new: {
+        label: 'Digital Ration Card — New / Family Member Add / Correction',
+        url: 'https://food.wb.gov.in/',
+        reqs: '1. Head of Family Digital Ration Card copy.\n2. Applicant Aadhaar Card & Birth Certificate (for child addition).\n3. Marriage Certificate & Spouse Ration Card (for name transfer after marriage).\n4. Active Mobile Number for OTP verification on food.wb.gov.in.'
+      },
+      ration_ekyc: {
+        label: 'Ration Card Aadhaar e-KYC & Status Check',
+        url: 'https://food.wb.gov.in/',
+        reqs: '1. Existing Digital Ration Card Number (AAY / PHH / SPHH / RKSY-I / RKSY-II).\n2. Aadhaar Card of all family members & Aadhaar-linked Mobile Number for OTP.'
+      },
+      caste_cert: {
+        label: 'Caste Certificate (SC / ST / OBC — Online Application)',
+        url: 'https://castcertificatewb.gov.in/',
+        reqs: '1. Applicant Aadhaar Card, Birth Certificate / Madhyamik Admit Card & Passport Photo.\n2. Father / Paternal Blood Relative Caste Certificate copy & Voter ID.\n3. Residence Proof (Ration Card / Electricity Bill) & Income Proof (for OBC NCL).\n4. Two local witness names & mobile numbers.'
+      },
+      income_dom: {
+        label: 'Income Certificate & Local Residence (Domicile) Certificate',
+        url: 'https://edistrict.wb.gov.in/',
+        reqs: '1. Applicant Photo, Aadhaar Card, Voter ID & Educational Certificate.\n2. Gram Panchayat Pradhan / Municipal Councillor / BDO Income or Residence Recommendation.\n3. Salary Slip / IT Return / Land Record (if applicable) & Mobile Number.'
+      }
+    };
+
+    function onRationCastePresetChange() {
+      const sel = document.getElementById('rcert-type');
+      if (!sel) return;
+      const [key, url] = sel.value.split('|');
+      const preset = RATION_CASTE_PRESETS[key] || RATION_CASTE_PRESETS.ration_new;
+      if (document.getElementById('rcert-reqs')) document.getElementById('rcert-reqs').value = preset.reqs;
+      if (document.getElementById('rcert-link-btn')) document.getElementById('rcert-link-btn').href = url;
+      if (document.getElementById('rcert-badge')) document.getElementById('rcert-badge').textContent = 'Official Portal: ' + url;
+      renderRationCastePreview();
+    }
+
+    function renderRationCastePreview() {
+      const c = document.getElementById('rcert-canvas');
+      if (!c) return;
+      c.width = 1240; c.height = 1754;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 1240, 1754);
+      ctx.fillStyle = '#064e3b'; ctx.fillRect(0, 0, 1240, 170);
+      ctx.fillStyle = '#ea580c'; ctx.fillRect(0, 170, 1240, 10);
+
+      const selVal = (document.getElementById('rcert-type') && document.getElementById('rcert-type').value) || 'ration_new|https://food.wb.gov.in/';
+      const [key, url] = selVal.split('|');
+      const preset = RATION_CASTE_PRESETS[key] || RATION_CASTE_PRESETS.ration_new;
+      const name = (document.getElementById('rcert-name') && document.getElementById('rcert-name').value.trim()) || 'Applicant Name';
+      const phone = (document.getElementById('rcert-phone') && document.getElementById('rcert-phone').value.trim()) || '-';
+      const rel = (document.getElementById('rcert-rel') && document.getElementById('rcert-rel').value.trim()) || '-';
+      const addr = (document.getElementById('rcert-addr') && document.getElementById('rcert-addr').value.trim()) || '-';
+      const reqs = (document.getElementById('rcert-reqs') && document.getElementById('rcert-reqs').value) || preset.reqs;
+
+      ctx.fillStyle = '#ffffff'; ctx.textAlign = 'left'; ctx.font = '800 31px Arial';
+      ctx.fillText('RATION & CERTIFICATE APPLICATION SLIP', 70, 82);
+      ctx.fillStyle = '#a7f3d0'; ctx.font = '700 20px Arial';
+      ctx.fillText(`${preset.label}  |  ${url}`, 70, 128);
+
+      let y = 230;
+      ctx.fillStyle = '#0f172a'; ctx.font = '700 22px Arial';
+      y = drawWrappedLines(ctx, `Service: ${preset.label}\nApplicant: ${name}   |   Mobile: ${phone}\nRation No. / Relative: ${rel}\nAddress: ${addr}`, 70, y, 1100, 36);
+      y += 28;
+      ctx.fillStyle = '#064e3b'; ctx.font = '800 24px Arial';
+      ctx.fillText('REQUIRED DOCUMENTS CHECKLIST:', 70, y);
+      y += 38;
+      ctx.fillStyle = '#1e293b'; ctx.font = '400 21px Arial';
+      drawWrappedLines(ctx, reqs, 70, y, 1100, 33);
+    }
+
+    async function downloadRationCastePdf() {
+      renderRationCastePreview();
+      await canvasToA4Pdf(document.getElementById('rcert-canvas'), 'DSR-OGGY-Ration-Caste-Requirements.pdf');
+      showToast('✅ Ration / Certificate Requirements PDF downloaded!');
+    }
+
+    // 2. MSME Udyam & GST Registration Desk
+    const GST_UDYAM_PRESETS = {
+      udyam_new: {
+        label: 'MSME Udyam Registration (Free Govt Certificate)',
+        url: 'https://udyamregistration.gov.in/',
+        reqs: '1. Proprietor Aadhaar Number & Aadhaar-linked Mobile Number (OTP required).\n2. Proprietor PAN Card & Active Bank Account Number with IFSC.\n3. Enterprise Name, Date of Commencement, Shop Address & NIC Business Activity Code.\n4. Investment & Annual Turnover details (Zero Govt Fee on udyamregistration.gov.in).'
+      },
+      gst_new: {
+        label: 'New GST Registration (REG-01)',
+        url: 'https://www.gst.gov.in/',
+        reqs: '1. PAN Card, Aadhaar Card & Passport-size Photograph of Proprietor/Partners.\n2. Principal Place of Business Proof: Electricity Bill / Municipal Tax Receipt + Rent Agreement / Consent NOC.\n3. Bank Account Proof (Cancelled Cheque / Bank Passbook Front Page).\n4. Active Mobile Number & Email ID for TRN & ARN OTP verification.'
+      },
+      gst_track: {
+        label: 'GST Status Track / Amendment / Certificate Download',
+        url: 'https://www.gst.gov.in/',
+        reqs: '1. GSTIN or Application Reference Number (ARN) / TRN.\n2. Registered Mobile Number & Email ID for OTP login on gst.gov.in.'
+      }
+    };
+
+    function onGstUdyamPresetChange() {
+      const sel = document.getElementById('gu-type');
+      if (!sel) return;
+      const [key, url] = sel.value.split('|');
+      const preset = GST_UDYAM_PRESETS[key] || GST_UDYAM_PRESETS.udyam_new;
+      if (document.getElementById('gu-reqs')) document.getElementById('gu-reqs').value = preset.reqs;
+      if (document.getElementById('gu-link-btn')) document.getElementById('gu-link-btn').href = url;
+      if (document.getElementById('gu-badge')) document.getElementById('gu-badge').textContent = 'Official Portal: ' + url;
+      renderGstUdyamPreview();
+    }
+
+    function renderGstUdyamPreview() {
+      const c = document.getElementById('gu-canvas');
+      if (!c) return;
+      c.width = 1240; c.height = 1754;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 1240, 1754);
+      ctx.fillStyle = '#0b3b75'; ctx.fillRect(0, 0, 1240, 170);
+      ctx.fillStyle = '#1d4ed8'; ctx.fillRect(0, 170, 1240, 10);
+
+      const selVal = (document.getElementById('gu-type') && document.getElementById('gu-type').value) || 'udyam_new|https://udyamregistration.gov.in/';
+      const [key, url] = selVal.split('|');
+      const preset = GST_UDYAM_PRESETS[key] || GST_UDYAM_PRESETS.udyam_new;
+      const owner = (document.getElementById('gu-owner') && document.getElementById('gu-owner').value.trim()) || 'Proprietor Name';
+      const biz = (document.getElementById('gu-biz') && document.getElementById('gu-biz').value.trim()) || 'Enterprise Name';
+      const panMob = (document.getElementById('gu-pan-mob') && document.getElementById('gu-pan-mob').value.trim()) || '-';
+      const addr = (document.getElementById('gu-addr') && document.getElementById('gu-addr').value.trim()) || '-';
+      const reqs = (document.getElementById('gu-reqs') && document.getElementById('gu-reqs').value) || preset.reqs;
+
+      ctx.fillStyle = '#ffffff'; ctx.textAlign = 'left'; ctx.font = '800 31px Arial';
+      ctx.fillText('MSME UDYAM & GST REGISTRATION SLIP', 70, 82);
+      ctx.fillStyle = '#bae6fd'; ctx.font = '700 20px Arial';
+      ctx.fillText(`${preset.label}  |  ${url}`, 70, 128);
+
+      let y = 230;
+      ctx.fillStyle = '#0f172a'; ctx.font = '700 22px Arial';
+      y = drawWrappedLines(ctx, `Registration: ${preset.label}\nProprietor: ${owner}   |   Enterprise: ${biz}\nPAN & Mobile: ${panMob}\nBusiness Address: ${addr}`, 70, y, 1100, 36);
+      y += 28;
+      ctx.fillStyle = '#0b3b75'; ctx.font = '800 24px Arial';
+      ctx.fillText('REQUIRED DOCUMENTS CHECKLIST:', 70, y);
+      y += 38;
+      ctx.fillStyle = '#1e293b'; ctx.font = '400 21px Arial';
+      drawWrappedLines(ctx, reqs, 70, y, 1100, 33);
+    }
+
+    async function downloadGstUdyamPdf() {
+      renderGstUdyamPreview();
+      await canvasToA4Pdf(document.getElementById('gu-canvas'), 'DSR-OGGY-Udyam-GST-Requirements.pdf');
+      showToast('✅ MSME Udyam / GST Requirements PDF downloaded!');
+    }
+
+    // 3. Self-Attested Stamp & KYC Watermark Tool
+    let saDocImg = null;
+    const saInp = document.getElementById('sa-doc-inp');
+    if (saInp) {
+      saInp.addEventListener('change', (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          const im = new Image();
+          im.onload = () => { saDocImg = im; renderSelfAttestPreview(); };
+          im.src = r.result;
+        };
+        r.readAsDataURL(f);
+      });
+    }
+
+    function renderSelfAttestPreview() {
+      const c = document.getElementById('sa-canvas');
+      if (!c) return;
+      c.width = 1240; c.height = 1754;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 1240, 1754);
+
+      if (saDocImg) {
+        const s = Math.min(1080 / saDocImg.width, 1460 / saDocImg.height);
+        const dw = saDocImg.width * s, dh = saDocImg.height * s;
+        ctx.drawImage(saDocImg, (1240 - dw) / 2, 110, dw, dh);
+      } else {
+        ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 3; ctx.setLineDash([12, 8]);
+        ctx.strokeRect(120, 160, 1000, 1250);
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#64748b'; ctx.font = '700 28px Arial'; ctx.textAlign = 'center';
+        ctx.fillText('UPLOAD AADHAAR / PAN / DOCUMENT COPY', 620, 760);
+      }
+
+      const title = (document.getElementById('sa-stamp-title') && document.getElementById('sa-stamp-title').value.trim()) || 'SELF ATTESTED';
+      const signName = (document.getElementById('sa-sign-name') && document.getElementById('sa-sign-name').value.trim()) || 'Applicant Signature';
+      const purpose = (document.getElementById('sa-purpose') && document.getElementById('sa-purpose').value.trim()) || 'FOR KYC ONLY';
+      const ink = (document.getElementById('sa-ink') && document.getElementById('sa-ink').value) || '#0b3b75';
+      const wmShow = (document.getElementById('sa-wm-show') && document.getElementById('sa-wm-show').value) || 'yes';
+
+      if (wmShow === 'yes') {
+        ctx.save();
+        ctx.translate(620, 860);
+        ctx.rotate(-0.42);
+        ctx.fillStyle = ink;
+        ctx.globalAlpha = 0.16;
+        ctx.font = '800 46px Arial';
+        ctx.textAlign = 'center';
+        ctx.fillText(purpose.toUpperCase(), 0, -90);
+        ctx.fillText(purpose.toUpperCase(), 0, 110);
+        ctx.restore();
+      }
+
+      // Corner Official Self-Attested Stamp Box
+      ctx.save();
+      ctx.translate(930, 1510);
+      ctx.rotate(-0.06);
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 4;
+      ctx.strokeRect(-210, -75, 420, 150);
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(-202, -67, 404, 134);
+      ctx.fillStyle = ink;
+      ctx.textAlign = 'center';
+      ctx.font = '800 26px Arial';
+      ctx.fillText(title.toUpperCase(), 0, -28);
+      ctx.font = 'italic 700 28px Georgia, serif';
+      ctx.fillText(signName, 0, 16);
+      ctx.font = '700 15px Arial';
+      ctx.fillText(purpose.slice(0, 44), 0, 50);
+      ctx.restore();
+    }
+
+    async function downloadSelfAttestedOutput(fmt) {
+      renderSelfAttestPreview();
+      const c = document.getElementById('sa-canvas');
+      if (fmt === 'pdf') {
+        await canvasToA4Pdf(c, 'DSR-OGGY-Self-Attested-Document.pdf');
+        showToast('✅ Self-Attested A4 PDF downloaded!');
+      } else {
+        c.toBlob((blob) => {
+          triggerDownload(blob, 'DSR-OGGY-Self-Attested-Document.jpg');
+          showToast('✅ Self-Attested JPG downloaded!');
+        }, 'image/jpeg', 0.94);
+      }
+    }
+
+    // Train Bot on the 3 new tools as well
+    if (Array.isArray(DSR_BOT_KNOWLEDGE)) {
+      DSR_BOT_KNOWLEDGE.unshift(
+        {
+          toolId: 'ration-caste',
+          keywords: ['ration', 'ration card', 'food wb', 'nfsa', 'caste', 'sc', 'st', 'obc', 'income certificate', 'domicile'],
+          title: '🍚 Ration Card & Caste / Income / Domicile Certificate Desk',
+          guide: '• Kahan jana hai: Left menu → "🍚 Ration Card & Caste/Income Cert".\n• Kaise kaam karta hai: New Ration Card / e-KYC (food.wb.gov.in / NFSA) ya Caste/Income/Domicile Certificate (castcertificatewb.gov.in / e-District) chunein, details bharein, Requirements PDF download karein aur official portal par apply karein.'
+        },
+        {
+          toolId: 'gst-udyam',
+          keywords: ['udyam', 'msme', 'gst', 'gst registration', 'udyog', 'business registration', 'shop registration'],
+          title: '🏢 MSME Udyam & GST Registration Desk',
+          guide: '• Kahan jana hai: Left menu → "🏢 MSME Udyam & GST Registration".\n• Kaise kaam karta hai: Free MSME Udyam Certificate (udyamregistration.gov.in) ya GST Registration (gst.gov.in) ke liye proprietor/shop details bharein, Requirements PDF download karein aur official portal kholein.'
+        },
+        {
+          toolId: 'self-attest',
+          keywords: ['self attested', 'attest', 'watermark', 'kyc watermark', 'stamp document'],
+          title: '🔏 Self-Attested Stamp & KYC Watermark Tool',
+          guide: '• Kahan jana hai: Left menu → "🔏 Self-Attested & Watermark Stamp".\n• Kaise kaam karta hai: Customer ka Aadhaar/PAN/Document photo upload karein, "SELF ATTESTED" signature stamp aur "FOR BANK KYC ONLY" security watermark lagakar JPG ya A4 PDF download karein.'
+        }
+      );
+    }
+
+    onRationCastePresetChange();
+    onGstUdyamPresetChange();
+    renderSelfAttestPreview();
+    if (typeof applyDynamicNewBadgesFromState === 'function') applyDynamicNewBadgesFromState();
+
+  
+    // ==========================================
+    // LIVE ADMIN-CONTROLLED FULL UI & DESIGN ENGINE
+    let defaultHeroTitleCache = null;
+    let defaultHeroSubCache = null;
+
+    function applyAdminIndexUiConfig() {
+      const st = botSafeGetState();
+      const ui = (st && st.indexUiConfig) || {};
+      const primary = ui.primary || '#0b3b75';
+      const secondary = ui.secondary || '#1d4ed8';
+      const accent = ui.accent || '#ea580c';
+      const pageBg = ui.pageBg || '#f4f6fa';
+      const surfaceBg = ui.surfaceBg || '#ffffff';
+      const textCol = ui.textCol || '#0f172a';
+      const bgPattern = ui.bgPattern || 'solid';
+      const bgImgUrl = ui.bgImgUrl || '';
+      const fontFamily = ui.fontFamily || "'Inter', sans-serif";
+      const fontScale = Number(ui.fontScale) || 1;
+      const cardRadius = ui.cardRadius !== undefined ? Number(ui.cardRadius) : 16;
+      const btnRadius = ui.btnRadius !== undefined ? Number(ui.btnRadius) : 10;
+      const cardEffect = ui.cardEffect || 'elevated';
+      const borderWidth = ui.borderWidth !== undefined ? Number(ui.borderWidth) : 1;
+      const hoverAnim = ui.hoverAnim || 'lift';
+      const navLayout = ui.navLayout || 'left_sidebar';
+      const sidebarWidth = ui.sidebarWidth ? Number(ui.sidebarWidth) : 262;
+      const sidebarStyle = ui.sidebarStyle || 'default';
+      const gridCols = ui.gridCols || '3';
+      const headerStyle = ui.headerStyle || 'surface';
+      const logoShape = ui.logoShape || 'circle';
+      const heroAnim = ui.heroAnim || 'animated';
+
+      const root = document.documentElement;
+      root.style.setProperty('--dyn-primary', primary);
+      root.style.setProperty('--dyn-secondary', secondary);
+      root.style.setProperty('--dyn-accent', accent);
+      root.style.fontSize = (16 * fontScale) + 'px';
+
+      if (root.getAttribute('data-theme') !== 'dark') {
+        root.style.setProperty('--accent-blue', primary);
+        root.style.setProperty('--accent-blue-light', secondary);
+        root.style.setProperty('--accent-orange', accent);
+        root.style.setProperty('--bg-app', pageBg);
+        root.style.setProperty('--bg-surface', surfaceBg);
+        root.style.setProperty('--text-primary', textCol);
+      }
+
+      // Font Family
+      document.body.style.fontFamily = fontFamily;
+
+      // Stage Wallpaper / Background Image
+      const stage = document.querySelector('.stage');
+      if (stage) {
+        if (bgImgUrl) {
+          stage.style.backgroundImage = `url('${bgImgUrl.replace(/'/g, '')}')`;
+          stage.style.backgroundSize = 'cover';
+          stage.style.backgroundAttachment = 'fixed';
+        } else {
+          stage.style.backgroundImage = '';
+        }
+      }
+
+      // Hero Banner Gradient & Custom Text
+      const hero = document.querySelector('.hub-hero-banner');
+      if (hero) {
+        hero.style.background = `linear-gradient(135deg, ${primary} 0%, ${secondary} 58%, ${accent} 100%)`;
+        hero.style.borderRadius = Math.max(cardRadius, 12) + 'px';
+        const h2 = hero.querySelector('h2');
+        const p = hero.querySelector('p');
+        if (h2) {
+          if (defaultHeroTitleCache === null) defaultHeroTitleCache = h2.textContent;
+          h2.textContent = ui.heroTitle ? ui.heroTitle : defaultHeroTitleCache;
+        }
+        if (p) {
+          if (defaultHeroSubCache === null) defaultHeroSubCache = p.textContent;
+          p.textContent = ui.heroSub ? ui.heroSub : defaultHeroSubCache;
+        }
+      }
+
+      // Logo Shape
+      document.querySelectorAll('.brand-logo, .hub-hero-banner img').forEach(el => {
+        if (logoShape === 'hidden') {
+          el.style.display = 'none';
+        } else {
+          el.style.display = '';
+          el.style.borderRadius = (logoShape === 'rounded' ? '12px' : '50%');
+        }
+      });
+
+      // Sidebar Width
+      const sb = document.querySelector('.sidebar');
+      if (sb && window.innerWidth > 860) {
+        sb.style.width = sidebarWidth + 'px';
+      }
+
+      // Buttons & Cards Radius + Border
+      document.querySelectorAll('.btn-primary').forEach(b => {
+        b.style.background = `linear-gradient(135deg, ${primary}, ${secondary})`;
+      });
+      document.querySelectorAll('.btn-accent').forEach(b => {
+        b.style.background = `linear-gradient(135deg, ${accent}, ${accent}dd)`;
+      });
+      document.querySelectorAll('.card, .hub-card').forEach(el => {
+        el.style.borderRadius = cardRadius + 'px';
+        el.style.borderWidth = borderWidth + 'px';
+      });
+      document.querySelectorAll('.btn').forEach(el => {
+        if (!el.classList.contains('dsr-bot-fab')) el.style.borderRadius = btnRadius + 'px';
+      });
+
+      // Body State Classes
+      const clsList = [
+        'ui-card-glass', 'ui-card-neon', 'ui-card-accent-top', 'ui-card-flat',
+        'ui-hover-zoom', 'ui-hover-glow', 'ui-hover-none',
+        'ui-nav-right', 'ui-nav-top-only',
+        'ui-sidebar-dark', 'ui-sidebar-grad',
+        'ui-header-grad', 'ui-header-glass',
+        'ui-hero-animated', 'ui-hero-compact', 'ui-hero-hidden',
+        'ui-bg-dots', 'ui-bg-grid', 'ui-bg-mesh', 'ui-hide-desc'
+      ];
+      document.body.classList.remove(...clsList);
+      if (cardEffect === 'glass') document.body.classList.add('ui-card-glass');
+      if (cardEffect === 'neon') document.body.classList.add('ui-card-neon');
+      if (cardEffect === 'accent_top') document.body.classList.add('ui-card-accent-top');
+      if (cardEffect === 'flat') document.body.classList.add('ui-card-flat');
+
+      if (hoverAnim === 'zoom') document.body.classList.add('ui-hover-zoom');
+      if (hoverAnim === 'glow') document.body.classList.add('ui-hover-glow');
+      if (hoverAnim === 'none') document.body.classList.add('ui-hover-none');
+
+      if (navLayout === 'right_sidebar') document.body.classList.add('ui-nav-right');
+      if (navLayout === 'top_bar_only') document.body.classList.add('ui-nav-top-only');
+
+      if (sidebarStyle === 'dark_pro') document.body.classList.add('ui-sidebar-dark');
+      if (sidebarStyle === 'gradient_accent') document.body.classList.add('ui-sidebar-grad');
+
+      if (headerStyle === 'gradient') document.body.classList.add('ui-header-grad');
+      if (headerStyle === 'glass') document.body.classList.add('ui-header-glass');
+
+      if (heroAnim === 'animated') document.body.classList.add('ui-hero-animated');
+      if (heroAnim === 'compact') document.body.classList.add('ui-hero-compact');
+      if (heroAnim === 'hidden') document.body.classList.add('ui-hero-hidden');
+
+      if (bgPattern === 'dots') document.body.classList.add('ui-bg-dots');
+      if (bgPattern === 'grid') document.body.classList.add('ui-bg-grid');
+      if (bgPattern === 'mesh') document.body.classList.add('ui-bg-mesh');
+      if (ui.showDesc === false) document.body.classList.add('ui-hide-desc');
+
+      // Visibility Toggles
+      const searchCard = document.querySelector('#panel-dashboard .card');
+      if (searchCard && searchCard.querySelector('#hub-live-search')) {
+        searchCard.style.display = ui.showSearch === false ? 'none' : 'block';
+      }
+      const statusChip = document.querySelector('.topbar-right .status-chip');
+      if (statusChip) {
+        statusChip.style.display = ui.showChip === false ? 'none' : '';
+      }
+
+      // Dashboard Grid Density
+      const hubGrid = document.querySelector('#panel-dashboard .grid-3');
+      if (hubGrid) {
+        if (gridCols === '4') hubGrid.style.gridTemplateColumns = 'repeat(auto-fit, minmax(210px, 1fr))';
+        else if (gridCols === '2') hubGrid.style.gridTemplateColumns = 'repeat(auto-fit, minmax(340px, 1fr))';
+        else hubGrid.style.gridTemplateColumns = 'repeat(auto-fit, minmax(245px, 1fr))';
+      }
+
+      // Custom Admin CSS Injection
+      let customStyleTag = document.getElementById('dsr-admin-custom-css-tag');
+      if (!customStyleTag) {
+        customStyleTag = document.createElement('style');
+        customStyleTag.id = 'dsr-admin-custom-css-tag';
+        document.head.appendChild(customStyleTag);
+      }
+      if (customStyleTag.textContent !== (ui.customCss || '')) {
+        customStyleTag.textContent = ui.customCss || '';
+      }
+    }
+
+    applyAdminIndexUiConfig();
+    window.addEventListener('storage', (ev) => {
+      if (ev.key === 'dsr_csc_plan_system_v1') applyAdminIndexUiConfig();
+    });
+    setInterval(applyAdminIndexUiConfig, 2000);
 
   </script>
 

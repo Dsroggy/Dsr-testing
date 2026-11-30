@@ -36,7 +36,7 @@
       flex-wrap: wrap; gap: 12px; box-shadow: var(--shadow-sm); margin-bottom: 18px;
     }
     .brand { display: flex; align-items: center; gap: 12px; }
-    .brand img { width: 44px; height: 44px; object-fit: contain; border-radius: 10px; border: 1px solid var(--border); background: #fff; padding: 2px; }
+    .brand img { width: 44px; height: 44px; object-fit: contain; border-radius: 50%; border: 2px solid #ea580c; background: #fff; padding: 2px; }
     .card {
       background: var(--bg-surface); border: 1px solid var(--border); border-radius: 16px;
       padding: 18px; box-shadow: var(--shadow-sm); margin-bottom: 18px;
@@ -436,10 +436,263 @@ service cloud.firestore {
         <div id="admin-plans-list-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:10px;"></div>
       </div>
 
+      <!-- Index 'NEW' Badge Selector (Admin Controls Which Options Show 'NEW' on Index) -->
+      <div class="card" style="border-top:4px solid #ea580c;">
+        <h3>🏷️ Index "NEW" Badge Manager (Choose Which Options Show "NEW" on index.html)</h3>
+        <p style="font-size:12.5px; color:var(--text-secondary); margin-bottom:10px;">Yahan se chunein ki <code>index.html</code> ke sidebar aur hub cards par kin options ke saath <strong>NEW</strong> badge dikhana hai.</p>
+        <div class="tool-checks" id="admin-new-badge-checks"></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" onclick="saveIndexNewBadgesFromAdmin()">💾 Save &amp; Sync "NEW" Badges to Index</button>
+          <button type="button" class="btn" onclick="setAllIndexNewBadges(false)">Clear All "NEW" Badges</button>
+        </div>
+      </div>
+
       <!-- Global Option Locks -->
       <div class="card">
         <h3>🔒 Real-Time Lock / Unlock Options on index.html (Includes Logo, Banner &amp; Leaflet Makers)</h3>
         <div class="lock-grid" id="admin-lock-grid"></div>
+      </div>
+
+            <!-- LIVE INDEX UI & DESIGN THEME STUDIO (FULL CUSTOMIZATION FROM ADMIN) -->
+      <div class="card" style="border-top:4px solid #7c3aed; background:linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <h3 style="margin:0; color:#4c1d95;">🎨 Index Full UI &amp; Layout Customizer Studio (100% Live Control)</h3>
+          <span id="adm-ui-active-badge" style="font-size:11.5px; font-weight:800; padding:4px 12px; border-radius:999px; background:#ede9fe; color:#5b21b6;">✨ ACTIVE: Custom Studio</span>
+        </div>
+        <p style="font-size:12.5px; color:var(--text-secondary); margin-bottom:12px;">
+          Yahan se aap <strong>index.html</strong> ka har hissa — <strong>Colors, Fonts, Wallpaper/Background, Header, Hero Banner text, Sidebar width &amp; position, Card style, Border thickness, Shadows, Animations, Search Bar, Category Tabs, Floating Bot &amp; Custom CSS</strong> — kabhi bhi fully customize kar sakte hain.
+        </p>
+
+        <!-- 8 One-Click Quick Presets -->
+        <div style="font-size:12px; font-weight:800; color:var(--text-primary); margin-bottom:8px;">⚡ 1-Click Base Presets (Select &amp; Customize Further Below):</div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(195px, 1fr)); gap:8px; margin-bottom:14px;">
+          <button type="button" class="btn" style="flex-direction:column; align-items:flex-start; padding:10px; border:2px solid #1d4ed8; background:#eff6ff; text-align:left;" onclick="applyIndexUiPreset('royal_classic')">
+            <span style="font-size:12.5px; font-weight:800; color:#0b3b75;">1. 🏛️ Royal Navy &amp; Saffron</span>
+            <span style="font-size:10.5px; color:#475569;">Clean white surface &amp; blue-orange</span>
+          </button>
+          <button type="button" class="btn" style="flex-direction:column; align-items:flex-start; padding:10px; border:2px solid #06b6d4; background:#0f172a; color:#f8fafc; text-align:left;" onclick="applyIndexUiPreset('cyber_neon')">
+            <span style="font-size:12.5px; font-weight:800; color:#38bdf8;">2. ⚡ Cyber Futuristic Neon</span>
+            <span style="font-size:10.5px; color:#cbd5e1;">Cyan &amp; emerald neon glow</span>
+          </button>
+          <button type="button" class="btn" style="flex-direction:column; align-items:flex-start; padding:10px; border:2px solid #7c3aed; background:#f5f3ff; text-align:left;" onclick="applyIndexUiPreset('glass_aurora')">
+            <span style="font-size:12.5px; font-weight:800; color:#5b21b6;">3. 🔮 Glassmorphism Aurora</span>
+            <span style="font-size:10.5px; color:#475569;">Frosted blur &amp; violet-pink pill</span>
+          </button>
+          <button type="button" class="btn" style="flex-direction:column; align-items:flex-start; padding:10px; border:2px solid #059669; background:#ecfdf5; text-align:left;" onclick="applyIndexUiPreset('emerald_bento')">
+            <span style="font-size:12.5px; font-weight:800; color:#065f46;">4. 🌿 Emerald &amp; Gold Seva</span>
+            <span style="font-size:10.5px; color:#334155;">Bento grid &amp; emerald-amber</span>
+          </button>
+          <button type="button" class="btn" style="flex-direction:column; align-items:flex-start; padding:10px; border:2px solid #e11d48; background:#fff1f2; text-align:left;" onclick="applyIndexUiPreset('crimson_studio')">
+            <span style="font-size:12.5px; font-weight:800; color:#9f1239;">5. 🔥 Crimson Enterprise</span>
+            <span style="font-size:10.5px; color:#475569;">Sharp grid &amp; bold crimson</span>
+          </button>
+          <button type="button" class="btn" style="flex-direction:column; align-items:flex-start; padding:10px; border:2px solid #d97706; background:#fffbeb; text-align:left;" onclick="applyIndexUiPreset('gold_luxury')">
+            <span style="font-size:12.5px; font-weight:800; color:#92400e;">6. 👑 Imperial Gold &amp; Obsidian</span>
+            <span style="font-size:10.5px; color:#475569;">Luxury obsidian &amp; gold foil</span>
+          </button>
+        </div>
+
+        <!-- SECTION A: COMPLETE COLOR PALETTE & PAGE WALLPAPER -->
+        <div style="background:var(--bg-surface-2); border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:12px;">
+          <div style="font-size:12px; font-weight:800; color:#0b3b75; margin-bottom:8px;">1️⃣ Full Color Palette &amp; Page Background / Wallpaper</div>
+          <div class="form-row">
+            <div class="field"><label>Primary Brand Color</label><input type="color" id="ui-primary-col" value="#0b3b75" style="height:36px;"></div>
+            <div class="field"><label>Secondary Gradient Color</label><input type="color" id="ui-secondary-col" value="#1d4ed8" style="height:36px;"></div>
+            <div class="field"><label>Accent / Highlight Color</label><input type="color" id="ui-accent-col" value="#ea580c" style="height:36px;"></div>
+            <div class="field"><label>Page Canvas Background</label><input type="color" id="ui-page-bg" value="#f4f6fa" style="height:36px;"></div>
+            <div class="field"><label>Card / Panel Surface</label><input type="color" id="ui-surface-bg" value="#ffffff" style="height:36px;"></div>
+            <div class="field"><label>Main Text Color</label><input type="color" id="ui-text-col" value="#0f172a" style="height:36px;"></div>
+          </div>
+          <div class="form-row" style="margin-bottom:0;">
+            <div class="field">
+              <label>Page Background Pattern / Mesh</label>
+              <select id="ui-bg-pattern">
+                <option value="solid" selected>Clean Solid Color</option>
+                <option value="mesh">Soft Aurora Gradient Mesh</option>
+                <option value="dots">Modern Cyber Dot Matrix</option>
+                <option value="grid">Blueprint Technical Grid</option>
+              </select>
+            </div>
+            <div class="field" style="flex:2;">
+              <label>Custom Background Image URL (Optional)</label>
+              <input type="text" id="ui-bg-img-url" placeholder="https://... (Leave blank for color/pattern)">
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION B: TYPOGRAPHY, SHAPE, BORDERS & CARD DESIGN -->
+        <div style="background:var(--bg-surface-2); border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:12px;">
+          <div style="font-size:12px; font-weight:800; color:#0b3b75; margin-bottom:8px;">2️⃣ Typography, Card Shape, Border &amp; Hover Animation</div>
+          <div class="form-row">
+            <div class="field">
+              <label>Font Family</label>
+              <select id="ui-font-family">
+                <option value="'Inter', sans-serif" selected>Inter (Modern UI Sans)</option>
+                <option value="'Poppins', 'Inter', sans-serif">Poppins (Geometric Rounded)</option>
+                <option value="'Space Grotesk', 'Inter', sans-serif">Space Grotesk (Cyber Tech)</option>
+                <option value="Georgia, serif">Georgia (Classic Editorial Serif)</option>
+                <option value="'Courier New', monospace">Courier Mono (Hacker / Terminal)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Base Font Scale</label>
+              <select id="ui-font-scale">
+                <option value="0.93">Compact (93%)</option>
+                <option value="1" selected>Standard (100%)</option>
+                <option value="1.07">Large Easy-Read (107%)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Card Corner Radius (px)</label>
+              <input type="number" id="ui-card-radius" value="16" min="0" max="40">
+            </div>
+            <div class="field">
+              <label>Button Corner Radius (px)</label>
+              <input type="number" id="ui-btn-radius" value="10" min="0" max="999">
+            </div>
+          </div>
+          <div class="form-row" style="margin-bottom:0;">
+            <div class="field">
+              <label>Card Surface &amp; Shadow Style</label>
+              <select id="ui-card-effect">
+                <option value="elevated" selected>Elevated 3D Soft Shadow</option>
+                <option value="glass">Frosted Glassmorphism Blur</option>
+                <option value="neon">Cyber Neon Glow Border</option>
+                <option value="accent_top">Colored Top-Bar Accent Cards</option>
+                <option value="flat">Minimal Flat Border</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Card Border Thickness (px)</label>
+              <input type="number" id="ui-border-width" value="1" min="0" max="5">
+            </div>
+            <div class="field">
+              <label>Card Hover Interaction</label>
+              <select id="ui-hover-anim">
+                <option value="lift" selected>Smooth Lift Up (-3px)</option>
+                <option value="zoom">Subtle Zoom Scale (1.02x)</option>
+                <option value="glow">Border Glow Highlight</option>
+                <option value="none">No Hover Movement</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION C: LAYOUT STRUCTURE, SIDEBAR, HEADER & HERO BANNER -->
+        <div style="background:var(--bg-surface-2); border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:12px;">
+          <div style="font-size:12px; font-weight:800; color:#0b3b75; margin-bottom:8px;">3️⃣ Layout Structure, Header, Hero Banner &amp; Visibility Toggles</div>
+          <div class="form-row">
+            <div class="field">
+              <label>Navigation Layout Mode</label>
+              <select id="ui-nav-layout">
+                <option value="left_sidebar" selected>Left Sidebar + Main Stage</option>
+                <option value="right_sidebar">Right Sidebar + Main Stage</option>
+                <option value="top_bar_only">Full-Width Top Menu (Hide Sidebar)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Sidebar Width (px)</label>
+              <input type="number" id="ui-sidebar-width" value="262" min="200" max="360">
+            </div>
+            <div class="field">
+              <label>Sidebar Visual Theme</label>
+              <select id="ui-sidebar-style">
+                <option value="default" selected>Theme Matched Surface</option>
+                <option value="dark_pro">Executive Dark Navy Sidebar</option>
+                <option value="gradient_accent">Soft Gradient Tinted Sidebar</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Dashboard Grid Columns</label>
+              <select id="ui-grid-cols">
+                <option value="2">2 Wide Columns</option>
+                <option value="3" selected>3 Standard Columns</option>
+                <option value="4">4 Compact Pro Columns</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label>Header Bar Style</label>
+              <select id="ui-header-style">
+                <option value="surface" selected>Clean Surface Header</option>
+                <option value="gradient">Full Brand Gradient Header</option>
+                <option value="glass">Translucent Glass Header</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Logo Shape on Header &amp; Hero</label>
+              <select id="ui-logo-shape">
+                <option value="circle" selected>⭕ Circular Badge (50%)</option>
+                <option value="rounded">🔲 Rounded Square (12px)</option>
+                <option value="hidden">🚫 Hide Logo</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Hero Banner Display</label>
+              <select id="ui-hero-anim">
+                <option value="animated" selected>Animated Gradient Hero Banner</option>
+                <option value="static">Static Gradient Hero Banner</option>
+                <option value="compact">Compact Slim Banner</option>
+                <option value="hidden">Hide Hero Banner</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label>Custom Hero Heading (Optional Override)</label>
+              <input type="text" id="ui-hero-title" placeholder="DSR OGGY — Modern CSC & Cyber Cafe Studio">
+            </div>
+            <div class="field">
+              <label>Custom Hero Subtitle (Optional Override)</label>
+              <input type="text" id="ui-hero-sub" placeholder="All Govt Portals, Legal PDFs, Photo & Design Studios in 1-Click">
+            </div>
+          </div>
+
+          <div class="form-row" style="margin-bottom:0;">
+            <div class="field">
+              <label>Dashboard Search &amp; Category Pills</label>
+              <select id="ui-show-search">
+                <option value="yes" selected>Show Search Bar &amp; Filter Pills</option>
+                <option value="no">Hide Search &amp; Filter Bar</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Card Descriptions on Hub</label>
+              <select id="ui-show-desc">
+                <option value="yes" selected>Show Full Description Text</option>
+                <option value="no">Compact Icon + Title Only</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Topbar Status Chip</label>
+              <select id="ui-show-chip">
+                <option value="yes" selected>Show "All Outputs in A4 PDF" Chip</option>
+                <option value="no">Hide Status Chip</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION D: ADVANCED CUSTOM CSS & JSON EXPORT/IMPORT -->
+        <div style="background:var(--bg-surface-2); border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:12px;">
+          <div style="font-size:12px; font-weight:800; color:#4c1d95; margin-bottom:6px;">4️⃣ Advanced Custom CSS Injection (Write Any Custom CSS Rules for Index)</div>
+          <div class="field" style="margin-bottom:0;">
+            <textarea id="ui-custom-css" rows="3" placeholder="/* Example: .hub-card h4 { letter-spacing: 0.5px; } .topbar { border-bottom: 3px solid #ea580c; } */" style="font-family:monospace; font-size:12px;"></textarea>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" onclick="saveCustomIndexUiConfig()">🚀 Publish Full Custom UI to Index</button>
+          <button type="button" class="btn btn-success" onclick="exportUiThemeJson()">⬇️ Export UI Theme (.json)</button>
+          <label class="btn" style="cursor:pointer;">
+            ⬆️ Import UI Theme (.json)
+            <input type="file" accept=".json,application/json" style="display:none;" onchange="importUiThemeJson(event)">
+          </label>
+          <button type="button" class="btn" onclick="applyIndexUiPreset('royal_classic')">↺ Reset Default UI</button>
+        </div>
       </div>
 
       <!-- Useful Index Feature Controls & Portal Switches -->
@@ -687,6 +940,10 @@ service cloud.firestore {
     const ALL_TOOLS = [
       { id: 'cyber-help', label: '🛡️ Cyber Help Portal' },
       { id: 'govt-schemes', label: '🏛️ Govt Schemes & Updates' },
+      { id: 'scholarship-hub', label: '🎓 Scholarships (OASIS/SVMCM/CMO)' },
+      { id: 'trade-license', label: '🏪 Trade License (CE / Form / PDF)' },
+      { id: 'cm-help', label: '📣 Mukhyamantri Help Portal' },
+      { id: 'job-apply', label: '💼 Job Apply & Govt Portals' },
       { id: 'pdf-editor', label: '✏️ PDF Editor & Unlocker' },
       { id: 'agreement-maker', label: '📜 Agreement Paper Maker' },
       { id: 'affidavit-maker', label: '⚖️ Affidavit & Oath Studio' },
@@ -714,7 +971,11 @@ service cloud.firestore {
       { id: 'passport-apply', label: '🛂 Passport Apply' },
       { id: 'pan-apply', label: '🪪 PAN Card Apply' },
       { id: 'aadhaar-service', label: '🆔 Aadhaar Seva' },
+      { id: 'voter-services', label: '🗳️ Voter Services (ECI / Form / PDF)' },
       { id: 'dbt-link', label: '🏦 DBT Bank Link' },
+      { id: 'ration-caste', label: '🍚 Ration Card & Caste/Income Cert' },
+      { id: 'gst-udyam', label: '🏢 MSME Udyam & GST Registration' },
+      { id: 'self-attest', label: '🔏 Self-Attested & Watermark Stamp' },
       { id: 'form-checklist', label: '📋 Form Checklist & Slip' },
       { id: 'status-tracker', label: '📦 Token Tracker & WhatsApp' },
       { id: 'rate-combos', label: '🏷️ Rate Card & Combo Packs' },
@@ -1786,11 +2047,71 @@ service cloud.firestore {
       });
     }
 
+
+    function getDefaultNewBadgeMap() {
+      const m = {};
+      ALL_TOOLS.forEach(t => { m[t.id] = false; });
+      ['ration-caste', 'gst-udyam', 'self-attest', 'voter-services', 'scholarship-hub', 'trade-license', 'cm-help', 'job-apply', 'qr-url-updater', 'img-crop-studio', 'banner-maker', 'poster-maker', 'announcement-maker', 'invitation-studio'].forEach(id => {
+        if (id in m) m[id] = true;
+      });
+      return m;
+    }
+
+    function renderAdminNewBadgeSelector(st) {
+      const box = document.getElementById('admin-new-badge-checks');
+      if (!box) return;
+      const curMap = (st.newBadgeTools && typeof st.newBadgeTools === 'object')
+        ? Object.assign(getDefaultNewBadgeMap(), st.newBadgeTools)
+        : getDefaultNewBadgeMap();
+      box.innerHTML = '';
+      ALL_TOOLS.forEach(t => {
+        const lbl = document.createElement('label');
+        lbl.className = 'tool-check-lbl';
+        const checkedAttr = curMap[t.id] === true ? 'checked' : '';
+        lbl.innerHTML = `<input type="checkbox" value="${t.id}" class="adm-new-badge-cb" ${checkedAttr}> <span>${t.label}</span>`;
+        box.appendChild(lbl);
+      });
+    }
+
+    function saveIndexNewBadgesFromAdmin() {
+      if (!isAdminAuthenticated) { showAdminToast('🔐 Please login as Admin first.'); return; }
+      const st = getState();
+      const map = {};
+      ALL_TOOLS.forEach(t => { map[t.id] = false; });
+      document.querySelectorAll('.adm-new-badge-cb:checked').forEach(cb => {
+        map[cb.value] = true;
+      });
+      st.newBadgeTools = map;
+      st.newBadgeUpdatedAt = Date.now();
+      logAdminAudit('Updated Index NEW Badges (' + Object.values(map).filter(Boolean).length + ' selected)');
+      setState(st);
+      if (rtdbRef) {
+        rtdbRef.child('newBadgeTools').set(map).catch(() => {});
+      }
+      showAdminToast('🏷️ Index "NEW" badges saved & synced live!');
+    }
+
+    function setAllIndexNewBadges(val) {
+      if (!isAdminAuthenticated) { showAdminToast('🔐 Please login as Admin first.'); return; }
+      const st = getState();
+      const map = {};
+      ALL_TOOLS.forEach(t => { map[t.id] = Boolean(val); });
+      st.newBadgeTools = map;
+      st.newBadgeUpdatedAt = Date.now();
+      setState(st);
+      if (rtdbRef) {
+        rtdbRef.child('newBadgeTools').set(map).catch(() => {});
+      }
+      showAdminToast(val ? '🏷️ All options marked NEW' : 'Cleared all NEW badges');
+    }
+
     function renderAllAdmin() {
       const st = getState();
       populatePlanDropdowns(st);
       renderHelpBotAdminSection(st);
       renderAdminFeatureControls(st);
+      renderAdminUiStudioState(st);
+      renderAdminNewBadgeSelector(st);
       renderAdminDynamicQrsTable(st);
 
       const plansGrid = document.getElementById('admin-plans-list-grid');
@@ -2449,6 +2770,229 @@ service cloud.firestore {
       localStorage.setItem(FIREBASE_CFG_KEY, JSON.stringify(cfg));
       attachFirebaseRealtime(cfg);
     })();
+  
+    const INDEX_UI_PRESETS = {
+      royal_classic: {
+        presetId: 'royal_classic',
+        label: '1. Royal Navy & Saffron',
+        primary: '#0b3b75', secondary: '#1d4ed8', accent: '#ea580c',
+        pageBg: '#f4f6fa', surfaceBg: '#ffffff', textCol: '#0f172a',
+        bgPattern: 'solid', bgImgUrl: '',
+        fontFamily: "'Inter', sans-serif", fontScale: '1',
+        cardRadius: 16, btnRadius: 10, cardEffect: 'elevated', borderWidth: 1, hoverAnim: 'lift',
+        navLayout: 'left_sidebar', sidebarWidth: 262, sidebarStyle: 'default', gridCols: '3',
+        headerStyle: 'surface', logoShape: 'circle', heroAnim: 'animated',
+        heroTitle: '', heroSub: '',
+        showSearch: true, showDesc: true, showChip: true, customCss: ''
+      },
+      cyber_neon: {
+        presetId: 'cyber_neon',
+        label: '2. Cyber Futuristic Neon',
+        primary: '#0284c7', secondary: '#06b6d4', accent: '#10b981',
+        pageBg: '#eef6fb', surfaceBg: '#ffffff', textCol: '#0f172a',
+        bgPattern: 'dots', bgImgUrl: '',
+        fontFamily: "'Space Grotesk', 'Inter', sans-serif", fontScale: '1',
+        cardRadius: 14, btnRadius: 8, cardEffect: 'neon', borderWidth: 2, hoverAnim: 'zoom',
+        navLayout: 'left_sidebar', sidebarWidth: 256, sidebarStyle: 'dark_pro', gridCols: '4',
+        headerStyle: 'glass', logoShape: 'circle', heroAnim: 'animated',
+        heroTitle: '', heroSub: '',
+        showSearch: true, showDesc: true, showChip: true, customCss: ''
+      },
+      glass_aurora: {
+        presetId: 'glass_aurora',
+        label: '3. Glassmorphism Aurora',
+        primary: '#6d28d9', secondary: '#9333ea', accent: '#ec4899',
+        pageBg: '#f3e8ff', surfaceBg: '#ffffff', textCol: '#1e1b4b',
+        bgPattern: 'mesh', bgImgUrl: '',
+        fontFamily: "'Poppins', 'Inter', sans-serif", fontScale: '1',
+        cardRadius: 24, btnRadius: 999, cardEffect: 'glass', borderWidth: 1, hoverAnim: 'lift',
+        navLayout: 'left_sidebar', sidebarWidth: 268, sidebarStyle: 'gradient_accent', gridCols: '3',
+        headerStyle: 'glass', logoShape: 'circle', heroAnim: 'animated',
+        heroTitle: '', heroSub: '',
+        showSearch: true, showDesc: true, showChip: true, customCss: ''
+      },
+      emerald_bento: {
+        presetId: 'emerald_bento',
+        label: '4. Emerald & Gold Seva',
+        primary: '#047857', secondary: '#059669', accent: '#d97706',
+        pageBg: '#f0fdf4', surfaceBg: '#ffffff', textCol: '#064e3b',
+        bgPattern: 'solid', bgImgUrl: '',
+        fontFamily: "'Inter', sans-serif", fontScale: '1',
+        cardRadius: 18, btnRadius: 12, cardEffect: 'accent_top', borderWidth: 1, hoverAnim: 'lift',
+        navLayout: 'left_sidebar', sidebarWidth: 262, sidebarStyle: 'default', gridCols: '3',
+        headerStyle: 'surface', logoShape: 'circle', heroAnim: 'animated',
+        heroTitle: '', heroSub: '',
+        showSearch: true, showDesc: true, showChip: true, customCss: ''
+      },
+      crimson_studio: {
+        presetId: 'crimson_studio',
+        label: '5. Crimson Enterprise',
+        primary: '#be123c', secondary: '#e11d48', accent: '#ea580c',
+        pageBg: '#f8fafc', surfaceBg: '#ffffff', textCol: '#0f172a',
+        bgPattern: 'grid', bgImgUrl: '',
+        fontFamily: "'Inter', sans-serif", fontScale: '1',
+        cardRadius: 8, btnRadius: 6, cardEffect: 'elevated', borderWidth: 2, hoverAnim: 'glow',
+        navLayout: 'left_sidebar', sidebarWidth: 255, sidebarStyle: 'dark_pro', gridCols: '4',
+        headerStyle: 'gradient', logoShape: 'rounded', heroAnim: 'static',
+        heroTitle: '', heroSub: '',
+        showSearch: true, showDesc: true, showChip: true, customCss: ''
+      },
+      gold_luxury: {
+        presetId: 'gold_luxury',
+        label: '6. Imperial Gold & Obsidian',
+        primary: '#1e293b', secondary: '#0f172a', accent: '#d97706',
+        pageBg: '#f5f3ef', surfaceBg: '#ffffff', textCol: '#0f172a',
+        bgPattern: 'solid', bgImgUrl: '',
+        fontFamily: "Georgia, serif", fontScale: '1',
+        cardRadius: 14, btnRadius: 8, cardEffect: 'accent_top', borderWidth: 1, hoverAnim: 'lift',
+        navLayout: 'left_sidebar', sidebarWidth: 265, sidebarStyle: 'dark_pro', gridCols: '3',
+        headerStyle: 'gradient', logoShape: 'circle', heroAnim: 'animated',
+        heroTitle: '', heroSub: '',
+        showSearch: true, showDesc: true, showChip: true, customCss: ''
+      }
+    };
+
+    function pushUiConfigToRemote(cfg) {
+      if (rtdbRef) {
+        rtdbRef.child('indexUiConfig').set(cfg).catch(() => {});
+      }
+      try {
+        if (typeof window.firebase !== 'undefined') {
+          const admApp = firebase.apps.find(a => a.name === 'dsr_admin_app');
+          if (admApp && typeof admApp.firestore === 'function') {
+            admApp.firestore().collection('dsr_csc_suite').doc('planSystem').set({ indexUiConfig: cfg }, { merge: true }).catch(() => {});
+          }
+        }
+      } catch (e) {}
+    }
+
+    function applyIndexUiPreset(presetKey) {
+      if (!isAdminAuthenticated) { showAdminToast('🔐 Please login as Admin first.'); return; }
+      const p = INDEX_UI_PRESETS[presetKey] || INDEX_UI_PRESETS.royal_classic;
+      const st = getState();
+      st.indexUiConfig = Object.assign({}, p, { updatedAt: Date.now() });
+      logAdminAudit('Switched Index UI Theme -> ' + p.label);
+      setState(st);
+      pushUiConfigToRemote(st.indexUiConfig);
+      showAdminToast('🎨 Applied "' + p.label + '" live to Index!');
+    }
+
+    function saveCustomIndexUiConfig() {
+      if (!isAdminAuthenticated) { showAdminToast('🔐 Please login as Admin first.'); return; }
+      const st = getState();
+      const cfg = {
+        presetId: 'custom',
+        label: 'Custom Admin UI Design',
+        primary: document.getElementById('ui-primary-col').value || '#0b3b75',
+        secondary: document.getElementById('ui-secondary-col').value || '#1d4ed8',
+        accent: document.getElementById('ui-accent-col').value || '#ea580c',
+        pageBg: document.getElementById('ui-page-bg').value || '#f4f6fa',
+        surfaceBg: document.getElementById('ui-surface-bg').value || '#ffffff',
+        textCol: document.getElementById('ui-text-col').value || '#0f172a',
+        bgPattern: document.getElementById('ui-bg-pattern').value || 'solid',
+        bgImgUrl: (document.getElementById('ui-bg-img-url').value || '').trim(),
+        fontFamily: document.getElementById('ui-font-family').value || "'Inter', sans-serif",
+        fontScale: document.getElementById('ui-font-scale').value || '1',
+        cardRadius: Math.max(0, Math.min(40, Number(document.getElementById('ui-card-radius').value) || 16)),
+        btnRadius: Math.max(0, Math.min(999, Number(document.getElementById('ui-btn-radius').value) || 10)),
+        cardEffect: document.getElementById('ui-card-effect').value || 'elevated',
+        borderWidth: Math.max(0, Math.min(5, Number(document.getElementById('ui-border-width').value) ?? 1)),
+        hoverAnim: document.getElementById('ui-hover-anim').value || 'lift',
+        navLayout: document.getElementById('ui-nav-layout').value || 'left_sidebar',
+        sidebarWidth: Math.max(200, Math.min(360, Number(document.getElementById('ui-sidebar-width').value) || 262)),
+        sidebarStyle: document.getElementById('ui-sidebar-style').value || 'default',
+        gridCols: document.getElementById('ui-grid-cols').value || '3',
+        headerStyle: document.getElementById('ui-header-style').value || 'surface',
+        logoShape: document.getElementById('ui-logo-shape').value || 'circle',
+        heroAnim: document.getElementById('ui-hero-anim').value || 'animated',
+        heroTitle: (document.getElementById('ui-hero-title').value || '').trim(),
+        heroSub: (document.getElementById('ui-hero-sub').value || '').trim(),
+        showSearch: document.getElementById('ui-show-search').value === 'yes',
+        showDesc: document.getElementById('ui-show-desc').value === 'yes',
+        showChip: document.getElementById('ui-show-chip').value === 'yes',
+        customCss: document.getElementById('ui-custom-css').value || '',
+        updatedAt: Date.now()
+      };
+      st.indexUiConfig = cfg;
+      logAdminAudit('Published Full Custom Index UI Design');
+      setState(st);
+      pushUiConfigToRemote(cfg);
+      showAdminToast('🚀 Full Custom UI Design published live to Index!');
+    }
+
+    function exportUiThemeJson() {
+      const st = getState();
+      const cfg = Object.assign({}, INDEX_UI_PRESETS.royal_classic, st.indexUiConfig || {});
+      const blob = new Blob([JSON.stringify(cfg, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'DSR-OGGY-UI-Theme.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      showAdminToast('⬇️ UI Theme JSON exported!');
+    }
+
+    function importUiThemeJson(ev) {
+      const f = ev.target.files && ev.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const parsed = JSON.parse(r.result);
+          if (!parsed || typeof parsed !== 'object') throw new Error('Invalid');
+          const st = getState();
+          st.indexUiConfig = Object.assign({}, INDEX_UI_PRESETS.royal_classic, parsed, { updatedAt: Date.now() });
+          setState(st);
+          pushUiConfigToRemote(st.indexUiConfig);
+          showAdminToast('✅ Custom UI Theme JSON imported & applied live!');
+        } catch (e) {
+          showAdminToast('❌ Invalid UI Theme JSON.');
+        }
+      };
+      r.readAsText(f);
+    }
+
+    function renderAdminUiStudioState(st) {
+      const ui = Object.assign({}, INDEX_UI_PRESETS.royal_classic, st.indexUiConfig || {});
+      const badge = document.getElementById('adm-ui-active-badge');
+      if (badge) badge.textContent = '✨ ACTIVE: ' + (ui.label || 'Custom Admin UI');
+      const setVal = (id, v) => {
+        const el = document.getElementById(id);
+        if (el && document.activeElement !== el) el.value = v;
+      };
+      setVal('ui-primary-col', ui.primary || '#0b3b75');
+      setVal('ui-secondary-col', ui.secondary || '#1d4ed8');
+      setVal('ui-accent-col', ui.accent || '#ea580c');
+      setVal('ui-page-bg', ui.pageBg || '#f4f6fa');
+      setVal('ui-surface-bg', ui.surfaceBg || '#ffffff');
+      setVal('ui-text-col', ui.textCol || '#0f172a');
+      setVal('ui-bg-pattern', ui.bgPattern || 'solid');
+      setVal('ui-bg-img-url', ui.bgImgUrl || '');
+      setVal('ui-font-family', ui.fontFamily || "'Inter', sans-serif");
+      setVal('ui-font-scale', ui.fontScale || '1');
+      setVal('ui-card-radius', ui.cardRadius ?? 16);
+      setVal('ui-btn-radius', ui.btnRadius ?? 10);
+      setVal('ui-card-effect', ui.cardEffect || 'elevated');
+      setVal('ui-border-width', ui.borderWidth ?? 1);
+      setVal('ui-hover-anim', ui.hoverAnim || 'lift');
+      setVal('ui-nav-layout', ui.navLayout || 'left_sidebar');
+      setVal('ui-sidebar-width', ui.sidebarWidth || 262);
+      setVal('ui-sidebar-style', ui.sidebarStyle || 'default');
+      setVal('ui-grid-cols', ui.gridCols || '3');
+      setVal('ui-header-style', ui.headerStyle || 'surface');
+      setVal('ui-logo-shape', ui.logoShape || 'circle');
+      setVal('ui-hero-anim', ui.heroAnim || 'animated');
+      setVal('ui-hero-title', ui.heroTitle || '');
+      setVal('ui-hero-sub', ui.heroSub || '');
+      setVal('ui-show-search', ui.showSearch === false ? 'no' : 'yes');
+      setVal('ui-show-desc', ui.showDesc === false ? 'no' : 'yes');
+      setVal('ui-show-chip', ui.showChip === false ? 'no' : 'yes');
+      setVal('ui-custom-css', ui.customCss || '');
+    }
+
   </script>
 </body>
 </html>
