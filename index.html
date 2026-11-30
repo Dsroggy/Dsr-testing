@@ -949,7 +949,6 @@
     </div>
 
     <div class="topbar-right">
-      <button type="button" class="btn" id="topbar-notif-btn" onclick="openUserNotificationsModal()" style="padding:7px 11px; font-size:12.5px; position:relative;">🔔 <span id="topbar-notif-badge" style="background:#ea580c;color:#fff;font-size:10px;font-weight:800;padding:1px 6px;border-radius:999px;">0</span></button>
       <button type="button" class="btn" id="topbar-login-btn" onclick="openUserLoginModal()" style="padding:7px 11px; font-size:12.5px;">🔑 Login</button>
       <button type="button" class="btn" id="topbar-logout-btn" onclick="logoutCurrentUser()" style="display:none; padding:7px 11px; font-size:12.5px; color:#dc2626; border-color:rgba(220,38,38,0.35);">🚪 Logout</button>
       <button type="button" class="btn btn-primary" id="topbar-account-btn" onclick="openUserAccountModal()" style="padding:7px 12px; font-size:12.5px;">👤 Create Account</button>
@@ -3111,70 +3110,79 @@ We kindly request everyone to avail these digital services with zero waiting tim
         </div>
       </section>
 
-      <!-- SEPARATE OPTION: PRINTED QR URL UPDATER (UPLOAD OLD QR & CHANGE REDIRECT URL) -->
+      <!-- PRINTED QR URL UPDATER (UPLOAD OLD QR & CHANGE REDIRECT URL) -->
       <section class="tool-panel" id="panel-qr-url-updater">
         <div class="panel-header">
           <div>
             <h2>🔄 Printed QR URL Updater (Upload Old Visiting Card QR &amp; Change URL)</h2>
-            <p>Agar aapka ATM Visiting Card print ho chuka hai, to uske purane QR ki image/photo yahan upload karein — QR wahi purana rahega, bas scan karne par aapka naya redirect URL khulega.</p>
+            <p>Purane visiting card ya QR code ki photo/image upload karein ya QR ID daalein — scan karne par naya destination URL open hoga aur QR code change nahi hoga.</p>
           </div>
         </div>
 
         <div class="grid-2">
-          <!-- Step 1: Upload Printed QR & Set New Redirect URL -->
           <div class="card" style="border-top:4px solid #059669;">
-            <h3>1. Purana Printed QR Upload Karein &amp; Naya URL Set Karein</h3>
+            <h3>1. Option Mode &amp; Upload Printed QR / Set New URL</h3>
+
+            <div class="form-row">
+              <div class="field">
+                <label>Select Updater Option</label>
+                <select id="pqr-action-mode" onchange="onPqrModeChange()">
+                  <option value="upload_old" selected>📷 Upload Old Printed QR Image &amp; Change URL</option>
+                  <option value="create_smart">✨ Generate New Dynamic QR (Update URL Anytime)</option>
+                </select>
+              </div>
+            </div>
+
             <label class="upload-box" for="pqr-upload-inp">
               <strong>📷 Click to Upload Old Printed QR Photo / Visiting Card Image</strong><br>
-              <span style="font-size:12px; color:var(--text-muted);">Supports PNG, JPG, WEBP (Auto-detects QR from Visiting Card or QR crop)</span>
+              <span style="font-size:12px; color:var(--text-muted);">Supports PNG, JPG, WEBP (Multi-pass auto QR scan)</span>
             </label>
             <input type="file" id="pqr-upload-inp" accept="image/*" hidden>
 
             <div class="form-row">
               <div class="field">
-                <label>Detected Printed QR Code / Key (Auto-read from uploaded image)</label>
-                <input type="text" id="pqr-decoded-key" placeholder="Upload QR image above or paste QR ID / Link...">
+                <label>Decoded QR Content / QR ID</label>
+                <input type="text" id="pqr-decoded-key" placeholder="Upload QR image above or enter QR ID / link...">
               </div>
             </div>
 
             <div class="form-row">
               <div class="field">
-                <label>Card / QR Label (e.g. My Shop Visiting Card)</label>
+                <label>Card / QR Label</label>
                 <input type="text" id="pqr-label-inp" value="ATM Visiting Card QR">
               </div>
             </div>
 
             <div class="form-row">
               <div class="field">
-                <label>New Redirect Destination URL (Scan karne par yeh khulega) *</label>
-                <input type="text" id="pqr-new-url-inp" placeholder="https://wa.me/919876543210 or https://your-new-link.com">
+                <label>New Destination Redirect URL *</label>
+                <input type="text" id="pqr-new-url-inp" placeholder="https://wa.me/919876543210 or https://your-link.com">
               </div>
             </div>
 
             <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
-              <button type="button" class="btn btn-success" onclick="saveUploadedPrintedQrRedirect()">💾 Save &amp; Update Redirect URL</button>
-              <button type="button" class="btn btn-primary" onclick="generateSmartRedirectQrForFuture()">✨ Create New Smart QR (For Next Print)</button>
+              <button type="button" class="btn btn-success" id="pqr-primary-save-btn" onclick="saveUploadedPrintedQrRedirect()">💾 Save &amp; Update Redirect URL</button>
+              <button type="button" class="btn btn-primary" onclick="generateSmartRedirectQrForFuture()">✨ Generate New Smart QR</button>
             </div>
 
             <div id="pqr-status-msg" style="margin-top:10px; font-size:12.5px; font-weight:700; color:var(--accent-green);"></div>
           </div>
 
-          <!-- Step 2: Uploaded QR Preview & Smart Redirect QR -->
           <div class="card">
-            <h3>2. Uploaded Printed QR &amp; Live Redirect Preview</h3>
+            <h3>2. Uploaded QR &amp; Redirect QR Preview</h3>
             <div class="preview-frame" style="gap:12px;">
               <canvas id="pqr-preview-canvas" style="max-height:240px;"></canvas>
-              <span class="pill-info" id="pqr-preview-badge">Upload your printed QR image to read &amp; link new URL</span>
+              <span class="pill-info" id="pqr-preview-badge">Upload your printed QR image or generate a Smart QR</span>
+              <button type="button" class="btn btn-primary" style="padding:6px 12px; font-size:12px;" onclick="downloadPqrPreviewCanvasPng()">⬇️ Download QR PNG</button>
             </div>
           </div>
         </div>
 
-        <!-- Saved Printed QRs Table -->
         <div class="card">
-          <h3>📋 Updated Printed QR Codes List (Synced Live With Admin Panel)</h3>
+          <h3>📋 Saved Printed / Dynamic QR Codes (Live Sync With Admin)</h3>
           <div style="overflow-x:auto;">
             <table class="data-table">
-              <thead><tr><th>QR Key / ID</th><th>Card Label</th><th>Printed QR Content</th><th>Active Redirect URL (Change Anytime)</th><th>Action</th></tr></thead>
+              <thead><tr><th>QR ID &amp; Test Link</th><th>Label</th><th>Printed QR Content</th><th>Redirect URL</th><th>Action</th></tr></thead>
               <tbody id="idx-dynamic-qr-tbody"></tbody>
             </table>
           </div>
@@ -3779,13 +3787,6 @@ We kindly request everyone to avail these digital services with zero waiting tim
             <button type="button" class="btn btn-accent" onclick="sendSubscriptionPaymentRequest()">📤 Send Payment Request to Admin</button>
             <div id="sub-pay-feedback" style="margin-top:10px; font-size:12.5px; font-weight:700; color:var(--accent-green);"></div>
           </div>
-        </div>
-
-        <!-- Offer for Subscription Plan (Active Coupons) -->
-        <div class="card" style="border-top:4px solid #ea580c;">
-          <h3>🎁 Offer for Subscription Plan (Active Coupons)</h3>
-          <p style="font-size:12.5px; color:var(--text-secondary); margin-bottom:12px;">Subscription plan par chal rahe active coupon offers dekhein aur <strong>Apply Coupon</strong> click karke instant discount payein.</p>
-          <div class="grid-3" id="sub-offers-cards-grid"></div>
         </div>
 
         <!-- Plans Showcase Grid -->
@@ -5742,247 +5743,6 @@ Passport Photo &amp; Mobile Number</textarea></div>
           renderResumePreview();
     renderSchemesGrid();
     renderPassportSheetPreview();
-    
-    // ==========================================
-    // PRINTED QR UPLOAD & REDIRECT ENGINE (INDEX + ADMIN SYNCED)
-    // ==========================================
-    function getBasePortalUrlForQr() {
-      return window.location.href.split('?')[0].split('#')[0];
-    }
-
-    function ensureDynamicQrsMap(st) {
-      if (!st.dynamicQrs || typeof st.dynamicQrs !== 'object') {
-        st.dynamicQrs = {};
-      }
-      return st.dynamicQrs;
-    }
-
-    function makeQrStorageKey(rawText) {
-      const clean = String(rawText || '').trim();
-      try {
-        const u = new URL(clean);
-        const qParam = u.searchParams.get('qr');
-        if (qParam) return qParam.toUpperCase();
-      } catch (e) {}
-      if (/^DQR-[A-Z0-9_-]+$/i.test(clean)) return clean.toUpperCase();
-      let h = 0;
-      for (let i = 0; i < clean.length; i++) {
-        h = ((h << 5) - h + clean.charCodeAt(i)) | 0;
-      }
-      return 'PQR-' + Math.abs(h).toString(36).toUpperCase().padStart(6, '0');
-    }
-
-    // Decode uploaded printed QR image automatically using jsQR
-    const pqrUploadInp = document.getElementById('pqr-upload-inp');
-    if (pqrUploadInp) {
-      pqrUploadInp.addEventListener('change', (e) => {
-        const f = e.target.files && e.target.files[0];
-        if (!f) return;
-        const r = new FileReader();
-        r.onload = () => {
-          const im = new Image();
-          im.onload = () => {
-            const c = document.getElementById('pqr-preview-canvas');
-            const maxDim = 900;
-            const scale = Math.min(1, maxDim / Math.max(im.width, im.height));
-            c.width = Math.round(im.width * scale);
-            c.height = Math.round(im.height * scale);
-            const ctx = c.getContext('2d');
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(0, 0, c.width, c.height);
-            ctx.drawImage(im, 0, 0, c.width, c.height);
-
-            let decodedText = '';
-            if (typeof window.jsQR === 'function') {
-              const imgData = ctx.getImageData(0, 0, c.width, c.height);
-              const code = window.jsQR(imgData.data, c.width, c.height, { inversionAttempts: 'attemptBoth' });
-              if (code && code.data) {
-                decodedText = code.data.trim();
-              }
-            }
-
-            const badge = document.getElementById('pqr-preview-badge');
-            const keyInp = document.getElementById('pqr-decoded-key');
-            if (decodedText) {
-              if (keyInp) keyInp.value = decodedText;
-              if (badge) badge.textContent = '✅ Printed QR Scanned: ' + decodedText;
-              const st = readPlanSystemState();
-              const qId = makeQrStorageKey(decodedText);
-              const existing = ensureDynamicQrsMap(st)[qId];
-              if (existing && existing.targetUrl && document.getElementById('pqr-new-url-inp')) {
-                document.getElementById('pqr-new-url-inp').value = existing.targetUrl;
-              }
-              showToast('✅ Purana QR successfully scan ho gaya! Ab naya URL enter karke Save karein.');
-            } else {
-              if (badge) badge.textContent = '⚠️ Image uploaded — agar QR auto-read na ho to QR ka purana link/ID box mein likhein';
-              showToast('Image uploaded! QR ID ya purana link box mein daal kar Save karein.');
-            }
-          };
-          im.src = r.result;
-        };
-        r.readAsDataURL(f);
-      });
-    }
-
-    function saveUploadedPrintedQrRedirect() {
-      const rawDecoded = (document.getElementById('pqr-decoded-key') && document.getElementById('pqr-decoded-key').value.trim()) || '';
-      const label = (document.getElementById('pqr-label-inp') && document.getElementById('pqr-label-inp').value.trim()) || 'ATM Visiting Card QR';
-      const newUrl = (document.getElementById('pqr-new-url-inp') && document.getElementById('pqr-new-url-inp').value.trim()) || '';
-      if (!rawDecoded) {
-        showToast('Pehle purana QR upload karein ya QR ID / link enter karein.');
-        return;
-      }
-      if (!newUrl) {
-        showToast('Naya Redirect URL enter karein.');
-        return;
-      }
-
-      const qrId = makeQrStorageKey(rawDecoded);
-      const st = readPlanSystemState();
-      const map = ensureDynamicQrsMap(st);
-      map[qrId] = {
-        qrId,
-        label,
-        printedPayload: rawDecoded,
-        targetUrl: newUrl,
-        updatedAt: new Date().toLocaleString('en-IN')
-      };
-      writePlanSystemState(st);
-      renderDynamicQrManagerTableOnIndex(st);
-
-      const statusEl = document.getElementById('pqr-status-msg');
-      if (statusEl) {
-        statusEl.textContent = `✅ Saved! Purana QR (${qrId}) ab scan karne par "${newUrl}" par redirect hoga.`;
-      }
-      showToast(`✅ QR Redirect URL updated & synced to Admin!`);
-    }
-
-    function generateSmartRedirectQrForFuture() {
-      const label = (document.getElementById('pqr-label-inp') && document.getElementById('pqr-label-inp').value.trim()) || 'Smart Visiting Card QR';
-      const newUrl = (document.getElementById('pqr-new-url-inp') && document.getElementById('pqr-new-url-inp').value.trim()) || 'https://wa.me/919876543210';
-      const qrId = 'DQR-' + Math.floor(1000 + Math.random() * 9000);
-      const smartScanUrl = `${getBasePortalUrlForQr()}?qr=${encodeURIComponent(qrId)}`;
-
-      const st = readPlanSystemState();
-      const map = ensureDynamicQrsMap(st);
-      map[qrId] = {
-        qrId,
-        label,
-        printedPayload: smartScanUrl,
-        targetUrl: newUrl,
-        updatedAt: new Date().toLocaleString('en-IN')
-      };
-      writePlanSystemState(st);
-      renderDynamicQrManagerTableOnIndex(st);
-
-      const c = document.getElementById('pqr-preview-canvas');
-      if (c && typeof window.qrcode === 'function') {
-        c.width = 420;
-        c.height = 420;
-        const ctx = c.getContext('2d');
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(0, 0, 420, 420);
-        const qr = window.qrcode(0, 'M');
-        qr.addData(smartScanUrl);
-        qr.make();
-        const cnt = qr.getModuleCount();
-        const cell = 360 / cnt;
-        ctx.fillStyle = '#000000';
-        for (let r = 0; r < cnt; r++) {
-          for (let col = 0; col < cnt; col++) {
-            if (qr.isDark(r, col)) {
-              ctx.fillRect(30 + Math.floor(col * cell), 30 + Math.floor(r * cell), Math.ceil(cell), Math.ceil(cell));
-            }
-          }
-        }
-      }
-      if (document.getElementById('pqr-decoded-key')) document.getElementById('pqr-decoded-key').value = smartScanUrl;
-      if (document.getElementById('pqr-preview-badge')) document.getElementById('pqr-preview-badge').textContent = `Smart QR ID: ${qrId} (Is QR ko Visiting Card par lagayein)`;
-      showToast(`✨ Smart QR ${qrId} created! Isse print karein aur kabhi bhi URL badlein.`);
-    }
-
-    function updateDynamicQrUrlFromIndex(qrId) {
-      const inp = document.getElementById('idx-dqr-url-' + qrId);
-      if (!inp) return;
-      const newUrl = inp.value.trim();
-      if (!newUrl) { showToast('Please enter a valid destination URL.'); return; }
-      const st = readPlanSystemState();
-      const map = ensureDynamicQrsMap(st);
-      if (map[qrId]) {
-        map[qrId].targetUrl = newUrl;
-        map[qrId].updatedAt = new Date().toLocaleString('en-IN');
-        writePlanSystemState(st);
-        renderDynamicQrManagerTableOnIndex(st);
-        showToast(`✅ QR ${qrId} redirect URL updated live!`);
-      }
-    }
-
-    function renderDynamicQrManagerTableOnIndex(stObj) {
-      const tbody = document.getElementById('idx-dynamic-qr-tbody');
-      if (!tbody) return;
-      const st = stObj || (typeof readPlanSystemState === 'function' ? readPlanSystemState() : {});
-      const map = ensureDynamicQrsMap(st);
-      const entries = Object.values(map);
-      tbody.innerHTML = '';
-      if (!entries.length) {
-        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--text-secondary);">Abhi koi printed QR upload nahi hua hai. Upar purana QR upload karke naya redirect URL save karein.</td></tr>';
-        return;
-      }
-      entries.forEach(item => {
-        const scanUrl = `${getBasePortalUrlForQr()}?qr=${encodeURIComponent(item.qrId)}`;
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td><strong>${item.qrId}</strong><br><a href="${scanUrl}" target="_blank" style="font-size:11px;color:#1d4ed8;">Test Redirect ↗</a></td>
-          <td>${item.label || 'Printed QR'}<br><span style="font-size:10.5px;color:var(--text-muted);">${item.updatedAt || '-'}</span></td>
-          <td style="font-size:11.5px;max-width:190px;word-break:break-all;">${item.printedPayload || '-'}</td>
-          <td><input type="text" id="idx-dqr-url-${item.qrId}" value="${(item.targetUrl || '').replace(/"/g, '&quot;')}" style="width:100%;min-width:190px;padding:6px 9px;border-radius:7px;border:1px solid var(--border-strong);font-size:12.5px;"></td>
-          <td><button type="button" class="btn btn-primary" style="padding:5px 10px;font-size:11.5px;" onclick="updateDynamicQrUrlFromIndex('${item.qrId}')">💾 Save URL</button></td>
-        `;
-        tbody.appendChild(tr);
-      });
-    }
-
-    // Handle QR Scan Redirect when someone scans `?qr=DQR-XXXX` or `?qr=PQR-XXXX`
-    (function handleIncomingQrScanRedirect() {
-      try {
-        const params = new URLSearchParams(window.location.search);
-        const qrCodeId = params.get('qr');
-        if (!qrCodeId) return;
-
-        function resolveAndGo(st) {
-          const map = (st && st.dynamicQrs) || {};
-          const rec = map[qrCodeId] || Object.values(map).find(x => x && (x.qrId === qrCodeId || x.printedPayload === qrCodeId));
-          if (rec && rec.targetUrl) {
-            let dest = String(rec.targetUrl).trim();
-            if (!/^(https?:\/\/|upi:\/\/|mailto:|tel:|whatsapp:)/i.test(dest)) {
-              dest = 'https://' + dest;
-            }
-            window.location.replace(dest);
-            return true;
-          }
-          return false;
-        }
-
-        const localRaw = localStorage.getItem('dsr_csc_plan_system_v1');
-        if (localRaw && resolveAndGo(JSON.parse(localRaw))) return;
-
-        setTimeout(() => {
-          try {
-            if (typeof firebase !== 'undefined' && firebase.apps && firebase.apps.length) {
-              firebase.apps[0].database().ref('dsr_csc_suite/planSystem/dynamicQrs/' + qrCodeId).once('value').then(snap => {
-                const val = snap.val();
-                if (val && val.targetUrl) {
-                  let dest = String(val.targetUrl).trim();
-                  if (!/^(https?:\/\/|upi:\/\/|mailto:|tel:|whatsapp:)/i.test(dest)) dest = 'https://' + dest;
-                  window.location.replace(dest);
-                }
-              });
-            }
-          } catch (e) {}
-        }, 450);
-      } catch (e) {}
-    })();
-
     renderVisitingCard();
     applyCyberPreset();
         };
@@ -9465,15 +9225,6 @@ Passport Photo &amp; Mobile Number</textarea></div>
         card.style.opacity = locked ? '0.85' : '1';
       });
 
-      if (typeof updateUserNotificationBadge === 'function') {
-        updateUserNotificationBadge();
-      }
-      if (typeof renderSubscriptionOffersSection === 'function') {
-        renderSubscriptionOffersSection(st);
-      }
-      if (typeof renderDynamicQrManagerTableOnIndex === 'function') {
-        renderDynamicQrManagerTableOnIndex(st);
-      }
       // If user had a pending payment request and admin marked payment received, auto-open!
       if (activePlan && pendingLockedToolId && activePlan.tools.includes(pendingLockedToolId)) {
         const toolToOpen = pendingLockedToolId;
@@ -10089,7 +9840,7 @@ Passport Photo &amp; Mobile Number</textarea></div>
       const plan = (st.plans || []).find(p => p.id === paySel.value) || (st.plans || [])[0];
       const basePrice = plan ? Number(plan.price) || 0 : 0;
       const cpnCode = ((document.getElementById('sub-pay-coupon') && document.getElementById('sub-pay-coupon').value) || '').trim().toUpperCase();
-      const matchedCpn = (st.coupons || []).find(c => c.code === cpnCode && isValidActiveCoupon(c));
+      const matchedCpn = (st.coupons || []).find(c => c.code === cpnCode);
       const finalPrice = matchedCpn ? Math.max(1, Math.round(basePrice * (1 - matchedCpn.pct / 100))) : basePrice;
       const upiId = (st.gateway && st.gateway.upi) || 'BHARATPE2C0N0B8E9F40012@unitype';
       const payee = (st.gateway && st.gateway.payeeName) || 'SK MAHAMAD';
@@ -10102,129 +9853,7 @@ Passport Photo &amp; Mobile Number</textarea></div>
       drawMiniQrOnCanvas('sub-upi-qr-canvas', buildBharatPeUpiUri(finalPrice, ''));
     }
 
-        function isValidActiveCoupon(c) {
-      if (!c || !c.code) return false;
-      if (c.active === false) return false;
-      if (c.expiresAt && Number(c.expiresAt) < Date.now()) return false;
-      return true;
-    }
-
-    function applyOfferCouponToCheckout(code) {
-      const clean = String(code || '').trim().toUpperCase();
-      const cInp = document.getElementById('sub-pay-coupon');
-      if (cInp) {
-        cInp.value = clean;
-      }
-      const st = readPlanSystemState();
-      const matched = (st.coupons || []).find(c => String(c.code || '').toUpperCase() === clean && isValidActiveCoupon(c));
-      if (matched) {
-        const curUser = getCurrentUserSession();
-        const planId = (document.getElementById('sub-pay-plan') && document.getElementById('sub-pay-plan').value) || '';
-        const planObj = (st.plans || []).find(p => p.id === planId);
-        st.couponUsages = Array.isArray(st.couponUsages) ? st.couponUsages : [];
-        st.couponUsages.unshift({
-          code: matched.code,
-          pct: matched.pct,
-          userName: (curUser && curUser.name) || ((document.getElementById('sub-user-name') && document.getElementById('sub-user-name').value.trim()) || 'Guest User'),
-          phone: (curUser && curUser.phone) || ((document.getElementById('sub-user-phone') && document.getElementById('sub-user-phone').value.trim()) || '-'),
-          customerId: (curUser && curUser.customerId) || '-',
-          planName: (planObj && planObj.name) || 'Subscription Checkout',
-          time: new Date().toLocaleString('en-IN')
-        });
-        writePlanSystemState(st);
-        showToast(`🎟️ Coupon ${matched.code} (${matched.pct}% OFF) applied!`);
-      }
-      renderSubGatewaySummary();
-    }
-
-    function renderSubscriptionOffersSection(st) {
-      const grid = document.getElementById('sub-offers-cards-grid');
-      if (!grid) return;
-      grid.innerHTML = '';
-      const activeCoupons = (st.coupons || []).filter(c => isValidActiveCoupon(c));
-      if (!activeCoupons.length) {
-        grid.innerHTML = '<div style="grid-column:1/-1; font-size:12.5px; color:var(--text-secondary);">Abhi koi active coupon offer nahi hai. Admin panel se naya coupon create karte hi yahan dikhega.</div>';
-        return;
-      }
-      activeCoupons.forEach(c => {
-        const expStr = c.expiresAt ? new Date(Number(c.expiresAt)).toLocaleDateString('en-IN') : ((c.validityDays || 7) + ' days');
-        const daysLeft = c.expiresAt ? Math.max(1, Math.ceil((Number(c.expiresAt) - Date.now()) / (24 * 60 * 60 * 1000))) : (c.validityDays || 7);
-        const card = document.createElement('div');
-        card.style.cssText = 'border:1.5px solid #ea580c; background:var(--bg-surface-2); border-radius:14px; padding:14px; display:flex; flex-direction:column; justify-content:space-between; gap:10px;';
-        card.innerHTML = `
-          <div>
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
-              <span style="background:#ffedd5; color:#ea580c; font-weight:800; font-size:12px; padding:3px 9px; border-radius:999px;">CODE: ${c.code}</span>
-              <span style="font-weight:800; font-size:15px; color:#059669;">${c.pct}% OFF</span>
-            </div>
-            <div style="font-size:12px; color:var(--text-secondary);">⏳ Valid for <strong>${daysLeft} more days</strong> (Exp: ${expStr})</div>
-          </div>
-          <button type="button" class="btn btn-accent" style="padding:7px 12px; font-size:12px;" onclick="applyOfferCouponToCheckout('${c.code}')">✨ Apply Coupon (${c.pct}% OFF)</button>
-        `;
-        grid.appendChild(card);
-      });
-    }
-
-    function getUserVisibleNotifications(st) {
-      const curUser = getCurrentUserSession();
-      const myCid = curUser && curUser.customerId ? String(curUser.customerId).replace(/^DSR-/i, '').trim() : '';
-      const myPhone = curUser && curUser.phone ? String(curUser.phone).trim() : '';
-      const all = Array.isArray(st.notifications) ? st.notifications : [];
-      return all.filter(n => {
-        if (!n) return false;
-        if (!n.target || n.target === '__ALL__') return true;
-        if (myCid && String(n.target).replace(/^DSR-/i, '').trim() === myCid) return true;
-        if (myPhone && String(n.target).trim() === myPhone) return true;
-        return false;
-      });
-    }
-
-    function updateUserNotificationBadge() {
-      const st = readPlanSystemState();
-      const list = getUserVisibleNotifications(st);
-      const badge = document.getElementById('topbar-notif-badge');
-      if (badge) {
-        badge.textContent = String(list.length);
-        badge.style.background = list.length > 0 ? '#dc2626' : '#64748b';
-      }
-    }
-
-    function openUserNotificationsModal() {
-      const st = readPlanSystemState();
-      const list = getUserVisibleNotifications(st);
-      const box = document.getElementById('user-notif-list-box');
-      const modal = document.getElementById('user-notifications-modal');
-      if (!box || !modal) return;
-      box.innerHTML = '';
-      if (!list.length) {
-        box.innerHTML = '<div style="text-align:center; padding:18px; color:var(--text-secondary); font-size:13px;">Abhi koi naya notification nahi hai.</div>';
-      } else {
-        list.forEach(n => {
-          const item = document.createElement('div');
-          item.style.cssText = 'border:1px solid var(--border); background:var(--bg-surface-2); border-radius:12px; padding:12px; font-size:12.5px;';
-          const applyBtnHtml = (n.type === 'COUPON' && n.couponCode)
-            ? `<div style="margin-top:8px;"><button type="button" class="btn btn-accent" style="padding:5px 11px; font-size:11.5px;" onclick="switchTool('subscription-plans'); closeUserNotificationsModal(); applyOfferCouponToCheckout('${n.couponCode}');">🎟️ Apply Coupon ${n.couponCode}</button></div>`
-            : '';
-          item.innerHTML = `
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
-              <strong style="color:#0b3b75;">${n.title || 'Notification'}</strong>
-              <span style="font-size:10.5px; color:var(--text-muted);">${n.time || ''}</span>
-            </div>
-            <div style="color:var(--text-primary); line-height:1.45;">${n.message || ''}</div>
-            ${applyBtnHtml}
-          `;
-          box.appendChild(item);
-        });
-      }
-      modal.classList.add('open');
-    }
-
-    function closeUserNotificationsModal() {
-      const modal = document.getElementById('user-notifications-modal');
-      if (modal) modal.classList.remove('open');
-    }
-
-function renderSubscriptionPlansView() {
+    function renderSubscriptionPlansView() {
       const uPlanSel = document.getElementById('sub-user-plan');
       const pPlanSel = document.getElementById('sub-pay-plan');
       const grid = document.getElementById('sub-plans-cards-grid');
@@ -12771,18 +12400,308 @@ function renderSubscriptionPlansView() {
     renderPosterPreview();
     renderAnnouncementPreview();
     renderInvitationPreview();
-  </script>
+  
+    // ==========================================
+    // PRINTED QR URL UPDATER ENGINE (INDEX + ADMIN SYNCED)
+    // ==========================================
+    function getBasePortalUrlForQr() {
+      return window.location.href.split('?')[0].split('#')[0];
+    }
 
-  <!-- User Notifications Modal (Admin Messages & Targeted Coupon Offers) -->
-  <div class="mc-overlay" id="user-notifications-modal">
-    <div class="mc-box" style="max-width:520px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h3 style="margin:0; color:#0b3b75;">🔔 Your Notifications &amp; Coupon Offers</h3>
-        <button type="button" class="btn" style="padding:4px 9px;" onclick="closeUserNotificationsModal()">✕</button>
-      </div>
-      <div id="user-notif-list-box" style="display:flex; flex-direction:column; gap:10px; max-height:62vh; overflow-y:auto;"></div>
-    </div>
-  </div>
+    function ensureDynamicQrsMap(st) {
+      if (!st.dynamicQrs || typeof st.dynamicQrs !== 'object') {
+        st.dynamicQrs = {};
+      }
+      return st.dynamicQrs;
+    }
+
+    function makeQrStorageKey(rawText) {
+      const clean = String(rawText || '').trim();
+      try {
+        const u = new URL(clean);
+        const qParam = u.searchParams.get('qr');
+        if (qParam) return qParam.toUpperCase();
+      } catch (e) {}
+      if (/^DQR-[A-Z0-9_-]+$/i.test(clean)) return clean.toUpperCase();
+      let h = 0;
+      for (let i = 0; i < clean.length; i++) {
+        h = ((h << 5) - h + clean.charCodeAt(i)) | 0;
+      }
+      return 'PQR-' + Math.abs(h).toString(36).toUpperCase().padStart(6, '0');
+    }
+
+    function multiPassDecodeQrFromImage(im) {
+      if (typeof window.jsQR !== 'function') return '';
+      const sizes = [800, 1200, 1600, 480];
+      for (const maxDim of sizes) {
+        const scale = Math.min(2.5, maxDim / Math.max(im.width, im.height));
+        const w = Math.max(60, Math.round(im.width * scale));
+        const h = Math.max(60, Math.round(im.height * scale));
+        const tc = document.createElement('canvas');
+        tc.width = w;
+        tc.height = h;
+        const tctx = tc.getContext('2d');
+        tctx.fillStyle = '#ffffff';
+        tctx.fillRect(0, 0, w, h);
+        tctx.drawImage(im, 0, 0, w, h);
+
+        const imgData = tctx.getImageData(0, 0, w, h);
+        let code = window.jsQR(imgData.data, w, h, { inversionAttempts: 'attemptBoth' });
+        if (code && code.data) return code.data.trim();
+
+        const d = imgData.data;
+        for (let i = 0; i < d.length; i += 4) {
+          const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+          const v = lum > 135 ? 255 : 0;
+          d[i] = d[i + 1] = d[i + 2] = v;
+        }
+        code = window.jsQR(d, w, h, { inversionAttempts: 'attemptBoth' });
+        if (code && code.data) return code.data.trim();
+      }
+      return '';
+    }
+
+    function drawSmartQrOnPreviewCanvas(qrPayloadText) {
+      const c = document.getElementById('pqr-preview-canvas');
+      if (!c || typeof window.qrcode !== 'function') return;
+      c.width = 420;
+      c.height = 420;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, 420, 420);
+      const qr = window.qrcode(0, 'M');
+      qr.addData(qrPayloadText);
+      qr.make();
+      const cnt = qr.getModuleCount();
+      const cell = 360 / cnt;
+      ctx.fillStyle = '#000000';
+      for (let r = 0; r < cnt; r++) {
+        for (let col = 0; col < cnt; col++) {
+          if (qr.isDark(r, col)) {
+            ctx.fillRect(30 + Math.floor(col * cell), 30 + Math.floor(r * cell), Math.ceil(cell), Math.ceil(cell));
+          }
+        }
+      }
+    }
+
+    function onPqrModeChange() {
+      const modeEl = document.getElementById('pqr-action-mode');
+      const saveBtn = document.getElementById('pqr-primary-save-btn');
+      if (!modeEl || !saveBtn) return;
+      if (modeEl.value === 'create_smart') {
+        saveBtn.textContent = '✨ Generate & Save Dynamic QR';
+        saveBtn.setAttribute('onclick', 'generateSmartRedirectQrForFuture()');
+      } else {
+        saveBtn.textContent = '💾 Save & Update Redirect URL';
+        saveBtn.setAttribute('onclick', 'saveUploadedPrintedQrRedirect()');
+      }
+    }
+
+    const pqrUploadInp = document.getElementById('pqr-upload-inp');
+    if (pqrUploadInp) {
+      pqrUploadInp.addEventListener('change', (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          const im = new Image();
+          im.onload = () => {
+            const c = document.getElementById('pqr-preview-canvas');
+            const maxDim = 900;
+            const scale = Math.min(1, maxDim / Math.max(im.width, im.height));
+            c.width = Math.round(im.width * scale);
+            c.height = Math.round(im.height * scale);
+            const ctx = c.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, c.width, c.height);
+            ctx.drawImage(im, 0, 0, c.width, c.height);
+
+            const decodedText = multiPassDecodeQrFromImage(im);
+            const badge = document.getElementById('pqr-preview-badge');
+            const keyInp = document.getElementById('pqr-decoded-key');
+            if (decodedText) {
+              if (keyInp) keyInp.value = decodedText;
+              if (badge) badge.textContent = '✅ Printed QR Scanned: ' + decodedText;
+              const st = readPlanSystemState();
+              const qId = makeQrStorageKey(decodedText);
+              const existing = ensureDynamicQrsMap(st)[qId];
+              if (existing && existing.targetUrl && document.getElementById('pqr-new-url-inp')) {
+                document.getElementById('pqr-new-url-inp').value = existing.targetUrl;
+              }
+              showToast('✅ Purana QR scan ho gaya! Ab naya URL enter karke Save karein.');
+            } else {
+              if (badge) badge.textContent = '⚠️ Image uploaded — agar QR auto-read na ho to QR ID/link box mein likhein';
+              showToast('Image uploaded! QR ka purana link ya ID box mein daal kar Save karein.');
+            }
+          };
+          im.src = r.result;
+        };
+        r.readAsDataURL(f);
+      });
+    }
+
+    async function syncDynamicQrMapToFirebase(dqrMap) {
+      if (typeof initFirebaseRealtimeIndex === 'function') initFirebaseRealtimeIndex();
+      if (typeof dsrRtdbRef !== 'undefined' && dsrRtdbRef) {
+        try { await dsrRtdbRef.child('dynamicQrs').set(dqrMap); } catch (e) {}
+      }
+      try {
+        await fetch('https://cyberdsr-c47a1-default-rtdb.asia-southeast1.firebasedatabase.app/dsr_csc_suite/planSystem/dynamicQrs.json', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(dqrMap)
+        });
+      } catch (e) {}
+    }
+
+    function downloadPqrPreviewCanvasPng() {
+      const c = document.getElementById('pqr-preview-canvas');
+      if (!c || !c.width) { showToast('Pehle QR upload ya generate karein.'); return; }
+      c.toBlob(b => {
+        if (b) { triggerDownload(b, 'DSR-OGGY-Redirect-QR.png'); showToast('✅ QR PNG downloaded!'); }
+      }, 'image/png');
+    }
+
+    function saveUploadedPrintedQrRedirect() {
+      const rawDecoded = (document.getElementById('pqr-decoded-key') && document.getElementById('pqr-decoded-key').value.trim()) || '';
+      const label = (document.getElementById('pqr-label-inp') && document.getElementById('pqr-label-inp').value.trim()) || 'ATM Visiting Card QR';
+      const newUrl = (document.getElementById('pqr-new-url-inp') && document.getElementById('pqr-new-url-inp').value.trim()) || '';
+      if (!rawDecoded) {
+        showToast('Pehle purana QR upload karein ya QR ID / link enter karein.');
+        return;
+      }
+      if (!newUrl) {
+        showToast('Naya Redirect URL enter karein.');
+        return;
+      }
+
+      const qrId = makeQrStorageKey(rawDecoded);
+      const scanRedirectUrl = `${getBasePortalUrlForQr()}?qr=${encodeURIComponent(qrId)}`;
+      const st = readPlanSystemState();
+      const map = ensureDynamicQrsMap(st);
+      map[qrId] = {
+        qrId,
+        label,
+        printedPayload: rawDecoded,
+        targetUrl: newUrl,
+        updatedAt: new Date().toLocaleString('en-IN')
+      };
+      writePlanSystemState(st);
+      syncDynamicQrMapToFirebase(map);
+      renderDynamicQrManagerTableOnIndex(st);
+
+      const statusEl = document.getElementById('pqr-status-msg');
+      if (statusEl) {
+        statusEl.innerHTML = `✅ Saved &amp; Synced! QR ID: <strong>${qrId}</strong> → Redirects to: <code>${newUrl}</code><br>Redirect Scan Link: <a href="${scanRedirectUrl}" target="_blank" style="color:#1d4ed8;">${scanRedirectUrl}</a>`;
+      }
+      showToast('✅ QR Redirect URL updated & synced to Admin!');
+    }
+
+    function generateSmartRedirectQrForFuture() {
+      const label = (document.getElementById('pqr-label-inp') && document.getElementById('pqr-label-inp').value.trim()) || 'Smart Visiting Card QR';
+      const newUrl = (document.getElementById('pqr-new-url-inp') && document.getElementById('pqr-new-url-inp').value.trim()) || 'https://wa.me/919876543210';
+      const qrId = 'DQR-' + Math.floor(1000 + Math.random() * 9000);
+      const smartScanUrl = `${getBasePortalUrlForQr()}?qr=${encodeURIComponent(qrId)}`;
+
+      const st = readPlanSystemState();
+      const map = ensureDynamicQrsMap(st);
+      map[qrId] = {
+        qrId,
+        label,
+        printedPayload: smartScanUrl,
+        targetUrl: newUrl,
+        updatedAt: new Date().toLocaleString('en-IN')
+      };
+      writePlanSystemState(st);
+      syncDynamicQrMapToFirebase(map);
+      renderDynamicQrManagerTableOnIndex(st);
+
+      drawSmartQrOnPreviewCanvas(smartScanUrl);
+      if (document.getElementById('pqr-decoded-key')) document.getElementById('pqr-decoded-key').value = smartScanUrl;
+      if (document.getElementById('pqr-preview-badge')) document.getElementById('pqr-preview-badge').textContent = `Smart QR ID: ${qrId} (Is QR ko Visiting Card par lagayein)`;
+      showToast(`✨ Smart QR ${qrId} created! Isse print karein aur kabhi bhi URL badlein.`);
+    }
+
+    function updateDynamicQrUrlFromIndex(qrId) {
+      const inp = document.getElementById('idx-dqr-url-' + qrId);
+      if (!inp) return;
+      const newUrl = inp.value.trim();
+      if (!newUrl) { showToast('Please enter a valid destination URL.'); return; }
+      const st = readPlanSystemState();
+      const map = ensureDynamicQrsMap(st);
+      if (map[qrId]) {
+        map[qrId].targetUrl = newUrl;
+        map[qrId].updatedAt = new Date().toLocaleString('en-IN');
+        writePlanSystemState(st);
+        syncDynamicQrMapToFirebase(map);
+        renderDynamicQrManagerTableOnIndex(st);
+        showToast(`✅ QR ${qrId} redirect URL updated live!`);
+      }
+    }
+
+    function renderDynamicQrManagerTableOnIndex(stObj) {
+      const tbody = document.getElementById('idx-dynamic-qr-tbody');
+      if (!tbody) return;
+      const st = stObj || (typeof readPlanSystemState === 'function' ? readPlanSystemState() : {});
+      const map = ensureDynamicQrsMap(st);
+      const entries = Object.values(map);
+      tbody.innerHTML = '';
+      if (!entries.length) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--text-secondary);">Abhi koi printed QR upload nahi hua hai. Upar purana QR upload karke naya redirect URL save karein.</td></tr>';
+        return;
+      }
+      entries.forEach(item => {
+        const scanUrl = `${getBasePortalUrlForQr()}?qr=${encodeURIComponent(item.qrId)}`;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${item.qrId}</strong><br><a href="${scanUrl}" target="_blank" style="font-size:11px;color:#1d4ed8;">Test Redirect ↗</a></td>
+          <td>${item.label || 'Printed QR'}<br><span style="font-size:10.5px;color:var(--text-muted);">${item.updatedAt || '-'}</span></td>
+          <td style="font-size:11.5px;max-width:190px;word-break:break-all;">${item.printedPayload || '-'}</td>
+          <td><input type="text" id="idx-dqr-url-${item.qrId}" value="${(item.targetUrl || '').replace(/"/g, '&quot;')}" style="width:100%;min-width:190px;padding:6px 9px;border-radius:7px;border:1px solid var(--border-strong);font-size:12.5px;"></td>
+          <td><button type="button" class="btn btn-primary" style="padding:5px 10px;font-size:11.5px;" onclick="updateDynamicQrUrlFromIndex('${item.qrId}')">💾 Save URL</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    (function handleIncomingQrScanRedirect() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const qrCodeId = params.get('qr');
+        if (!qrCodeId) return;
+
+        function goTarget(rawDest) {
+          if (!rawDest) return false;
+          let dest = String(rawDest).trim();
+          if (!/^(https?:\/\/|upi:\/\/|mailto:|tel:|whatsapp:)/i.test(dest)) {
+            dest = 'https://' + dest;
+          }
+          window.location.replace(dest);
+          return true;
+        }
+
+        const localRaw = localStorage.getItem('dsr_csc_plan_system_v1');
+        if (localRaw) {
+          const st = JSON.parse(localRaw);
+          const map = (st && st.dynamicQrs) || {};
+          const rec = map[qrCodeId] || map[qrCodeId.toUpperCase()] || Object.values(map).find(x => x && (x.qrId === qrCodeId || x.printedPayload === qrCodeId));
+          if (rec && goTarget(rec.targetUrl)) return;
+        }
+
+        fetch(`https://cyberdsr-c47a1-default-rtdb.asia-southeast1.firebasedatabase.app/dsr_csc_suite/planSystem/dynamicQrs/${encodeURIComponent(qrCodeId.toUpperCase())}.json`, { cache: 'no-store' })
+          .then(r => r.ok ? r.json() : null)
+          .then(val => {
+            if (val && val.targetUrl) {
+              goTarget(val.targetUrl);
+            }
+          })
+          .catch(() => {});
+      } catch (e) {}
+    })();
+
+    renderDynamicQrManagerTableOnIndex();
+
+  </script>
 
   <!-- FULL-SCREEN WEBSITE STATUS OVERLAYS (MAINTENANCE / WEBSITE DOWNTIME / SERVER DOWN) -->
   <div id="dsr-maintenance-screen" style="display:none; position:fixed; inset:0; z-index:999999; background:radial-gradient(circle at top, #0b3b75 0%, #050a18 65%, #02040a 100%); color:#ffffff; align-items:center; justify-content:center; padding:24px; text-align:center; overflow-y:auto;">

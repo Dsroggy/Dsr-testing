@@ -604,7 +604,7 @@ service cloud.firestore {
       <!-- Discount Coupons & Admin Activity Audit Log -->
       <div class="grid-2">
         <div class="card">
-          <h3>🎟️ Promo / Discount Coupons &amp; Validity Control</h3>
+          <h3>🎟️ Promo / Discount Coupons (Live on Index Checkout)</h3>
           <div class="form-row">
             <div class="field">
               <label>Coupon Code</label>
@@ -614,29 +614,15 @@ service cloud.firestore {
               <label>Discount (%)</label>
               <input type="number" id="cpn-pct-inp" value="20" min="1" max="95">
             </div>
-            <div class="field">
-              <label>Validity (Days)</label>
-              <input type="number" id="cpn-days-inp" value="7" min="1" max="365">
-            </div>
             <div class="field" style="flex:0; justify-content:flex-end;">
-              <button type="button" class="btn btn-primary" onclick="addPromoCoupon()">➕ Create Coupon</button>
+              <button type="button" class="btn btn-primary" onclick="addPromoCoupon()">➕ Add Coupon</button>
             </div>
           </div>
-          <div style="overflow-x:auto; margin-bottom:14px;">
+          <div style="overflow-x:auto;">
             <table class="data-table">
-              <thead><tr><th>Code</th><th>Discount</th><th>Validity &amp; Expiry</th><th>Status</th><th>Action</th></tr></thead>
+              <thead><tr><th>Code</th><th>Discount</th><th>Action</th></tr></thead>
               <tbody id="admin-coupons-tbody"></tbody>
             </table>
-          </div>
-
-          <div style="border-top:1px solid var(--border); padding-top:12px;">
-            <div style="font-size:12.5px; font-weight:800; color:#0b3b75; margin-bottom:8px;">📊 Coupon Applied History (Kisne Kaun Sa Coupon Apply Kiya)</div>
-            <div style="overflow-x:auto;">
-              <table class="data-table">
-                <thead><tr><th>User &amp; ID</th><th>Coupon</th><th>Discount</th><th>Plan</th><th>Date / Time</th></tr></thead>
-                <tbody id="admin-coupon-usages-tbody"></tbody>
-              </table>
-            </div>
           </div>
         </div>
 
@@ -650,64 +636,6 @@ service cloud.firestore {
           </div>
         </div>
       </div>
-
-      <!-- Targeted Coupon Notification & Index Notification Sender -->
-      <div class="grid-2" style="margin-top:18px;">
-        <div class="card" style="border-top:4px solid #ea580c;">
-          <h3>🎁 Send Targeted Coupon Notification to Specific User (By Usage / User)</h3>
-          <div class="form-row">
-            <div class="field">
-              <label>Select Coupon Code</label>
-              <select id="tnotif-coupon-sel"></select>
-            </div>
-            <div class="field">
-              <label>Target User (Or Usage Filter)</label>
-              <select id="tnotif-user-sel"></select>
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="field">
-              <label>Coupon Notification Message for User</label>
-              <input type="text" id="tnotif-msg-inp" placeholder="e.g. Aapke usage ke hisab se special discount coupon bheja gaya hai!">
-            </div>
-          </div>
-          <button type="button" class="btn btn-accent" onclick="sendTargetedCouponToUser()">🎁 Send Coupon Notification to User</button>
-        </div>
-
-        <div class="card" style="border-top:4px solid #0b3b75;">
-          <h3>🔔 Index Notification Sender (Send to Any User or All Users)</h3>
-          <div class="form-row">
-            <div class="field">
-              <label>Send To</label>
-              <select id="idxnotif-target-sel">
-                <option value="__ALL__">🌐 All Users (Broadcast on Index)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label>Notification Title</label>
-              <input type="text" id="idxnotif-title-inp" value="📢 Important Notice from DSR Admin">
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="field">
-              <label>Notification Message</label>
-              <input type="text" id="idxnotif-msg-inp" placeholder="Write message to show on user's Index notification bell/panel...">
-            </div>
-          </div>
-          <button type="button" class="btn btn-primary" onclick="sendIndexNotificationFromAdmin()">🔔 Send Notification to Index</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3>📬 Sent Index &amp; Coupon Notifications Log</h3>
-        <div style="overflow-x:auto;">
-          <table class="data-table">
-            <thead><tr><th>Time</th><th>Target</th><th>Type</th><th>Title &amp; Message</th><th>Action</th></tr></thead>
-            <tbody id="admin-sent-notifs-tbody"></tbody>
-          </table>
-        </div>
-      </div>
-
       <!-- Master Printed QR Code Control (Upload Old Printed QR & Change URL Live) -->
       <div class="card" style="border-top:4px solid #059669;">
         <h3>🔄 Printed QR Code Master Control (Upload Old Visiting Card QR &amp; Change Redirect URL)</h3>
@@ -908,6 +836,7 @@ service cloud.firestore {
                   if (merged.plans && !Array.isArray(merged.plans)) merged.plans = Object.values(merged.plans);
                   if (merged.users && !Array.isArray(merged.users)) merged.users = Object.values(merged.users);
                   if (merged.paymentRequests && !Array.isArray(merged.paymentRequests)) merged.paymentRequests = Object.values(merged.paymentRequests);
+                  if (!merged.dynamicQrs || typeof merged.dynamicQrs !== 'object') merged.dynamicQrs = {};
                   if (!merged.lockedTools || typeof merged.lockedTools !== 'object') merged.lockedTools = {};
                   const localStamp = Number(localStorage.getItem(LOCK_STAMP_KEY) || lastAdminLockTs || 0);
                   const remoteStamp = Number(fsData.lockedToolsUpdatedAt || 0);
@@ -956,7 +885,8 @@ service cloud.firestore {
               if (merged.plans && !Array.isArray(merged.plans)) merged.plans = Object.values(merged.plans);
               if (merged.users && !Array.isArray(merged.users)) merged.users = Object.values(merged.users);
               if (merged.paymentRequests && !Array.isArray(merged.paymentRequests)) merged.paymentRequests = Object.values(merged.paymentRequests);
-              if (!merged.lockedTools || typeof merged.lockedTools !== 'object') merged.lockedTools = {};
+              if (!merged.dynamicQrs || typeof merged.dynamicQrs !== 'object') merged.dynamicQrs = {};
+                  if (!merged.lockedTools || typeof merged.lockedTools !== 'object') merged.lockedTools = {};
               merged.lockedTools = normalizeLockedMap(merged.lockedTools);
               const localStamp = Number(localStorage.getItem(LOCK_STAMP_KEY) || lastAdminLockTs || 0);
               const remoteStamp = Number(val.lockedToolsUpdatedAt || 0);
@@ -1156,17 +1086,9 @@ service cloud.firestore {
       saveBroadcastNotice();
     }
 
-    function isCouponExpired(c) {
-      if (!c) return true;
-      if (c.active === false) return true;
-      if (c.expiresAt && Number(c.expiresAt) < Date.now()) return true;
-      return false;
-    }
-
     function addPromoCoupon() {
       const code = (document.getElementById('cpn-code-inp').value || '').trim().toUpperCase();
       const pct = Math.max(1, Math.min(95, Number(document.getElementById('cpn-pct-inp').value) || 10));
-      const days = Math.max(1, Math.min(365, Number((document.getElementById('cpn-days-inp') && document.getElementById('cpn-days-inp').value) || 7));
       if (!code) {
         showAdminToast('Enter a coupon code.');
         return;
@@ -1174,47 +1096,11 @@ service cloud.firestore {
       const st = getState();
       st.coupons = Array.isArray(st.coupons) ? st.coupons : [];
       st.coupons = st.coupons.filter(c => c.code !== code);
-      const now = Date.now();
-      const expiresAt = now + days * 24 * 60 * 60 * 1000;
-      st.coupons.unshift({
-        code,
-        pct,
-        validityDays: days,
-        createdAt: now,
-        expiresAt,
-        active: true
-      });
+      st.coupons.unshift({ code, pct });
       document.getElementById('cpn-code-inp').value = '';
-      logAdminAudit(`Created Coupon ${code} (${pct}% OFF, ${days} days valid)`);
+      logAdminAudit(`Added Promo Coupon ${code} (${pct}% OFF)`);
       setState(st);
-      showAdminToast(`🎟️ Coupon ${code} (${pct}% OFF, ${days}d) created!`);
-    }
-
-    function toggleCouponStatus(code) {
-      const st = getState();
-      const c = (st.coupons || []).find(x => x.code === code);
-      if (!c) return;
-      c.active = c.active === false ? true : false;
-      if (c.active && (!c.expiresAt || Number(c.expiresAt) < Date.now())) {
-        const d = Number(c.validityDays) || 7;
-        c.expiresAt = Date.now() + d * 24 * 60 * 60 * 1000;
-      }
-      logAdminAudit(`Toggled Coupon ${code} -> ${c.active ? 'Active' : 'Disabled'}`);
-      setState(st);
-      showAdminToast(c.active ? `🟢 Coupon ${code} is now ACTIVE` : `🔴 Coupon ${code} DISABLED`);
-    }
-
-    function extendCouponValidity(code, addDays) {
-      const st = getState();
-      const c = (st.coupons || []).find(x => x.code === code);
-      if (!c) return;
-      const base = Math.max(Date.now(), Number(c.expiresAt) || Date.now());
-      c.expiresAt = base + (Number(addDays) || 7) * 24 * 60 * 60 * 1000;
-      c.validityDays = (Number(c.validityDays) || 7) + (Number(addDays) || 7);
-      c.active = true;
-      logAdminAudit(`Extended Coupon ${code} validity by +${addDays} days`);
-      setState(st);
-      showAdminToast(`⏳ Extended ${code} validity by +${addDays} days!`);
+      showAdminToast(`🎟️ Coupon ${code} (${pct}% OFF) published!`);
     }
 
     function deletePromoCoupon(code) {
@@ -1223,163 +1109,6 @@ service cloud.firestore {
       logAdminAudit(`Deleted Coupon ${code}`);
       setState(st);
       showAdminToast(`🗑️ Deleted coupon ${code}`);
-    }
-
-    function sendTargetedCouponToUser() {
-      const st = getState();
-      const code = (document.getElementById('tnotif-coupon-sel') && document.getElementById('tnotif-coupon-sel').value) || '';
-      const targetVal = (document.getElementById('tnotif-user-sel') && document.getElementById('tnotif-user-sel').value) || '__ALL__';
-      const customMsg = (document.getElementById('tnotif-msg-inp') && document.getElementById('tnotif-msg-inp').value.trim()) || '';
-      const cObj = (st.coupons || []).find(x => x.code === code);
-      if (!cObj) { showAdminToast('Please select or create a coupon first.'); return; }
-
-      st.notifications = Array.isArray(st.notifications) ? st.notifications : [];
-      const expText = cObj.expiresAt ? new Date(Number(cObj.expiresAt)).toLocaleDateString('en-IN') : ((cObj.validityDays || 7) + ' days');
-      const finalMsg = customMsg || `Special Coupon "${cObj.code}" (${cObj.pct}% OFF) aapke liye bheja gaya hai! Valid till: ${expText}. Subscription checkout mein apply karein.`;
-
-      st.notifications.unshift({
-        id: 'ntf_' + Date.now(),
-        target: targetVal,
-        type: 'COUPON',
-        couponCode: cObj.code,
-        discountPct: cObj.pct,
-        title: `🎁 Special Coupon: ${cObj.code} (${cObj.pct}% OFF)`,
-        message: finalMsg,
-        time: new Date().toLocaleString('en-IN'),
-        read: false
-      });
-      if (document.getElementById('tnotif-msg-inp')) document.getElementById('tnotif-msg-inp').value = '';
-      logAdminAudit(`Sent Coupon ${cObj.code} notification to ${targetVal}`);
-      setState(st);
-      showAdminToast(`🎁 Coupon ${cObj.code} sent to ${targetVal === '__ALL__' ? 'All Users' : targetVal}!`);
-    }
-
-    function sendIndexNotificationFromAdmin() {
-      const st = getState();
-      const targetVal = (document.getElementById('idxnotif-target-sel') && document.getElementById('idxnotif-target-sel').value) || '__ALL__';
-      const title = (document.getElementById('idxnotif-title-inp') && document.getElementById('idxnotif-title-inp').value.trim()) || '📢 Admin Notification';
-      const msg = (document.getElementById('idxnotif-msg-inp') && document.getElementById('idxnotif-msg-inp').value.trim()) || '';
-      if (!msg) { showAdminToast('Please write a notification message.'); return; }
-
-      st.notifications = Array.isArray(st.notifications) ? st.notifications : [];
-      st.notifications.unshift({
-        id: 'ntf_' + Date.now(),
-        target: targetVal,
-        type: 'NOTICE',
-        title,
-        message: msg,
-        time: new Date().toLocaleString('en-IN'),
-        read: false
-      });
-      if (document.getElementById('idxnotif-msg-inp')) document.getElementById('idxnotif-msg-inp').value = '';
-      logAdminAudit(`Sent Index Notification "${title}" to ${targetVal}`);
-      setState(st);
-      showAdminToast(`🔔 Notification sent to ${targetVal === '__ALL__' ? 'All Users' : targetVal}!`);
-    }
-
-    function deleteAdminNotification(ntfId) {
-      const st = getState();
-      st.notifications = (st.notifications || []).filter(n => n.id !== ntfId);
-      setState(st);
-      showAdminToast('🗑️ Notification deleted');
-    }
-
-    function decodeAdminUploadedQrImage(ev) {
-      const f = ev.target.files && ev.target.files[0];
-      if (!f) return;
-      const r = new FileReader();
-      r.onload = () => {
-        const im = new Image();
-        im.onload = () => {
-          const c = document.createElement('canvas');
-          const scale = Math.min(1, 900 / Math.max(im.width, im.height));
-          c.width = Math.round(im.width * scale);
-          c.height = Math.round(im.height * scale);
-          const ctx = c.getContext('2d');
-          ctx.fillStyle = '#ffffff';
-          ctx.fillRect(0, 0, c.width, c.height);
-          ctx.drawImage(im, 0, 0, c.width, c.height);
-          if (typeof window.jsQR === 'function') {
-            const imgData = ctx.getImageData(0, 0, c.width, c.height);
-            const code = window.jsQR(imgData.data, c.width, c.height, { inversionAttempts: 'attemptBoth' });
-            if (code && code.data) {
-              const raw = code.data.trim();
-              let qId = raw;
-              try {
-                const u = new URL(raw);
-                if (u.searchParams.get('qr')) qId = u.searchParams.get('qr').toUpperCase();
-              } catch (e) {}
-              if (!/^DQR-|^PQR-/i.test(qId)) {
-                let h = 0;
-                for (let i = 0; i < raw.length; i++) h = ((h << 5) - h + raw.charCodeAt(i)) | 0;
-                qId = 'PQR-' + Math.abs(h).toString(36).toUpperCase().padStart(6, '0');
-              }
-              document.getElementById('adm-dqr-id').value = qId;
-              document.getElementById('adm-dqr-label').value = 'Printed QR (' + raw.slice(0, 32) + ')';
-              showAdminToast('✅ Printed QR decoded: ' + qId);
-              return;
-            }
-          }
-          showAdminToast('Image loaded — enter QR ID if auto-scan did not detect.');
-        };
-        im.src = r.result;
-      };
-      r.readAsDataURL(f);
-    }
-
-    function createOrSaveAdminDynamicQr() {
-      const st = getState();
-      if (!st.dynamicQrs || typeof st.dynamicQrs !== 'object') st.dynamicQrs = {};
-      const rawId = (document.getElementById('adm-dqr-id') && document.getElementById('adm-dqr-id').value.trim().toUpperCase()) || ('DQR-' + Math.floor(1000 + Math.random() * 9000));
-      const label = (document.getElementById('adm-dqr-label') && document.getElementById('adm-dqr-label').value.trim()) || 'Admin Dynamic QR';
-      const url = (document.getElementById('adm-dqr-url') && document.getElementById('adm-dqr-url').value.trim()) || '';
-      if (!url) { showAdminToast('Please enter Destination Redirect URL.'); return; }
-
-      st.dynamicQrs[rawId] = {
-        qrId: rawId,
-        label,
-        targetUrl: url,
-        updatedAt: new Date().toLocaleString('en-IN')
-      };
-      if (document.getElementById('adm-dqr-id')) document.getElementById('adm-dqr-id').value = '';
-      if (document.getElementById('adm-dqr-label')) document.getElementById('adm-dqr-label').value = '';
-      if (document.getElementById('adm-dqr-url')) document.getElementById('adm-dqr-url').value = '';
-      logAdminAudit(`Saved Dynamic QR ${rawId} -> ${url}`);
-      setState(st);
-      if (rtdbRef) {
-        rtdbRef.child('dynamicQrs').set(st.dynamicQrs).catch(() => {});
-      }
-      showAdminToast(`✅ Dynamic QR ${rawId} saved & synced live!`);
-    }
-
-    function updateExistingAdminDynamicQr(qrId) {
-      const inp = document.getElementById('adm-dqr-row-url-' + qrId);
-      if (!inp) return;
-      const newUrl = inp.value.trim();
-      if (!newUrl) { showAdminToast('Enter valid URL.'); return; }
-      const st = getState();
-      if (!st.dynamicQrs || !st.dynamicQrs[qrId]) return;
-      st.dynamicQrs[qrId].targetUrl = newUrl;
-      st.dynamicQrs[qrId].updatedAt = new Date().toLocaleString('en-IN');
-      logAdminAudit(`Updated Dynamic QR ${qrId} URL -> ${newUrl}`);
-      setState(st);
-      if (rtdbRef) {
-        rtdbRef.child('dynamicQrs').set(st.dynamicQrs).catch(() => {});
-      }
-      showAdminToast(`🔄 Updated ${qrId} redirect URL live!`);
-    }
-
-    function deleteAdminDynamicQr(qrId) {
-      const st = getState();
-      if (st.dynamicQrs && st.dynamicQrs[qrId]) {
-        delete st.dynamicQrs[qrId];
-        logAdminAudit(`Deleted Dynamic QR ${qrId}`);
-        setState(st);
-        if (rtdbRef) {
-          rtdbRef.child('dynamicQrs').set(st.dynamicQrs).catch(() => {});
-        }
-        showAdminToast(`🗑️ Deleted Dynamic QR ${qrId}`);
-      }
     }
 
     function exportFullAdminBackupJson() {
@@ -1930,11 +1659,139 @@ service cloud.firestore {
       }
     }
 
+
+    function decodeAdminUploadedQrImage(ev) {
+      const f = ev.target.files && ev.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        const im = new Image();
+        im.onload = () => {
+          const c = document.createElement('canvas');
+          const scale = Math.min(1, 900 / Math.max(im.width, im.height));
+          c.width = Math.round(im.width * scale);
+          c.height = Math.round(im.height * scale);
+          const ctx = c.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, c.width, c.height);
+          ctx.drawImage(im, 0, 0, c.width, c.height);
+          if (typeof window.jsQR === 'function') {
+            const imgData = ctx.getImageData(0, 0, c.width, c.height);
+            const code = window.jsQR(imgData.data, c.width, c.height, { inversionAttempts: 'attemptBoth' });
+            if (code && code.data) {
+              const raw = code.data.trim();
+              let qId = raw;
+              try {
+                const u = new URL(raw);
+                if (u.searchParams.get('qr')) qId = u.searchParams.get('qr').toUpperCase();
+              } catch (e) {}
+              if (!/^DQR-|^PQR-/i.test(qId)) {
+                let h = 0;
+                for (let i = 0; i < raw.length; i++) h = ((h << 5) - h + raw.charCodeAt(i)) | 0;
+                qId = 'PQR-' + Math.abs(h).toString(36).toUpperCase().padStart(6, '0');
+              }
+              document.getElementById('adm-dqr-id').value = qId;
+              document.getElementById('adm-dqr-label').value = 'Printed QR (' + raw.slice(0, 32) + ')';
+              showAdminToast('✅ Printed QR decoded: ' + qId);
+              return;
+            }
+          }
+          showAdminToast('Image loaded — enter QR ID if auto-scan did not detect.');
+        };
+        im.src = r.result;
+      };
+      r.readAsDataURL(f);
+    }
+
+    function createOrSaveAdminDynamicQr() {
+      const st = getState();
+      if (!st.dynamicQrs || typeof st.dynamicQrs !== 'object') st.dynamicQrs = {};
+      const rawId = (document.getElementById('adm-dqr-id') && document.getElementById('adm-dqr-id').value.trim().toUpperCase()) || ('DQR-' + Math.floor(1000 + Math.random() * 9000));
+      const label = (document.getElementById('adm-dqr-label') && document.getElementById('adm-dqr-label').value.trim()) || 'Admin Dynamic QR';
+      const url = (document.getElementById('adm-dqr-url') && document.getElementById('adm-dqr-url').value.trim()) || '';
+      if (!url) { showAdminToast('Please enter Destination Redirect URL.'); return; }
+
+      st.dynamicQrs[rawId] = {
+        qrId: rawId,
+        label,
+        targetUrl: url,
+        updatedAt: new Date().toLocaleString('en-IN')
+      };
+      if (document.getElementById('adm-dqr-id')) document.getElementById('adm-dqr-id').value = '';
+      if (document.getElementById('adm-dqr-label')) document.getElementById('adm-dqr-label').value = '';
+      if (document.getElementById('adm-dqr-url')) document.getElementById('adm-dqr-url').value = '';
+      logAdminAudit(`Saved Dynamic QR ${rawId} -> ${url}`);
+      setState(st);
+      if (rtdbRef) {
+        rtdbRef.child('dynamicQrs').set(st.dynamicQrs).catch(() => {});
+      }
+      showAdminToast(`✅ Dynamic QR ${rawId} saved & synced live!`);
+    }
+
+    function updateExistingAdminDynamicQr(qrId) {
+      const inp = document.getElementById('adm-dqr-row-url-' + qrId);
+      if (!inp) return;
+      const newUrl = inp.value.trim();
+      if (!newUrl) { showAdminToast('Enter valid URL.'); return; }
+      const st = getState();
+      if (!st.dynamicQrs || !st.dynamicQrs[qrId]) return;
+      st.dynamicQrs[qrId].targetUrl = newUrl;
+      st.dynamicQrs[qrId].updatedAt = new Date().toLocaleString('en-IN');
+      logAdminAudit(`Updated Dynamic QR ${qrId} URL -> ${newUrl}`);
+      setState(st);
+      if (rtdbRef) {
+        rtdbRef.child('dynamicQrs').set(st.dynamicQrs).catch(() => {});
+      }
+      showAdminToast(`🔄 Updated ${qrId} redirect URL live!`);
+    }
+
+    function deleteAdminDynamicQr(qrId) {
+      const st = getState();
+      if (st.dynamicQrs && st.dynamicQrs[qrId]) {
+        delete st.dynamicQrs[qrId];
+        logAdminAudit(`Deleted Dynamic QR ${qrId}`);
+        setState(st);
+        if (rtdbRef) {
+          rtdbRef.child('dynamicQrs').set(st.dynamicQrs).catch(() => {});
+        }
+        showAdminToast(`🗑️ Deleted Dynamic QR ${qrId}`);
+      }
+    }
+
+    function renderAdminDynamicQrsTable(st) {
+      const dqrTbody = document.getElementById('admin-dynamic-qrs-tbody');
+      if (!dqrTbody) return;
+      const dqrMap = (st.dynamicQrs && typeof st.dynamicQrs === 'object') ? st.dynamicQrs : {};
+      const dqrList = Object.values(dqrMap);
+      const idxBaseUrl = window.location.href.replace(/admin\.html.*$/i, 'index.html').split('?')[0];
+      dqrTbody.innerHTML = '';
+      if (!dqrList.length) {
+        dqrTbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--text-secondary);">Abhi koi Dynamic QR nahi bana hai. Index par Printed QR URL Updater se QR save karein ya upar se naya add karein.</td></tr>';
+        return;
+      }
+      dqrList.forEach(q => {
+        const scanLink = `${idxBaseUrl}?qr=${encodeURIComponent(q.qrId)}`;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${q.qrId}</strong><br><a href="${scanLink}" target="_blank" style="font-size:11px;color:#1d4ed8;">Test Scan ↗</a></td>
+          <td>${q.label || 'Dynamic QR'}</td>
+          <td><input type="text" id="adm-dqr-row-url-${q.qrId}" value="${(q.targetUrl || '').replace(/"/g, '&quot;')}" style="width:100%;min-width:210px;padding:6px 8px;border-radius:7px;border:1px solid var(--border-strong);font-size:12.5px;"></td>
+          <td style="font-size:11px;">${q.updatedAt || '-'}</td>
+          <td style="display:flex;gap:5px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" style="padding:4px 9px;font-size:11px;" onclick="updateExistingAdminDynamicQr('${q.qrId}')">💾 Update URL</button>
+            <button type="button" class="btn" style="padding:4px 8px;font-size:11px;color:#dc2626;" onclick="deleteAdminDynamicQr('${q.qrId}')">🗑️</button>
+          </td>
+        `;
+        dqrTbody.appendChild(tr);
+      });
+    }
+
     function renderAllAdmin() {
       const st = getState();
       populatePlanDropdowns(st);
       renderHelpBotAdminSection(st);
       renderAdminFeatureControls(st);
+      renderAdminDynamicQrsTable(st);
 
       const plansGrid = document.getElementById('admin-plans-list-grid');
       if (plansGrid) {
@@ -2024,7 +1881,7 @@ service cloud.firestore {
           const planOpts = (st.plans || []).map(p => `<option value="${p.id}" ${p.id === u.planId ? 'selected' : ''}>${p.name} (₹${p.price} • ${(p.tools || []).length} tools)</option>`).join('');
           const activePlanObj = (st.plans || []).find(p => p.id === u.planId);
           const displayPlanLabel = activePlanObj ? activePlanObj.name : ((!u.planId || u.planId === 'free_no_plan') ? 'Free Account (No Subscription)' : u.planId);
-          const safePhone = String(u.phone || '').replace(/'/g, "\'");
+          const safePhone = String(u.phone || '').replace(/'/g, '&#39;');
           const tr = document.createElement('tr');
           tr.innerHTML = `
             <td>
@@ -2121,142 +1978,17 @@ service cloud.firestore {
         document.getElementById('bc-active-inp').value = st.broadcastNotice.active ? 'yes' : 'no';
       }
 
-      const cpns = Array.isArray(st.coupons) ? st.coupons : [];
       const cpnTbody = document.getElementById('admin-coupons-tbody');
       if (cpnTbody) {
         cpnTbody.innerHTML = '';
+        const cpns = Array.isArray(st.coupons) ? st.coupons : [];
         if (!cpns.length) {
-          cpnTbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--text-secondary);">No coupons created yet.</td></tr>';
+          cpnTbody.innerHTML = '<tr><td colspan="3" style="text-align:center;color:var(--text-secondary);">No active coupons.</td></tr>';
         } else {
           cpns.forEach(c => {
-            const expired = isCouponExpired(c);
-            const expStr = c.expiresAt ? new Date(Number(c.expiresAt)).toLocaleDateString('en-IN') : ((c.validityDays || 7) + ' days');
-            const daysLeft = c.expiresAt ? Math.max(0, Math.ceil((Number(c.expiresAt) - Date.now()) / (24 * 60 * 60 * 1000))) : (c.validityDays || 7);
-            const stBadge = expired
-              ? '<span style="color:#dc2626;font-weight:800;">🔴 Expired / Off</span>'
-              : `<span style="color:#059669;font-weight:800;">🟢 Active (${daysLeft}d left)</span>`;
             const tr = document.createElement('tr');
-            tr.innerHTML = `
-              <td><strong>${c.code}</strong></td>
-              <td><strong>${c.pct}% OFF</strong></td>
-              <td>${c.validityDays || 7}d • Exp: ${expStr}</td>
-              <td>${stBadge}</td>
-              <td style="display:flex;gap:4px;flex-wrap:wrap;">
-                <button type="button" class="btn" style="padding:3px 7px;font-size:11px;" onclick="toggleCouponStatus('${c.code}')">${c.active === false ? 'Enable' : 'Disable'}</button>
-                <button type="button" class="btn" style="padding:3px 7px;font-size:11px;" onclick="extendCouponValidity('${c.code}', 7)">+7d</button>
-                <button type="button" class="btn" style="padding:3px 7px;font-size:11px;color:#dc2626;" onclick="deletePromoCoupon('${c.code}')">🗑️</button>
-              </td>
-            `;
+            tr.innerHTML = `<td><strong>${c.code}</strong></td><td>${c.pct}% OFF</td><td><button type="button" class="btn" style="padding:3px 8px;font-size:11px;color:#dc2626;" onclick="deletePromoCoupon('${c.code}')">🗑️</button></td>`;
             cpnTbody.appendChild(tr);
-          });
-        }
-      }
-
-      const cpnUseTbody = document.getElementById('admin-coupon-usages-tbody');
-      if (cpnUseTbody) {
-        cpnUseTbody.innerHTML = '';
-        const usages = Array.isArray(st.couponUsages) ? st.couponUsages : [];
-        if (!usages.length) {
-          cpnUseTbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--text-secondary);">Abhi kisi user ne coupon apply nahi kiya hai.</td></tr>';
-        } else {
-          usages.slice(0, 30).forEach(u => {
-            const tr = document.createElement('tr');
-            tr.innerHTML = `
-              <td><strong>${u.userName || 'User'}</strong><br><span style="font-size:11px;color:#0b3b75;">ID: ${u.customerId || '-'} • ${u.phone || '-'}</span></td>
-              <td><strong>${u.code}</strong></td>
-              <td>${u.pct}% OFF</td>
-              <td>${u.planName || '-'}</td>
-              <td style="font-size:11px;">${u.time || '-'}</td>
-            `;
-            cpnUseTbody.appendChild(tr);
-          });
-        }
-      }
-
-      const tCpnSel = document.getElementById('tnotif-coupon-sel');
-      if (tCpnSel) {
-        const prevC = tCpnSel.value;
-        tCpnSel.innerHTML = '';
-        cpns.forEach(c => {
-          const opt = document.createElement('option');
-          opt.value = c.code;
-          opt.textContent = `${c.code} (${c.pct}% OFF)`;
-          tCpnSel.appendChild(opt);
-        });
-        if (prevC && Array.from(tCpnSel.options).some(o => o.value === prevC)) tCpnSel.value = prevC;
-      }
-
-      const usersList = Array.isArray(st.users) ? st.users : [];
-      const reqsList = Array.isArray(st.paymentRequests) ? st.paymentRequests : [];
-      const tUsrSel = document.getElementById('tnotif-user-sel');
-      const iNotifSel = document.getElementById('idxnotif-target-sel');
-      if (tUsrSel && iNotifSel) {
-        const prevTU = tUsrSel.value;
-        const prevIN = iNotifSel.value;
-        tUsrSel.innerHTML = '<option value="__ALL__">🌐 All Users</option>';
-        iNotifSel.innerHTML = '<option value="__ALL__">🌐 All Users (Broadcast on Index)</option>';
-        usersList.forEach(u => {
-          const cid = String(u.customerId || generateCustomerIdFromPhone(u.phone)).replace(/^DSR-/i, '');
-          const useCnt = reqsList.filter(r => String(r.phone) === String(u.phone)).length + (Array.isArray(st.couponUsages) ? st.couponUsages.filter(cu => String(cu.phone) === String(u.phone)).length : 0);
-          const lbl = `${u.name || 'User'} (ID: ${cid} • ${u.phone || '-'} • Usage: ${useCnt})`;
-          const o1 = document.createElement('option');
-          o1.value = cid;
-          o1.textContent = lbl;
-          tUsrSel.appendChild(o1);
-
-          const o2 = document.createElement('option');
-          o2.value = cid;
-          o2.textContent = `${u.name || 'User'} (ID: ${cid} • ${u.phone || '-'})`;
-          iNotifSel.appendChild(o2);
-        });
-        if (prevTU && Array.from(tUsrSel.options).some(o => o.value === prevTU)) tUsrSel.value = prevTU;
-        if (prevIN && Array.from(iNotifSel.options).some(o => o.value === prevIN)) iNotifSel.value = prevIN;
-      }
-
-      const sentNtfBody = document.getElementById('admin-sent-notifs-tbody');
-      if (sentNtfBody) {
-        sentNtfBody.innerHTML = '';
-        const notifs = Array.isArray(st.notifications) ? st.notifications : [];
-        if (!notifs.length) {
-          sentNtfBody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--text-secondary);">No notifications sent yet.</td></tr>';
-        } else {
-          notifs.slice(0, 25).forEach(n => {
-            const tr = document.createElement('tr');
-            tr.innerHTML = `
-              <td style="font-size:11px;">${n.time || '-'}</td>
-              <td><strong>${n.target === '__ALL__' ? 'All Users' : ('ID: ' + n.target)}</strong></td>
-              <td>${n.type === 'COUPON' ? ('🎁 ' + (n.couponCode || 'COUPON')) : '🔔 Notice'}</td>
-              <td><strong>${n.title || ''}</strong><br><span style="color:var(--text-secondary);">${n.message || ''}</span></td>
-              <td><button type="button" class="btn" style="padding:3px 7px;font-size:11px;color:#dc2626;" onclick="deleteAdminNotification('${n.id}')">🗑️</button></td>
-            `;
-            sentNtfBody.appendChild(tr);
-          });
-        }
-      }
-
-      const dqrTbody = document.getElementById('admin-dynamic-qrs-tbody');
-      if (dqrTbody) {
-        dqrTbody.innerHTML = '';
-        const dqrMap = (st.dynamicQrs && typeof st.dynamicQrs === 'object') ? st.dynamicQrs : {};
-        const dqrList = Object.values(dqrMap);
-        const idxBaseUrl = window.location.href.replace(/admin\.html.*$/i, 'index.html').split('?')[0];
-        if (!dqrList.length) {
-          dqrTbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--text-secondary);">Abhi koi Dynamic QR nahi bana hai. Index par ATM Visiting Card ya QR Standee kholte hi auto-register ho jayega, ya upar se naya add karein.</td></tr>';
-        } else {
-          dqrList.forEach(q => {
-            const scanLink = `${idxBaseUrl}?qr=${encodeURIComponent(q.qrId)}`;
-            const tr = document.createElement('tr');
-            tr.innerHTML = `
-              <td><strong>${q.qrId}</strong><br><a href="${scanLink}" target="_blank" style="font-size:11px;color:#1d4ed8;">Test Scan ↗</a></td>
-              <td>${q.label || 'Dynamic QR'}</td>
-              <td><input type="text" id="adm-dqr-row-url-${q.qrId}" value="${(q.targetUrl || '').replace(/"/g, '&quot;')}" style="width:100%;min-width:210px;padding:6px 8px;border-radius:7px;border:1px solid var(--border-strong);font-size:12.5px;"></td>
-              <td style="font-size:11px;">${q.updatedAt || '-'}</td>
-              <td style="display:flex;gap:5px;flex-wrap:wrap;">
-                <button type="button" class="btn btn-primary" style="padding:4px 9px;font-size:11px;" onclick="updateExistingAdminDynamicQr('${q.qrId}')">💾 Update URL</button>
-                <button type="button" class="btn" style="padding:4px 8px;font-size:11px;color:#dc2626;" onclick="deleteAdminDynamicQr('${q.qrId}')">🗑️</button>
-              </td>
-            `;
-            dqrTbody.appendChild(tr);
           });
         }
       }

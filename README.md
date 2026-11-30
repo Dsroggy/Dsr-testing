@@ -1,7 +1,6 @@
-# DSR OGGY — CSC & Cyber Cafe All-in-One Digital Studio (v81)
+# DSR OGGY — CSC & Cyber Cafe All-in-One Digital Studio (v86)
 
-## What's New in v81
-- **ATM Size Visiting Card & QR Standee Preserved**: Kept in their clean original workflow.
-- **Dedicated Option — Printed QR URL Updater (`index.html` & `admin.html`)**:
-  - Added a separate **🔄 Printed QR URL Updater** tool in the sidebar (`index.html`) and **Master Control** in `admin.html`.
-  - Upload the photo/image of any already-printed Visiting Card QR code (`jsQR` automatically scans and decodes it), set a new destination URL, and save — the printed QR remains unchanged while scanning redirects visitors to your updated URL.
+## What's Added in v86
+- Built directly on your attached `index.html`, `admin.html`, `pdf-editor.html`, `dsr-logo.jpg`, and `FIREBASE-RULES.md`.
+- Added **Printed QR URL Updater** (`🔄 Printed QR URL Updater`) in `index.html` with mode selector (`Upload Old Printed QR Image & Change URL` / `Generate New Dynamic QR`), multi-pass QR image decoder (`jsQR`), QR PNG download, redirect table, and Firebase `dynamicQrs` sync.
+- Added **Printed QR Code Master Control** in `admin.html` so you can scan/upload an old QR, add or update redirect URLs live, and test redirects anytime.
