@@ -3561,6 +3561,73 @@ DSR DIGITAL SYSTEMS REVOLUTION`
       setVal('ui-custom-css', ui.customCss || '');
     }
 
-  </script>
+  
+(function hardenAdminNoticesHistorySync() {
+  if (window.__dsrAdminNoticesHardened) return;
+  window.__dsrAdminNoticesHardened = true;
+
+  function normalizeNoticesArray(raw) {
+    let arr = [];
+    if (Array.isArray(raw)) arr = raw.slice();
+    else if (raw && typeof raw === 'object') arr = Object.values(raw);
+    const seen = new Set();
+    const clean = [];
+    for (const item of arr) {
+      if (!item || typeof item !== 'object') continue;
+      const txt = String(item.text || '').trim();
+      if (!txt) continue;
+      const id = String(item.id || ('ntc_' + (item.createdAt || '0') + '_' + txt.slice(0, 12)));
+      const key = id + '::' + txt;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      clean.push({
+        id,
+        text: txt,
+        createdAt: String(item.createdAt || item.updatedAt || new Date().toLocaleString('en-IN')),
+        updatedAt: item.updatedAt ? String(item.updatedAt) : undefined,
+        isLive: Boolean(item.isLive)
+      });
+    }
+    return clean;
+  }
+
+  const origGetState = window.getState;
+  if (typeof origGetState === 'function') {
+    window.getState = function() {
+      const st = origGetState.apply(this, arguments);
+      st.noticesHistory = normalizeNoticesArray(st.noticesHistory);
+      if (st.broadcastNotice && st.broadcastNotice.text) {
+        const bcText = String(st.broadcastNotice.text).trim();
+        const bcId = st.broadcastNotice.noticeId || 'ntc_live_cur';
+        const hasMatch = st.noticesHistory.some(n => n.text === bcText && (n.id === bcId || n.isLive));
+        if (!hasMatch) {
+          st.noticesHistory.unshift({
+            id: bcId,
+            text: bcText,
+            createdAt: st.broadcastNotice.updatedAt || new Date().toLocaleString('en-IN'),
+            isLive: Boolean(st.broadcastNotice.active)
+          });
+          st.noticesHistory = normalizeNoticesArray(st.noticesHistory);
+        }
+      }
+      return st;
+    };
+  }
+
+  const origSetState = window.setState;
+  if (typeof origSetState === 'function') {
+    window.setState = function(st) {
+      if (st && typeof st === 'object') {
+        st.noticesHistory = normalizeNoticesArray(st.noticesHistory);
+        try {
+          localStorage.setItem('dsr_csc_notices_archive_v1', JSON.stringify(st.noticesHistory));
+        } catch (e) {}
+      }
+      return origSetState.apply(this, arguments);
+    };
+  }
+})();
+
+</script>
 </body>
 </html>
