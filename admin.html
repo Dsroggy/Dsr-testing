@@ -216,26 +216,93 @@
         </div>
       </div>
 
+      <!-- Send Notification / Coupon to Any Specific User or All Users -->
+      <div class="card" style="border-top:4px solid #1d4ed8;">
+        <h3>🔔 Send Notification / Coupon Code to Any User or All Users (Live Bell Inbox on Index)</h3>
+        <p style="font-size:12.5px; color:var(--text-secondary); margin-bottom:10px;">Kisi bhi specific user (Mobile / Customer ID chunein) ya sabhi users ko custom notification, offer ya coupon code bhejein — Index ke topbar 🔔 Notification Bell par turant badge ke saath dikhega.</p>
+        <div class="form-row">
+          <div class="field">
+            <label>Send To (Select User or All Users)</label>
+            <select id="adm-notif-target-sel"></select>
+          </div>
+          <div class="field">
+            <label>Notification Heading / Title *</label>
+            <input type="text" id="adm-notif-title-inp" placeholder="e.g. 🎁 Special Discount Coupon For You!">
+          </div>
+          <div class="field">
+            <label>Attach Coupon Code (Optional)</label>
+            <input type="text" id="adm-notif-coupon-inp" placeholder="e.g. DSR50 (Auto-activates if % given)">
+          </div>
+          <div class="field" style="max-width:130px;">
+            <label>Coupon % (Optional)</label>
+            <input type="number" id="adm-notif-pct-inp" placeholder="e.g. 25" min="1" max="95">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label>Notification Message *</label>
+            <textarea id="adm-notif-msg-inp" rows="2" placeholder="Write message, offer details, or instructions for the user..."></textarea>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+          <button type="button" class="btn btn-primary" onclick="sendUserNotificationFromAdmin()">🔔 Send Notification Now</button>
+          <button type="button" class="btn" style="color:#dc2626;" onclick="clearAllUserNotificationsAdmin()">🗑️ Clear All Sent Notifications</button>
+        </div>
+
+        <div style="overflow-x:auto; max-height:240px; overflow-y:auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Sent To</th>
+                <th>Title &amp; Message</th>
+                <th>Coupon</th>
+                <th>Date &amp; Time</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="admin-sent-notifs-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
       <!-- Broadcast Notice Banner & Security/Backup -->
       <div class="grid-2">
         <div class="card">
-          <h3>📢 Live Broadcast Notice Banner (Shows Live on Index)</h3>
+          <h3>📢 Live Broadcast Notice &amp; Notices Archive Control</h3>
+          <input type="hidden" id="bc-edit-id-inp" value="">
           <div class="form-row">
             <div class="field" style="flex:2;">
-              <label>Announcement / Offer / Portal Alert Message</label>
+              <label>Announcement / Notice Text</label>
               <input type="text" id="bc-text-inp" placeholder="e.g. 🔥 New SSC & PM Surya Ghar Forms Live! Contact Desk for Fast Apply.">
             </div>
             <div class="field">
               <label>Banner Status</label>
               <select id="bc-active-inp">
                 <option value="yes">🟢 Show Live on Index</option>
-                <option value="no">⚪ Hidden</option>
+                <option value="no">⚪ Save as Archive (Not Live)</option>
               </select>
             </div>
           </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-primary" onclick="saveBroadcastNotice()">📡 Publish Notice to Index</button>
-            <button type="button" class="btn" onclick="clearBroadcastNotice()">Clear Notice</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+            <button type="button" class="btn btn-primary" id="bc-save-btn" onclick="saveBroadcastNotice()">📡 Publish Notice to Index</button>
+            <button type="button" class="btn" onclick="clearBroadcastNotice()">Stop Live Banner</button>
+            <button type="button" class="btn" id="bc-cancel-edit-btn" style="display:none;" onclick="cancelEditNoticeAdmin()">Cancel Edit</button>
+          </div>
+
+          <div style="border-top:1px solid var(--border); padding-top:10px;">
+            <div style="font-size:12px; font-weight:800; color:var(--text-primary); margin-bottom:6px;">🗂️ All Published &amp; Past Notices (Date &amp; Time • Set Live / Edit / Delete):</div>
+            <div style="max-height:240px; overflow-y:auto;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Status</th>
+                    <th>Notice Text &amp; Date/Time</th>
+                    <th>Admin Control</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-notices-history-tbody"></tbody>
+              </table>
+            </div>
           </div>
         </div>
 
@@ -336,6 +403,29 @@ service cloud.firestore {
   }
 }</pre>
           </div>
+        </div>
+      </div>
+
+      <!-- Forgot User ID Recovery Queue (Admin Full Control: Verify, Show on Index, Send by Email, Reject) -->
+      <div class="card" style="border-top:4px solid #ea580c;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <h3 style="margin:0; color:#ea580c;">❓ Forgot User ID / Customer ID Requests (Admin Verification &amp; Delivery Control)</h3>
+          <span style="font-size:11.5px; font-weight:700; color:var(--text-secondary);">Verify Mobile &amp; Send User ID on Index Screen or via Email</span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Req ID &amp; Time</th>
+                <th>User Mobile &amp; Email</th>
+                <th>Matched Account &amp; User ID</th>
+                <th>Admin Note / Custom ID</th>
+                <th>Status</th>
+                <th>Admin Delivery Control</th>
+              </tr>
+            </thead>
+            <tbody id="admin-forgot-tbody"></tbody>
+          </table>
         </div>
       </div>
 
@@ -962,8 +1052,18 @@ service cloud.firestore {
       { id: 'affidavit-maker', label: '⚖️ Affidavit & Oath Studio' },
       { id: 'letter-studio', label: '✉️ Letter Ideas & Templates' },
       { id: 'resume-builder', label: '👔 Professional Resume / CV' },
+      { id: 'certificate-maker', label: '🏆 Certificate Maker Studio' },
       { id: 'passport-maker', label: '🪪 Passport Photo & Print Sheet' },
       { id: 'img-crop-studio', label: '✂️ Image Crop, Round & Bg Remove' },
+      { id: 'ai-photo-enhancer', label: '✨ AI 4K HD Photo Enhancer' },
+      { id: 'batch-4k-kb', label: '⚡ Batch 4K Enhance + KB Export' },
+      { id: 'sig-thumb-ext', label: '✍️ Signature & Thumb Extractor' },
+      { id: 'scratch-spot-fix', label: '🩹 Old Photo Scratch & Spot Fix' },
+      { id: 'gst-invoice-maker', label: '🧾 GST / Tax Invoice & Quotation' },
+      { id: 'cust-doc-vault', label: '🗂️ Customer Vault & Re-Print Slip' },
+      { id: 'daily-closing-sheet', label: '📒 Daily Closing & Settlement Sheet' },
+      { id: 'pdf-page-stamp', label: '🔖 Stamp PDF Pages & Watermark' },
+      { id: 'form-ready-check', label: '✅ Form Readiness & Ack Slip' },
       { id: 'logo-maker', label: '🎨 Logo Maker Studio' },
       { id: 'banner-maker', label: '🖼️ Banner & Poster Maker' },
       { id: 'leaflet-maker', label: '📰 Leaflet / Pamphlet Maker' },
@@ -997,7 +1097,8 @@ service cloud.firestore {
       { id: 'profit-ledger', label: '📊 Udhaar, Expense & Profit' },
       { id: 'staff-shifts', label: '👨‍💻 Staff & Commission' },
       { id: 'white-label', label: '🎨 White-Label & Demo Mode' },
-      { id: 'privacy-policy', label: '🛡️ Privacy Policy & Refund Promise' }
+      { id: 'privacy-policy', label: '🛡️ Privacy Policy & Refund Promise' },
+      { id: 'notices-board', label: '📢 Notices & Live Archive' }
     ];
 
     function generateCustomerIdFromPhone(phone) {
@@ -1112,6 +1213,8 @@ service cloud.firestore {
                   if (merged.plans && !Array.isArray(merged.plans)) merged.plans = Object.values(merged.plans);
                   if (merged.users && !Array.isArray(merged.users)) merged.users = Object.values(merged.users);
                   if (merged.paymentRequests && !Array.isArray(merged.paymentRequests)) merged.paymentRequests = Object.values(merged.paymentRequests);
+                  if (merged.noticesHistory && !Array.isArray(merged.noticesHistory)) merged.noticesHistory = Object.values(merged.noticesHistory);
+                  if (merged.userNotifications && !Array.isArray(merged.userNotifications)) merged.userNotifications = Object.values(merged.userNotifications);
                   if (!merged.dynamicQrs || typeof merged.dynamicQrs !== 'object') merged.dynamicQrs = {};
                   if (!merged.lockedTools || typeof merged.lockedTools !== 'object') merged.lockedTools = {};
                   const localStamp = Number(localStorage.getItem(LOCK_STAMP_KEY) || lastAdminLockTs || 0);
@@ -1161,6 +1264,8 @@ service cloud.firestore {
               if (merged.plans && !Array.isArray(merged.plans)) merged.plans = Object.values(merged.plans);
               if (merged.users && !Array.isArray(merged.users)) merged.users = Object.values(merged.users);
               if (merged.paymentRequests && !Array.isArray(merged.paymentRequests)) merged.paymentRequests = Object.values(merged.paymentRequests);
+                  if (merged.noticesHistory && !Array.isArray(merged.noticesHistory)) merged.noticesHistory = Object.values(merged.noticesHistory);
+                  if (merged.userNotifications && !Array.isArray(merged.userNotifications)) merged.userNotifications = Object.values(merged.userNotifications);
               if (!merged.dynamicQrs || typeof merged.dynamicQrs !== 'object') merged.dynamicQrs = {};
                   if (!merged.lockedTools || typeof merged.lockedTools !== 'object') merged.lockedTools = {};
               merged.lockedTools = normalizeLockedMap(merged.lockedTools);
@@ -1172,6 +1277,25 @@ service cloud.firestore {
               }
               isRemoteUpdating = true;
               localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+              renderAllAdmin();
+              isRemoteUpdating = false;
+            }
+          });
+
+          const fgtRegRef = app.database().ref('dsr_csc_suite/forgot_requests');
+          fgtRegRef.on('value', (fSnap) => {
+            const fVal = fSnap.val();
+            if (fVal && typeof fVal === 'object') {
+              const cur = getState();
+              cur.forgotRequests = Array.isArray(cur.forgotRequests) ? cur.forgotRequests : [];
+              Object.values(fVal).forEach(fr => {
+                if (!fr || !fr.fgtId) return;
+                const exIdx = cur.forgotRequests.findIndex(x => x.fgtId === fr.fgtId);
+                if (exIdx < 0) cur.forgotRequests.unshift(fr);
+                else if (cur.forgotRequests[exIdx].status === 'PENDING') cur.forgotRequests[exIdx] = fr;
+              });
+              isRemoteUpdating = true;
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(cur));
               renderAllAdmin();
               isRemoteUpdating = false;
             }
@@ -1349,17 +1473,129 @@ service cloud.firestore {
     function saveBroadcastNotice() {
       const text = (document.getElementById('bc-text-inp').value || '').trim();
       const active = document.getElementById('bc-active-inp').value === 'yes';
+      const editId = (document.getElementById('bc-edit-id-inp') ? document.getElementById('bc-edit-id-inp').value : '').trim();
+      if (!text) {
+        showAdminToast('Please enter notice text first.');
+        return;
+      }
       const st = getState();
-      st.broadcastNotice = { text, active, updatedAt: new Date().toLocaleString('en-IN') };
-      logAdminAudit(active ? `Published Broadcast Notice: "${text.slice(0, 40)}"` : 'Hid Broadcast Notice');
+      st.noticesHistory = Array.isArray(st.noticesHistory) ? st.noticesHistory : [];
+      const nowStr = new Date().toLocaleString('en-IN');
+
+      if (active) {
+        st.noticesHistory.forEach(n => { n.isLive = false; });
+      }
+
+      let targetId = editId || ('ntc_' + Date.now());
+      if (editId) {
+        const ex = st.noticesHistory.find(n => n.id === editId);
+        if (ex) {
+          ex.text = text;
+          ex.isLive = active;
+          ex.updatedAt = nowStr;
+        } else {
+          st.noticesHistory.unshift({ id: targetId, text, createdAt: nowStr, isLive: active });
+        }
+      } else {
+        st.noticesHistory.unshift({ id: targetId, text, createdAt: nowStr, isLive: active });
+      }
+
+      if (active) {
+        st.broadcastNotice = { noticeId: targetId, text, active: true, updatedAt: nowStr };
+      } else if (st.broadcastNotice && st.broadcastNotice.noticeId === targetId) {
+        st.broadcastNotice.active = false;
+      }
+
+      if (document.getElementById('bc-edit-id-inp')) document.getElementById('bc-edit-id-inp').value = '';
+      if (document.getElementById('bc-save-btn')) document.getElementById('bc-save-btn').textContent = '📡 Publish Notice to Index';
+      if (document.getElementById('bc-cancel-edit-btn')) document.getElementById('bc-cancel-edit-btn').style.display = 'none';
+      document.getElementById('bc-text-inp').value = '';
+
+      logAdminAudit(editId ? `Edited Notice (${targetId})` : (active ? `Published Live Notice: "${text.slice(0, 40)}"` : `Added Archive Notice: "${text.slice(0, 40)}"`));
       setState(st);
-      showAdminToast(active ? '📡 Live notice published to Index!' : 'Notice hidden');
+      if (rtdbRef) {
+        rtdbRef.child('broadcastNotice').set(st.broadcastNotice || {}).catch(() => {});
+        rtdbRef.child('noticesHistory').set(st.noticesHistory).catch(() => {});
+      }
+      showAdminToast(active ? '📡 Live notice published & added to Notices!' : '🗂️ Notice saved in archive!');
     }
 
     function clearBroadcastNotice() {
+      const st = getState();
+      st.noticesHistory = Array.isArray(st.noticesHistory) ? st.noticesHistory : [];
+      st.noticesHistory.forEach(n => { n.isLive = false; });
+      st.broadcastNotice = Object.assign({}, st.broadcastNotice || {}, { active: false, updatedAt: new Date().toLocaleString('en-IN') });
       document.getElementById('bc-text-inp').value = '';
       document.getElementById('bc-active-inp').value = 'no';
-      saveBroadcastNotice();
+      if (document.getElementById('bc-edit-id-inp')) document.getElementById('bc-edit-id-inp').value = '';
+      if (document.getElementById('bc-save-btn')) document.getElementById('bc-save-btn').textContent = '📡 Publish Notice to Index';
+      if (document.getElementById('bc-cancel-edit-btn')) document.getElementById('bc-cancel-edit-btn').style.display = 'none';
+      logAdminAudit('Stopped Live Broadcast Banner');
+      setState(st);
+      if (rtdbRef) {
+        rtdbRef.child('broadcastNotice').set(st.broadcastNotice).catch(() => {});
+        rtdbRef.child('noticesHistory').set(st.noticesHistory).catch(() => {});
+      }
+      showAdminToast('⚪ Live banner stopped (past notices preserved in Notices option)');
+    }
+
+    function setHistoryNoticeLiveAdmin(noticeId) {
+      const st = getState();
+      st.noticesHistory = Array.isArray(st.noticesHistory) ? st.noticesHistory : [];
+      const target = st.noticesHistory.find(n => n.id === noticeId);
+      if (!target) return;
+      st.noticesHistory.forEach(n => { n.isLive = (n.id === noticeId); });
+      st.broadcastNotice = {
+        noticeId: target.id,
+        text: target.text,
+        active: true,
+        updatedAt: target.createdAt || new Date().toLocaleString('en-IN')
+      };
+      logAdminAudit(`Activated Live Notice: "${target.text.slice(0, 40)}"`);
+      setState(st);
+      if (rtdbRef) {
+        rtdbRef.child('broadcastNotice').set(st.broadcastNotice).catch(() => {});
+        rtdbRef.child('noticesHistory').set(st.noticesHistory).catch(() => {});
+      }
+      showAdminToast('🟢 Notice is now LIVE on Index & Notices Board!');
+    }
+
+    function editHistoryNoticeAdmin(noticeId) {
+      const st = getState();
+      const target = (st.noticesHistory || []).find(n => n.id === noticeId);
+      if (!target) return;
+      document.getElementById('bc-edit-id-inp').value = target.id;
+      document.getElementById('bc-text-inp').value = target.text;
+      document.getElementById('bc-active-inp').value = target.isLive ? 'yes' : 'no';
+      document.getElementById('bc-save-btn').textContent = '💾 Update Notice';
+      document.getElementById('bc-cancel-edit-btn').style.display = 'inline-flex';
+      document.getElementById('bc-text-inp').focus();
+      showAdminToast('✏️ Editing notice — modify text and click Update Notice');
+    }
+
+    function cancelEditNoticeAdmin() {
+      document.getElementById('bc-edit-id-inp').value = '';
+      document.getElementById('bc-text-inp').value = '';
+      document.getElementById('bc-active-inp').value = 'yes';
+      document.getElementById('bc-save-btn').textContent = '📡 Publish Notice to Index';
+      document.getElementById('bc-cancel-edit-btn').style.display = 'none';
+    }
+
+    function deleteHistoryNoticeAdmin(noticeId) {
+      const st = getState();
+      st.noticesHistory = Array.isArray(st.noticesHistory) ? st.noticesHistory : [];
+      const target = st.noticesHistory.find(n => n.id === noticeId);
+      st.noticesHistory = st.noticesHistory.filter(n => n.id !== noticeId);
+      if (st.broadcastNotice && (st.broadcastNotice.noticeId === noticeId || (target && target.isLive))) {
+        st.broadcastNotice = { text: '', active: false, updatedAt: new Date().toLocaleString('en-IN') };
+      }
+      logAdminAudit(`Deleted Notice (${noticeId})`);
+      setState(st);
+      if (rtdbRef) {
+        rtdbRef.child('broadcastNotice').set(st.broadcastNotice || {}).catch(() => {});
+        rtdbRef.child('noticesHistory').set(st.noticesHistory).catch(() => {});
+      }
+      showAdminToast('🗑️ Notice deleted from Index & Archive!');
     }
 
     function addPromoCoupon() {
@@ -1681,6 +1917,7 @@ service cloud.firestore {
       const req = (st.paymentRequests || []).find(r => r.reqId === reqId);
       if (!req) return;
       req.status = 'APPROVED (ACTIVE)';
+      req.reviewedAt = new Date().toLocaleString('en-IN');
 
       let u = (st.users || []).find(x => String(x.phone).trim() === String(req.phone).trim() || (req.customerId && String(x.customerId).trim() === String(req.customerId).trim()));
       const planObj = (st.plans || []).find(p => p.id === req.planId);
@@ -1726,6 +1963,7 @@ service cloud.firestore {
       const req = (st.paymentRequests || []).find(r => r.reqId === reqId);
       if (!req) return;
       req.status = 'REJECTED';
+      req.reviewedAt = new Date().toLocaleString('en-IN');
 
       let u = (st.users || []).find(x => String(x.phone).trim() === String(req.phone).trim() || (req.customerId && String(x.customerId).trim() === String(req.customerId).trim()));
       if (u && u.planId === req.planId) {
@@ -1775,7 +2013,8 @@ service cloud.firestore {
       }
 
       const nowStr = new Date().toLocaleString('en-IN');
-      const idx = st.users.findIndex(u => String(u.phone) === String(phone));
+      const normP = String(phone).replace(/\D/g, '').slice(-10);
+      const idx = st.users.findIndex(u => String(u.phone).trim() === String(phone).trim() || (normP.length >= 8 && String(u.phone || '').replace(/\D/g, '').slice(-10) === normP));
       if (idx >= 0) {
         st.users[idx].name = name;
         st.users[idx].email = email;
@@ -2087,7 +2326,7 @@ service cloud.firestore {
     function getDefaultNewBadgeMap() {
       const m = {};
       ALL_TOOLS.forEach(t => { m[t.id] = false; });
-      ['farmer-id', 'ration-caste', 'gst-udyam', 'self-attest', 'voter-services', 'scholarship-hub', 'trade-license', 'cm-help', 'job-apply', 'qr-url-updater', 'img-crop-studio', 'banner-maker', 'poster-maker', 'announcement-maker', 'invitation-studio'].forEach(id => {
+      ['farmer-id', 'ration-caste', 'gst-udyam', 'self-attest', 'voter-services', 'scholarship-hub', 'trade-license', 'cm-help', 'job-apply', 'qr-url-updater', 'img-crop-studio', 'banner-maker', 'poster-maker', 'announcement-maker', 'invitation-studio', 'certificate-maker', 'ai-photo-enhancer', 'batch-4k-kb', 'sig-thumb-ext', 'scratch-spot-fix', 'gst-invoice-maker', 'cust-doc-vault', 'daily-closing-sheet', 'pdf-page-stamp', 'form-ready-check'].forEach(id => {
         if (id in m) m[id] = true;
       });
       return m;
@@ -2141,10 +2380,146 @@ service cloud.firestore {
       showAdminToast(val ? '🏷️ All options marked NEW' : 'Cleared all NEW badges');
     }
 
+    function sendUserNotificationFromAdmin() {
+      if (!isAdminAuthenticated) { showAdminToast('🔐 Please login as Admin first.'); return; }
+      const targetUser = (document.getElementById('adm-notif-target-sel').value || 'ALL').trim();
+      const title = (document.getElementById('adm-notif-title-inp').value || '').trim();
+      const message = (document.getElementById('adm-notif-msg-inp').value || '').trim();
+      const couponCode = (document.getElementById('adm-notif-coupon-inp').value || '').trim().toUpperCase();
+      const couponPct = Number(document.getElementById('adm-notif-pct-inp').value) || 0;
+
+      if (!title && !message) {
+        showAdminToast('Please enter notification title or message.');
+        return;
+      }
+
+      const st = getState();
+      st.userNotifications = Array.isArray(st.userNotifications) ? st.userNotifications : [];
+      let targetLabel = 'All Users';
+      if (targetUser !== 'ALL') {
+        const foundU = (st.users || []).find(u => String(u.phone).trim() === targetUser || String(u.customerId || '').replace(/^DSR-/i, '') === targetUser);
+        targetLabel = foundU ? `${foundU.name} (${foundU.phone})` : targetUser;
+      }
+
+      // If coupon code + discount % entered, also ensure coupon is active in st.coupons so user can apply it directly!
+      if (couponCode && couponPct > 0) {
+        st.coupons = Array.isArray(st.coupons) ? st.coupons : [];
+        st.coupons = st.coupons.filter(c => c.code !== couponCode);
+        st.coupons.unshift({ code: couponCode, pct: Math.min(95, Math.max(1, couponPct)) });
+      }
+
+      const notifObj = {
+        id: 'ntf_' + Date.now(),
+        targetUser,
+        targetLabel,
+        title: title || (couponCode ? `🎟️ Exclusive Coupon: ${couponCode}` : '📢 Admin Notification'),
+        message: message || (couponCode ? `Use promo code ${couponCode} during subscription checkout.` : ''),
+        couponCode: couponCode || '',
+        time: new Date().toLocaleString('en-IN')
+      };
+
+      st.userNotifications.unshift(notifObj);
+      if (st.userNotifications.length > 120) st.userNotifications.length = 120;
+
+      document.getElementById('adm-notif-title-inp').value = '';
+      document.getElementById('adm-notif-msg-inp').value = '';
+      document.getElementById('adm-notif-coupon-inp').value = '';
+      document.getElementById('adm-notif-pct-inp').value = '';
+
+      logAdminAudit(`Sent Notification to ${targetLabel}: "${notifObj.title.slice(0, 35)}"`);
+      setState(st);
+      if (rtdbRef) {
+        rtdbRef.child('userNotifications').set(st.userNotifications).catch(() => {});
+        if (couponCode && couponPct > 0) {
+          rtdbRef.child('coupons').set(st.coupons).catch(() => {});
+        }
+      }
+      showAdminToast(`🔔 Notification sent live to ${targetLabel}!`);
+    }
+
+    function deleteUserNotificationAdmin(notifId) {
+      const st = getState();
+      st.userNotifications = (st.userNotifications || []).filter(n => n.id !== notifId);
+      setState(st);
+      if (rtdbRef) {
+        rtdbRef.child('userNotifications').set(st.userNotifications).catch(() => {});
+      }
+      showAdminToast('🗑️ Notification deleted');
+    }
+
+    function clearAllUserNotificationsAdmin() {
+      const st = getState();
+      st.userNotifications = [];
+      setState(st);
+      if (rtdbRef) {
+        rtdbRef.child('userNotifications').set([]).catch(() => {});
+      }
+      showAdminToast('🧹 Cleared all notifications');
+    }
+
+    function renderAdminNotificationsSection(st) {
+      const sel = document.getElementById('adm-notif-target-sel');
+      if (sel) {
+        const prevVal = sel.value;
+        sel.innerHTML = '<option value="ALL">📢 All Users (Everyone on Index)</option>';
+        (st.users || []).forEach(u => {
+          const cid = String(u.customerId || generateCustomerIdFromPhone(u.phone)).replace(/^DSR-/i, '');
+          const opt = document.createElement('option');
+          opt.value = String(u.phone).trim();
+          opt.textContent = `👤 ${u.name || 'User'} — ${u.phone} (ID: ${cid})`;
+          sel.appendChild(opt);
+        });
+        if (prevVal && Array.from(sel.options).some(o => o.value === prevVal)) {
+          sel.value = prevVal;
+        }
+      }
+
+      const tbody = document.getElementById('admin-sent-notifs-tbody');
+      if (tbody) {
+        tbody.innerHTML = '';
+        const list = Array.isArray(st.userNotifications) ? st.userNotifications : [];
+        if (!list.length) {
+          tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--text-secondary);">No notifications sent yet. Use the form above to send a coupon or message to any user!</td></tr>';
+        } else {
+          list.forEach(n => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td><strong>${String(n.targetLabel || n.targetUser || 'All Users').replace(/</g, '&lt;')}</strong></td>
+              <td><strong>${String(n.title || '').replace(/</g, '&lt;')}</strong><br><span style="font-size:11.5px; color:var(--text-secondary);">${String(n.message || '').replace(/</g, '&lt;')}</span></td>
+              <td>${n.couponCode ? `<span style="background:#dcfce7; color:#059669; font-weight:800; padding:2px 7px; border-radius:6px;">🎟️ ${String(n.couponCode).replace(/</g, '&lt;')}</span>` : '-'}</td>
+              <td style="font-size:11px; white-space:nowrap;">${n.time || '-'}</td>
+              <td><button type="button" class="btn" style="padding:4px 8px; font-size:11px; color:#dc2626;" onclick="deleteUserNotificationAdmin('${n.id}')">🗑️</button></td>
+            `;
+            tbody.appendChild(tr);
+          });
+        }
+      }
+    }
+
+    function sendRenewalReminderToUserAdmin(phone, userName) {
+      if (!isAdminAuthenticated) return;
+      const st = getState();
+      st.userNotifications = Array.isArray(st.userNotifications) ? st.userNotifications : [];
+      st.userNotifications.unshift({
+        id: 'ntf_ren_' + Date.now(),
+        targetUser: String(phone).trim(),
+        targetLabel: `${userName} (${phone})`,
+        title: '⏰ Plan Validity & Renewal Reminder',
+        message: 'Aapke subscription plan ki validity khatam hone wali hai ya expire ho gayi hai. Kripya apna plan renew karein taaki sabhi options bina rukawat chalti rahein.',
+        couponCode: '',
+        time: new Date().toLocaleString('en-IN')
+      });
+      logAdminAudit(`Sent Renewal Reminder to ${userName} (${phone})`);
+      setState(st);
+      if (rtdbRef) rtdbRef.child('userNotifications').set(st.userNotifications).catch(() => {});
+      showAdminToast(`⏰ Renewal reminder sent to ${userName}!`);
+    }
+
     function renderAllAdmin() {
       const st = getState();
       populatePlanDropdowns(st);
       renderHelpBotAdminSection(st);
+      renderAdminNotificationsSection(st);
       renderAdminFeatureControls(st);
       renderAdminUiStudioState(st);
       renderAdminNewBadgeSelector(st);
@@ -2264,11 +2639,15 @@ service cloud.firestore {
                 <button type="button" class="btn btn-success" style="padding:4px 8px; font-size:11px;" onclick="activateSelectedPlanForUser('${safePhone}')">⚡ Activate</button>
               </div>
             </td>
-            <td>${u.paymentReceived ? '🟢 Active / Plan Unlocked' : '🔴 Locked / Pending'}</td>
+            <td>
+              ${u.paymentReceived ? (u.expiresAt && Number(u.expiresAt) < Date.now() ? '🟡 Plan Expired' : '🟢 Active / Plan Unlocked') : '🔴 Locked / Pending'}
+              ${u.expiresAt ? `<br><span style="font-size:10.5px;color:var(--text-secondary);">Exp: ${new Date(Number(u.expiresAt)).toLocaleDateString('en-IN')}</span>` : ''}
+            </td>
             <td style="display:flex; gap:5px; flex-wrap:wrap;">
               <button type="button" class="btn ${u.paymentReceived ? '' : 'btn-success'}" style="padding:4px 8px; font-size:11px;" onclick="toggleUserPaymentReceived('${safePhone}')">${u.paymentReceived ? '🔒 Lock' : '🔓 Unlock'}</button>
               <button type="button" class="btn" style="padding:4px 8px; font-size:11px;" onclick="toggleUserHideCidAdmin('${safePhone}')">${u.hideCustomerId ? '👁️ Show ID' : '🙈 Hide ID'}</button>
               <button type="button" class="btn btn-primary" style="padding:4px 8px; font-size:11px;" onclick="loadUserIntoAdminForm('${safePhone}')">✏️ Edit</button>
+              <button type="button" class="btn" style="padding:4px 8px; font-size:11px; color:#ea580c;" onclick="sendRenewalReminderToUserAdmin('${safePhone}', '${String(u.name || 'User').replace(/'/g, '&#39;')}')">⏰ Remind</button>
               <button type="button" class="btn" style="padding:4px 8px; font-size:11px; color:#dc2626;" onclick="deleteMasterUser('${safePhone}')">🗑️</button>
             </td>
           `;
@@ -2336,11 +2715,32 @@ service cloud.firestore {
         document.getElementById('ppol-body-inp').value = ppData.body || DEFAULT_STATE.privacyPolicy.body;
       }
 
-      if (st.broadcastNotice && document.getElementById('bc-text-inp')) {
-        if (document.activeElement !== document.getElementById('bc-text-inp')) {
-          document.getElementById('bc-text-inp').value = st.broadcastNotice.text || '';
+      const ntcTbody = document.getElementById('admin-notices-history-tbody');
+      if (ntcTbody) {
+        ntcTbody.innerHTML = '';
+        const bc = st.broadcastNotice || {};
+        let nList = Array.isArray(st.noticesHistory) ? st.noticesHistory.slice() : [];
+        if (bc.text && !nList.some(n => n.isLive || (n.text === bc.text && n.createdAt === bc.updatedAt))) {
+          nList.unshift({ id: 'ntc_live_cur', text: bc.text, createdAt: bc.updatedAt || '-', isLive: Boolean(bc.active) });
         }
-        document.getElementById('bc-active-inp').value = st.broadcastNotice.active ? 'yes' : 'no';
+        if (!nList.length) {
+          ntcTbody.innerHTML = '<tr><td colspan="3" style="text-align:center;color:var(--text-secondary);">No notices published yet.</td></tr>';
+        } else {
+          nList.forEach((n, idx) => {
+            const isLiveNow = Boolean(bc.active && bc.text && (n.isLive || (n.id && bc.noticeId === n.id) || (!bc.noticeId && n.text === bc.text && idx === 0)));
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td style="white-space:nowrap;">${isLiveNow ? '<span style="background:#dcfce7;color:#059669;font-weight:800;font-size:11px;padding:2px 8px;border-radius:999px;">🟢 LIVE</span>' : '<span style="background:#f1f5f9;color:#475569;font-weight:700;font-size:11px;padding:2px 8px;border-radius:999px;">🕒 Past</span>'}</td>
+              <td><strong>${String(n.text || '').replace(/</g, '&lt;')}</strong><br><span style="font-size:11px;color:var(--text-secondary);">📅 ${n.createdAt || '-'}</span></td>
+              <td style="white-space:nowrap; display:flex; gap:5px; flex-wrap:wrap;">
+                ${isLiveNow ? '' : `<button type="button" class="btn btn-success" style="padding:4px 8px;font-size:11px;" onclick="setHistoryNoticeLiveAdmin('${n.id}')">🟢 Set Live</button>`}
+                <button type="button" class="btn btn-primary" style="padding:4px 8px;font-size:11px;" onclick="editHistoryNoticeAdmin('${n.id}')">✏️ Edit</button>
+                <button type="button" class="btn" style="padding:4px 8px;font-size:11px;color:#dc2626;" onclick="deleteHistoryNoticeAdmin('${n.id}')">🗑️ Delete</button>
+              </td>
+            `;
+            ntcTbody.appendChild(tr);
+          });
+        }
       }
 
       const cpnTbody = document.getElementById('admin-coupons-tbody');
@@ -2373,6 +2773,57 @@ service cloud.firestore {
         }
       }
 
+      const fgtBody = document.getElementById('admin-forgot-tbody');
+      if (fgtBody) {
+        fgtBody.innerHTML = '';
+        const fReqs = Array.isArray(st.forgotRequests) ? st.forgotRequests : [];
+        if (!fReqs.length) {
+          fgtBody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--text-secondary);">No Forgot User ID requests yet. When a user clicks "Forgot User ID" on Index, it will appear here.</td></tr>';
+        } else {
+          fReqs.forEach(fr => {
+            const normP = String(fr.phone || '').replace(/\D/g, '').slice(-10);
+            const matchedU = (st.users || []).find(u => {
+              const up = String(u.phone || '').trim();
+              return up === String(fr.phone || '').trim() || (normP.length >= 8 && up.replace(/\D/g, '').slice(-10) === normP);
+            });
+            const autoCid = matchedU ? String(matchedU.customerId || generateCustomerIdFromPhone(matchedU.phone)).replace(/^DSR-/i, '') : (fr.resolvedCustomerId || '');
+            const statusBadge =
+              fr.status === 'APPROVED_SHOW' ? '🟢 Shown on Index' :
+              fr.status === 'APPROVED_EMAIL' ? '📧 Sent via Email' :
+              fr.status === 'APPROVED_BOTH' ? '🟢 Index + 📧 Email' :
+              fr.status === 'REJECTED' ? '🔴 Rejected' : '🟠 Pending Verification';
+
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td><strong>${fr.fgtId}</strong><br><span style="font-size:11px; color:var(--text-secondary);">${fr.requestedAt || '-'}</span></td>
+              <td>
+                <strong>Mob: ${fr.phone || '-'}</strong><br>
+                <span style="color:#0b3b75; font-weight:700;">✉️ ${fr.email || '-'}</span><br>
+                <span style="font-size:11px; color:var(--text-secondary);">Entered Name: ${fr.name || '-'}</span>
+              </td>
+              <td>
+                ${matchedU
+                  ? `<span style="color:#059669; font-weight:800;">✅ Verified: ${matchedU.name}</span><br><span style="background:#eff6ff; color:#0b3b75; font-weight:900; padding:2px 7px; border-radius:6px;">ID: ${autoCid}</span>`
+                  : `<span style="color:#dc2626; font-weight:700;">⚠️ No Exact Match</span>`}
+              </td>
+              <td>
+                <input type="text" id="fgt-cid-inp-${fr.fgtId}" value="${autoCid}" placeholder="User ID" style="width:110px; padding:5px 7px; border-radius:6px; border:1px solid var(--border-strong); font-size:12px; margin-bottom:4px;"><br>
+                <input type="text" id="fgt-note-inp-${fr.fgtId}" value="${(fr.adminNote || '').replace(/"/g, '&quot;')}" placeholder="Optional message..." style="width:150px; padding:5px 7px; border-radius:6px; border:1px solid var(--border-strong); font-size:11.5px;">
+              </td>
+              <td>${statusBadge}</td>
+              <td style="display:flex; gap:5px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-success" style="padding:4px 8px; font-size:11px;" onclick="resolveForgotUserIdAdmin('${fr.fgtId}', 'APPROVED_SHOW')">👁️ Show on Index</button>
+                <button type="button" class="btn btn-primary" style="padding:4px 8px; font-size:11px;" onclick="resolveForgotUserIdAdmin('${fr.fgtId}', 'APPROVED_EMAIL')">📧 Send by Email</button>
+                <button type="button" class="btn" style="padding:4px 8px; font-size:11px; background:#0b3b75; color:#fff; border:none;" onclick="resolveForgotUserIdAdmin('${fr.fgtId}', 'APPROVED_BOTH')">⚡ Both</button>
+                <button type="button" class="btn btn-accent" style="padding:4px 8px; font-size:11px;" onclick="resolveForgotUserIdAdmin('${fr.fgtId}', 'REJECTED')">❌ Reject</button>
+                <button type="button" class="btn" style="padding:4px 7px; font-size:11px; color:#dc2626;" onclick="deleteForgotRequestAdmin('${fr.fgtId}')">🗑️</button>
+              </td>
+            `;
+            fgtBody.appendChild(tr);
+          });
+        }
+      }
+
       if (contactBody) {
         contactBody.innerHTML = '';
         const msgs = Array.isArray(st.contactMessages) ? st.contactMessages : [];
@@ -2392,6 +2843,79 @@ service cloud.firestore {
           });
         }
       }
+    }
+
+    function resolveForgotUserIdAdmin(fgtId, mode) {
+      const st = getState();
+      st.forgotRequests = Array.isArray(st.forgotRequests) ? st.forgotRequests : [];
+      const req = st.forgotRequests.find(r => r.fgtId === fgtId);
+      if (!req) return;
+
+      const cidInp = document.getElementById('fgt-cid-inp-' + fgtId);
+      const noteInp = document.getElementById('fgt-note-inp-' + fgtId);
+      const resolvedCid = (cidInp ? cidInp.value : req.resolvedCustomerId || '').trim();
+      const adminNote = (noteInp ? noteInp.value : '').trim();
+
+      if (mode !== 'REJECTED' && !resolvedCid) {
+        showAdminToast('Please enter the User ID to send/show.');
+        return;
+      }
+
+      req.resolvedCustomerId = resolvedCid;
+      req.adminNote = adminNote;
+      req.status = mode;
+      req.updatedAt = new Date().toLocaleString('en-IN');
+
+      logAdminAudit(`Forgot User ID (${fgtId}) -> ${mode} for ${req.phone} (ID: ${resolvedCid})`);
+      setState(st);
+      if (rtdbRef) {
+        rtdbRef.child('forgotRequests').set(st.forgotRequests).catch(() => {});
+      }
+
+      if ((mode === 'APPROVED_EMAIL' || mode === 'APPROVED_BOTH') && req.email) {
+        const subj = encodeURIComponent('DSR OGGY — Your Recovered User ID / Customer ID');
+        const body = encodeURIComponent(
+          `Hello ${req.name || 'User'},
+
+` +
+          `Your Forgot User ID request (Ref: ${req.fgtId}) has been verified by DSR OGGY Admin.
+
+` +
+          `• Registered Mobile: ${req.phone}
+` +
+          `• Your Recovered User ID: ${resolvedCid}
+` +
+          (adminNote ? `• Admin Note: ${adminNote}
+` : '') +
+          `
+You can now login on the DSR OGGY portal using this User ID and your Mobile Number.
+
+Regards,
+DSR DIGITAL SYSTEMS REVOLUTION`
+        );
+        window.open(`mailto:${encodeURIComponent(req.email)}?subject=${subj}&body=${body}`, '_blank');
+        showAdminToast(`📧 Email compose opened for ${req.email} & status synced!`);
+      } else if (mode === 'APPROVED_SHOW') {
+        showAdminToast(`👁️ User ID (${resolvedCid}) shown live on Index for ${req.phone}!`);
+      } else {
+        showAdminToast(`❌ Request ${fgtId} rejected.`);
+      }
+    }
+
+    function deleteForgotRequestAdmin(fgtId) {
+      const st = getState();
+      st.forgotRequests = (st.forgotRequests || []).filter(r => r.fgtId !== fgtId);
+      setState(st);
+      if (rtdbRef) {
+        rtdbRef.child('forgotRequests').set(st.forgotRequests).catch(() => {});
+        try {
+          const admApp = firebase.apps.find(a => a.name === 'dsr_admin_app');
+          if (admApp && typeof admApp.database === 'function') {
+            admApp.database().ref('dsr_csc_suite/forgot_requests/' + fgtId).remove().catch(() => {});
+          }
+        } catch (e) {}
+      }
+      showAdminToast(`🗑️ Deleted request ${fgtId}`);
     }
 
     function markContactResolved(msgId) {
@@ -2737,7 +3261,7 @@ service cloud.firestore {
       if (!isAdminAuthenticated) { showAdminToast('🔐 Please login as Admin first.'); return; }
       const st = getState();
       const map = normalizeLockedMap(st.lockedTools);
-      ['logo-maker', 'banner-maker', 'leaflet-maker', 'poster-maker', 'announcement-maker', 'invitation-studio', 'visiting-card', 'img-crop-studio'].forEach(id => { map[id] = true; });
+      ['logo-maker', 'banner-maker', 'leaflet-maker', 'poster-maker', 'announcement-maker', 'invitation-studio', 'visiting-card', 'img-crop-studio', 'ai-photo-enhancer', 'batch-4k-kb', 'sig-thumb-ext', 'scratch-spot-fix'].forEach(id => { map[id] = true; });
       const normMap = markLocalLockStamp(map);
       st.lockedTools = normMap;
       st.lockedToolsUpdatedAt = lastAdminLockTs;
@@ -2752,7 +3276,7 @@ service cloud.firestore {
       if (!isAdminAuthenticated) { showAdminToast('🔐 Please login as Admin first.'); return; }
       const st = getState();
       const map = normalizeLockedMap(st.lockedTools);
-      ['logo-maker', 'banner-maker', 'leaflet-maker', 'poster-maker', 'announcement-maker', 'invitation-studio', 'visiting-card', 'img-crop-studio'].forEach(id => { map[id] = false; });
+      ['logo-maker', 'banner-maker', 'leaflet-maker', 'poster-maker', 'announcement-maker', 'invitation-studio', 'visiting-card', 'img-crop-studio', 'ai-photo-enhancer', 'batch-4k-kb', 'sig-thumb-ext', 'scratch-spot-fix'].forEach(id => { map[id] = false; });
       const normMap = markLocalLockStamp(map);
       st.lockedTools = normMap;
       st.lockedToolsUpdatedAt = lastAdminLockTs;
