@@ -807,17 +807,23 @@ service cloud.firestore {
         </div>
         <div class="form-row">
           <div class="field">
-            <label>User Name</label>
+            <label>User Name *</label>
             <input type="text" id="usr-name-inp" placeholder="Full Name">
           </div>
           <div class="field">
-            <label>Mobile / User ID</label>
+            <label>Mobile / User ID *</label>
             <input type="text" id="usr-phone-inp" placeholder="Mobile / User ID">
           </div>
           <div class="field">
-            <label>Email / City / Note (Optional)</label>
-            <input type="text" id="usr-extra-inp" placeholder="City / Email / Cafe">
+            <label>Email Address (Optional)</label>
+            <input type="email" id="usr-email-inp" placeholder="user@email.com">
           </div>
+          <div class="field">
+            <label>City / Address / Note (Optional)</label>
+            <input type="text" id="usr-extra-inp" placeholder="City / Address / Shop">
+          </div>
+        </div>
+        <div class="form-row">
           <div class="field">
             <label>Select &amp; Activate Plan</label>
             <select id="usr-plan-inp"></select>
@@ -827,6 +833,13 @@ service cloud.firestore {
             <select id="usr-paid-inp">
               <option value="yes">Active / Plan Activated (Unlocked)</option>
               <option value="no">Pending / Locked</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Customer ID Visibility</label>
+            <select id="usr-hide-cid-inp">
+              <option value="no">👁️ Visible on User Profile</option>
+              <option value="yes">🙈 Hidden by User (Privacy)</option>
             </select>
           </div>
           <div class="field" style="flex:0; justify-content:flex-end;">
@@ -973,6 +986,8 @@ service cloud.firestore {
       { id: 'aadhaar-service', label: '🆔 Aadhaar Seva' },
       { id: 'voter-services', label: '🗳️ Voter Services (ECI / Form / PDF)' },
       { id: 'dbt-link', label: '🏦 DBT Bank Link' },
+      { id: 'farmer-id', label: '🌾 Farmer ID (AgriStack)' },
+      { id: 'user-account', label: '👤 User Account & Profile Page' },
       { id: 'ration-caste', label: '🍚 Ration Card & Caste/Income Cert' },
       { id: 'gst-udyam', label: '🏢 MSME Udyam & GST Registration' },
       { id: 'self-attest', label: '🔏 Self-Attested & Watermark Stamp' },
@@ -1748,9 +1763,11 @@ service cloud.firestore {
       if (!Array.isArray(st.users)) st.users = [];
       const name = document.getElementById('usr-name-inp').value.trim() || 'User';
       const phone = document.getElementById('usr-phone-inp').value.trim();
+      const email = (document.getElementById('usr-email-inp') ? document.getElementById('usr-email-inp').value : '').trim();
       const extra = (document.getElementById('usr-extra-inp') ? document.getElementById('usr-extra-inp').value : '').trim();
       const planId = document.getElementById('usr-plan-inp').value;
       const paid = document.getElementById('usr-paid-inp').value === 'yes';
+      const hideCid = document.getElementById('usr-hide-cid-inp') ? document.getElementById('usr-hide-cid-inp').value === 'yes' : false;
 
       if (!phone) {
         showAdminToast('Please enter Mobile / User ID.');
@@ -1761,17 +1778,22 @@ service cloud.firestore {
       const idx = st.users.findIndex(u => String(u.phone) === String(phone));
       if (idx >= 0) {
         st.users[idx].name = name;
-        st.users[idx].extra = extra || st.users[idx].extra || '';
+        st.users[idx].email = email;
+        st.users[idx].extra = extra;
         st.users[idx].planId = planId;
         st.users[idx].paymentReceived = paid;
+        st.users[idx].hideCustomerId = hideCid;
         st.users[idx].updatedAt = nowStr;
       } else {
         st.users.unshift({
+          customerId: generateCustomerIdFromPhone(phone),
           name,
           phone,
+          email,
           extra,
           planId,
           paymentReceived: paid,
+          hideCustomerId: hideCid,
           createdAt: nowStr,
           updatedAt: nowStr
         });
@@ -1779,10 +1801,22 @@ service cloud.firestore {
 
       document.getElementById('usr-name-inp').value = '';
       document.getElementById('usr-phone-inp').value = '';
+      if (document.getElementById('usr-email-inp')) document.getElementById('usr-email-inp').value = '';
       if (document.getElementById('usr-extra-inp')) document.getElementById('usr-extra-inp').value = '';
       setState(st);
       syncUsersDirect(st.users);
-      showAdminToast(`✅ User "${name}" saved & plan updated live!`);
+      showAdminToast(`✅ User "${name}" saved & updated live!`);
+    }
+
+    function toggleUserHideCidAdmin(phone) {
+      const st = getState();
+      const u = (st.users || []).find(x => String(x.phone) === String(phone));
+      if (!u) return;
+      u.hideCustomerId = !u.hideCustomerId;
+      u.updatedAt = new Date().toLocaleString('en-IN');
+      setState(st);
+      syncUsersDirect(st.users);
+      showAdminToast(u.hideCustomerId ? `🙈 Hidden Customer ID for ${u.name}` : `👁️ Unhid Customer ID for ${u.name}`);
     }
 
     function changeUserAssignedPlan(phone, newPlanId) {
@@ -1819,9 +1853,11 @@ service cloud.firestore {
       if (!u) return;
       document.getElementById('usr-name-inp').value = u.name || '';
       document.getElementById('usr-phone-inp').value = u.phone || '';
-      if (document.getElementById('usr-extra-inp')) document.getElementById('usr-extra-inp').value = u.extra || '';
+      if (document.getElementById('usr-email-inp')) document.getElementById('usr-email-inp').value = u.email || '';
+      if (document.getElementById('usr-extra-inp')) document.getElementById('usr-extra-inp').value = u.extra || [u.city, u.address].filter(Boolean).join(' • ') || '';
       if (u.planId) document.getElementById('usr-plan-inp').value = u.planId;
       document.getElementById('usr-paid-inp').value = u.paymentReceived ? 'yes' : 'no';
+      if (document.getElementById('usr-hide-cid-inp')) document.getElementById('usr-hide-cid-inp').value = u.hideCustomerId ? 'yes' : 'no';
       document.getElementById('usr-name-inp').focus();
       showAdminToast(`✏️ Loaded ${u.name} into form`);
     }
@@ -2051,7 +2087,7 @@ service cloud.firestore {
     function getDefaultNewBadgeMap() {
       const m = {};
       ALL_TOOLS.forEach(t => { m[t.id] = false; });
-      ['ration-caste', 'gst-udyam', 'self-attest', 'voter-services', 'scholarship-hub', 'trade-license', 'cm-help', 'job-apply', 'qr-url-updater', 'img-crop-studio', 'banner-maker', 'poster-maker', 'announcement-maker', 'invitation-studio'].forEach(id => {
+      ['farmer-id', 'ration-caste', 'gst-udyam', 'self-attest', 'voter-services', 'scholarship-hub', 'trade-license', 'cm-help', 'job-apply', 'qr-url-updater', 'img-crop-studio', 'banner-maker', 'poster-maker', 'announcement-maker', 'invitation-studio'].forEach(id => {
         if (id in m) m[id] = true;
       });
       return m;
@@ -2203,16 +2239,23 @@ service cloud.firestore {
           const activePlanObj = (st.plans || []).find(p => p.id === u.planId);
           const displayPlanLabel = activePlanObj ? activePlanObj.name : ((!u.planId || u.planId === 'free_no_plan') ? 'Free Account (No Subscription)' : u.planId);
           const safePhone = String(u.phone || '').replace(/'/g, '&#39;');
+          const dpThumb = u.dpLogo ? `<img src="${u.dpLogo}" alt="DP" style="width:34px; height:34px; border-radius:50%; object-fit:cover; border:1.5px solid #ea580c; vertical-align:middle; margin-right:6px;">` : '';
+          const fullExtra = [u.email ? ('✉️ ' + u.email) : '', u.city, u.address, u.extra].filter(Boolean).join(' • ');
           const tr = document.createElement('tr');
           tr.innerHTML = `
             <td>
-              <strong>${u.name || 'User'}</strong><br>
-              <span style="display:inline-block; margin-top:3px; background:#eff6ff; color:#0b3b75; font-weight:800; font-size:11px; padding:2px 7px; border-radius:6px;">ID: ${cid}</span><br>
-              <span style="font-size:11px; color:var(--text-secondary);">Plan: <strong>${displayPlanLabel}</strong></span>
+              <div style="display:flex; align-items:center;">
+                ${dpThumb}
+                <div>
+                  <strong>${u.name || 'User'}</strong><br>
+                  <span style="display:inline-block; margin-top:3px; background:#eff6ff; color:#0b3b75; font-weight:800; font-size:11px; padding:2px 7px; border-radius:6px;">ID: ${cid} ${u.hideCustomerId ? '(🙈 Hidden by User)' : ''}</span><br>
+                  <span style="font-size:11px; color:var(--text-secondary);">Plan: <strong>${displayPlanLabel}</strong></span>
+                </div>
+              </div>
             </td>
             <td>
               <strong>Mobile: ${u.phone || '-'}</strong>
-              ${u.extra ? `<br><span style="font-size:11px; color:var(--text-secondary);">${u.extra}</span>` : ''}
+              ${fullExtra ? `<br><span style="font-size:11px; color:var(--text-secondary);">${fullExtra}</span>` : ''}
               <br><span style="font-size:10.5px; color:var(--text-secondary);">Created: ${u.createdAt || '-'} | Updated: ${u.updatedAt || '-'}</span>
             </td>
             <td>
@@ -2224,6 +2267,7 @@ service cloud.firestore {
             <td>${u.paymentReceived ? '🟢 Active / Plan Unlocked' : '🔴 Locked / Pending'}</td>
             <td style="display:flex; gap:5px; flex-wrap:wrap;">
               <button type="button" class="btn ${u.paymentReceived ? '' : 'btn-success'}" style="padding:4px 8px; font-size:11px;" onclick="toggleUserPaymentReceived('${safePhone}')">${u.paymentReceived ? '🔒 Lock' : '🔓 Unlock'}</button>
+              <button type="button" class="btn" style="padding:4px 8px; font-size:11px;" onclick="toggleUserHideCidAdmin('${safePhone}')">${u.hideCustomerId ? '👁️ Show ID' : '🙈 Hide ID'}</button>
               <button type="button" class="btn btn-primary" style="padding:4px 8px; font-size:11px;" onclick="loadUserIntoAdminForm('${safePhone}')">✏️ Edit</button>
               <button type="button" class="btn" style="padding:4px 8px; font-size:11px; color:#dc2626;" onclick="deleteMasterUser('${safePhone}')">🗑️</button>
             </td>

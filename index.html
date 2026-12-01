@@ -1082,7 +1082,7 @@
     <div class="topbar-right">
       <button type="button" class="btn" id="topbar-login-btn" onclick="openUserLoginModal()" style="padding:7px 11px; font-size:12.5px;">🔑 Login</button>
       <button type="button" class="btn" id="topbar-logout-btn" onclick="logoutCurrentUser()" style="display:none; padding:7px 11px; font-size:12.5px; color:#dc2626; border-color:rgba(220,38,38,0.35);">🚪 Logout</button>
-      <button type="button" class="btn btn-primary" id="topbar-account-btn" onclick="openUserAccountModal()" style="padding:7px 12px; font-size:12.5px;">👤 Create Account</button>
+      <button type="button" class="btn btn-primary" id="topbar-account-btn" onclick="openDedicatedUserAccountPage()" style="padding:6px 12px; font-size:12.5px; display:inline-flex; align-items:center; gap:7px;"><img id="topbar-user-dp-img" src="" alt="" style="display:none; width:22px; height:22px; border-radius:50%; object-fit:cover; border:1.5px solid #fff; background:#fff;"><span id="topbar-account-btn-text">👤 Create Account</span></button>
       <span class="status-chip">🟢 All Outputs Download in A4 PDF</span>
       <button type="button" class="btn" id="theme-btn" title="Switch White / Dark Theme">🌙</button>
     </div>
@@ -1109,6 +1109,7 @@
       <button type="button" class="nav-item" data-tool="aadhaar-service"><span class="ico">🆔</span> Aadhaar Seva</button>
       <button type="button" class="nav-item" data-tool="voter-services"><span class="ico">🗳️</span> Voter Services (ECI / Form / PDF) <span class="idx-dyn-new-tag" data-for-tool="voter-services" style="margin-left:auto; background:#059669; color:#fff; font-size:10px; font-weight:800; padding:2px 6px; border-radius:999px;">NEW</span></button>
       <button type="button" class="nav-item" data-tool="dbt-link"><span class="ico">🏦</span> DBT Bank Link</button>
+      <button type="button" class="nav-item" data-tool="farmer-id"><span class="ico">🌾</span> Farmer ID (AgriStack) <span class="idx-dyn-new-tag" data-for-tool="farmer-id" style="margin-left:auto; background:#059669; color:#fff; font-size:10px; font-weight:800; padding:2px 6px; border-radius:999px;">NEW</span></button>
       <button type="button" class="nav-item" data-tool="ration-caste"><span class="ico">🍚</span> Ration Card &amp; Caste/Income Cert <span class="idx-dyn-new-tag" data-for-tool="ration-caste" style="margin-left:auto; background:#059669; color:#fff; font-size:10px; font-weight:800; padding:2px 6px; border-radius:999px;">NEW</span></button>
       <button type="button" class="nav-item" data-tool="gst-udyam"><span class="ico">🏢</span> MSME Udyam &amp; GST Registration <span class="idx-dyn-new-tag" data-for-tool="gst-udyam" style="margin-left:auto; background:#1d4ed8; color:#fff; font-size:10px; font-weight:800; padding:2px 6px; border-radius:999px;">NEW</span></button>
 
@@ -1300,6 +1301,15 @@
               <p>Direct Benefit Transfer (DBT) bank seeding status check, NPCI/PFMS portal links &amp; customer slip PDF.</p>
             </div>
             <span style="font-size:12px; font-weight:700; color:var(--accent-green);">Check DBT Link →</span>
+          </div>
+
+          <div class="hub-card green" onclick="switchTool('farmer-id')">
+            <div>
+              <div class="hub-icon">🌾</div>
+              <h4>Farmer ID (AgriStack Registry) <span class="idx-dyn-new-tag" data-for-tool="farmer-id" style="background:#059669;color:#fff;font-size:10px;padding:2px 6px;border-radius:999px;vertical-align:middle;">NEW</span></h4>
+              <p>AgriStack Farmer ID Registration, Enrollment Status &amp; Land Linkage — Official National (agristack.gov.in) &amp; West Bengal (wbfr.agristack.gov.in) portals + Requirements PDF.</p>
+            </div>
+            <span style="font-size:12px; font-weight:700; color:var(--accent-green);">Open Farmer ID Desk →</span>
           </div>
 
           <div class="hub-card green" onclick="switchTool('ration-caste')">
@@ -3551,7 +3561,7 @@ We kindly request everyone to avail these digital services with zero waiting tim
         <div class="panel-header">
           <div>
             <h2>📇 ATM Size Visiting Card Maker (CR80 — 85.6 × 54 mm)</h2>
-            <p>Standard ATM / Wallet size visiting card banayein (DSR OGGY logo, QR code, mobile, services &amp; address ke saath) aur 10-card A4 print sheet PDF download ya print karein.</p>
+            <p>Standard ATM / Wallet size visiting card banayein — Custom Colors, Fonts, Logo Shape, Instagram &amp; Facebook User ID, QR code aur 10-card A4 print sheet PDF ke saath.</p>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" class="btn btn-primary" onclick="downloadSingleVisitingCardPng()">🖼️ Single Card PNG</button>
@@ -3634,6 +3644,34 @@ We kindly request everyone to avail these digital services with zero waiting tim
               </div>
             </div>
 
+            <!-- Instagram & Facebook User ID Fields -->
+            <div class="form-row">
+              <div class="field">
+                <label>📸 Instagram User ID (Optional)</label>
+                <input type="text" id="vc-insta" placeholder="e.g. @dsr_oggy_official" oninput="renderVisitingCard()">
+              </div>
+              <div class="field">
+                <label>📘 Facebook User ID / Page (Optional)</label>
+                <input type="text" id="vc-fb" placeholder="e.g. fb.com/dsroggy" oninput="renderVisitingCard()">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label>✉️ Email / Website (Optional)</label>
+                <input type="text" id="vc-email" placeholder="e.g. dsroggy@gmail.com" oninput="renderVisitingCard()">
+              </div>
+              <div class="field">
+                <label>QR Target (Auto or Custom Link)</label>
+                <select id="vc-qr-target" onchange="renderVisitingCard()">
+                  <option value="custom" selected>Custom QR Link / UPI Below</option>
+                  <option value="insta">Instagram Profile QR (@user)</option>
+                  <option value="fb">Facebook Profile / Page QR</option>
+                  <option value="whatsapp">WhatsApp Chat QR (Mobile)</option>
+                </select>
+              </div>
+            </div>
+
             <div class="form-row">
               <div class="field">
                 <label>Services Highlight Line</label>
@@ -3649,6 +3687,60 @@ We kindly request everyone to avail these digital services with zero waiting tim
               <div class="field">
                 <label>QR Link / WhatsApp / UPI</label>
                 <input type="text" id="vc-qr-data" value="https://wa.me/919876543210" oninput="renderVisitingCard()">
+              </div>
+            </div>
+
+            <!-- Full Custom Colors, Typography & Shape Controls -->
+            <div class="card" style="padding:12px 14px; margin-bottom:12px; background:var(--bg-surface-2); border:1.5px solid var(--border-strong);">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+                <strong style="font-size:12.5px; color:var(--accent-blue-light);">🎨 Full Card Customization (Colors, Font, Logo Shape &amp; Border)</strong>
+                <label style="font-size:12px; font-weight:700; cursor:pointer; display:flex; align-items:center; gap:5px;">
+                  <input type="checkbox" id="vc-use-custom-colors" onchange="renderVisitingCard()"> Enable Custom Colors
+                </label>
+              </div>
+              <div class="form-row" style="margin-bottom:8px;">
+                <div class="field">
+                  <label>Header / Primary</label>
+                  <input type="color" id="vc-c-header" value="#0b3b75" oninput="enableVcCustomColorsAndRender()" style="height:34px;">
+                </div>
+                <div class="field">
+                  <label>Accent / Highlight</label>
+                  <input type="color" id="vc-c-accent" value="#ea580c" oninput="enableVcCustomColorsAndRender()" style="height:34px;">
+                </div>
+                <div class="field">
+                  <label>Card Background</label>
+                  <input type="color" id="vc-c-bg" value="#ffffff" oninput="enableVcCustomColorsAndRender()" style="height:34px;">
+                </div>
+                <div class="field">
+                  <label>Main Text Color</label>
+                  <input type="color" id="vc-c-text" value="#0f172a" oninput="enableVcCustomColorsAndRender()" style="height:34px;">
+                </div>
+              </div>
+              <div class="form-row" style="margin-bottom:0;">
+                <div class="field">
+                  <label>Font Style</label>
+                  <select id="vc-font-family" onchange="renderVisitingCard()">
+                    <option value="Arial, sans-serif" selected>Modern Clean Sans (Arial)</option>
+                    <option value="'Poppins', Arial, sans-serif">Geometric Rounded (Poppins)</option>
+                    <option value="Georgia, serif">Royal Executive Serif (Georgia)</option>
+                    <option value="'Courier New', monospace">Tech Cyber Mono</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Logo Frame Shape</label>
+                  <select id="vc-logo-shape" onchange="renderVisitingCard()">
+                    <option value="circle" selected>⭕ Circular Badge</option>
+                    <option value="rounded">🔲 Rounded Square</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Card Outer Border</label>
+                  <select id="vc-outer-border" onchange="renderVisitingCard()">
+                    <option value="none" selected>No Outer Border</option>
+                    <option value="thin">Thin Accent Frame</option>
+                    <option value="double">Double Royal Frame</option>
+                  </select>
+                </div>
               </div>
             </div>
 
@@ -5234,6 +5326,196 @@ Passport Photo &amp; Mobile Number</textarea></div>
         </div>
       </section>
 
+      <!-- FARMER ID (AGRISTACK REGISTRY) -->
+      <section class="tool-panel" id="panel-farmer-id">
+        <div class="panel-header">
+          <div>
+            <h2>🌾 Farmer ID (AgriStack — Digital Agriculture Mission)</h2>
+            <p>AgriStack Farmer Registry (Farmer ID / FID) enrollment, Aadhaar e-KYC, land linkage &amp; status check — Official National (agristack.gov.in) aur State Farmer Registry portals + Requirements PDF.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a href="https://agristack.gov.in/" target="_blank" rel="noopener" class="btn btn-primary" style="text-decoration:none;">🇮🇳 AgriStack National Portal</a>
+            <a href="https://wbfr.agristack.gov.in/" target="_blank" rel="noopener" class="btn btn-success" style="text-decoration:none;">🌾 WB Farmer Registry (WBFR)</a>
+            <a href="https://upfr.agristack.gov.in/" target="_blank" rel="noopener" class="btn" style="text-decoration:none;">🏛️ UP Farmer Registry</a>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>1. Select State AgriStack Portal &amp; Fill Farmer Details</h3>
+            <div class="form-row">
+              <div class="field">
+                <label>State Farmer Registry Portal (AgriStack)</label>
+                <select id="fm-portal-sel" onchange="onFarmerPortalChange()">
+                  <option value="https://wbfr.agristack.gov.in/|West Bengal Farmer Registry (wbfr.agristack.gov.in)" selected>West Bengal — wbfr.agristack.gov.in</option>
+                  <option value="https://agristack.gov.in/|AgriStack National Portal (agristack.gov.in)">All India National Entry — agristack.gov.in</option>
+                  <option value="https://upfr.agristack.gov.in/|Uttar Pradesh Farmer Registry (upfr.agristack.gov.in)">Uttar Pradesh — upfr.agristack.gov.in</option>
+                  <option value="https://bhfr.agristack.gov.in/|Bihar Farmer Registry (bhfr.agristack.gov.in)">Bihar — bhfr.agristack.gov.in</option>
+                  <option value="https://odfr.agristack.gov.in/|Odisha Farmer Registry (odfr.agristack.gov.in)">Odisha — odfr.agristack.gov.in</option>
+                  <option value="https://mhfr.agristack.gov.in/|Maharashtra Farmer Registry (mhfr.agristack.gov.in)">Maharashtra — mhfr.agristack.gov.in</option>
+                  <option value="https://mpfr.agristack.gov.in/|Madhya Pradesh Farmer Registry (mpfr.agristack.gov.in)">Madhya Pradesh — mpfr.agristack.gov.in</option>
+                  <option value="https://rjfr.agristack.gov.in/|Rajasthan Farmer Registry (rjfr.agristack.gov.in)">Rajasthan — rjfr.agristack.gov.in</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Service Type</label>
+                <select id="fm-service" onchange="renderFarmerIdPreview()">
+                  <option value="New Farmer ID Registration (AgriStack)" selected>New Farmer ID Registration (AgriStack)</option>
+                  <option value="Check Farmer ID / Enrollment Status">Check Farmer ID / Enrollment Status</option>
+                  <option value="Land Ownership / Khata-Khatian Linkage Update">Land Ownership / Khata-Khatian Linkage Update</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label>Farmer Full Name (As per Aadhaar) *</label>
+                <input type="text" id="fm-name" placeholder="Farmer Full Name" oninput="renderFarmerIdPreview()">
+              </div>
+              <div class="field">
+                <label>Aadhaar-Linked Mobile Number *</label>
+                <input type="text" id="fm-phone" placeholder="10-digit mobile for OTP" oninput="renderFarmerIdPreview()">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label>Existing Farmer ID / Enrollment No. (Optional)</label>
+                <input type="text" id="fm-fid" placeholder="FID / Enrolment Number (if available)" oninput="renderFarmerIdPreview()">
+              </div>
+              <div class="field">
+                <label>Village / Mouza, Block, District &amp; Khata/Dag No.</label>
+                <input type="text" id="fm-land" placeholder="Village, Block, District | Khata / Plot No." oninput="renderFarmerIdPreview()">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label>Required Documents &amp; AgriStack Process (Included in PDF)</label>
+                <textarea id="fm-reqs" rows="6" oninput="renderFarmerIdPreview()">1. Farmer Aadhaar Card (with Active Mobile Number linked for e-KYC OTP)
+2. Land Record Document (RoR / Khatian / Khata / Survey & Sub-Survey Number)
+3. Bank Passbook Copy (for PM-KISAN & DBT Scheme Linkage)
+4. Process: Aadhaar e-KYC -> Verify Land Ownership from RoR -> e-Sign Consent -> Get Enrollment No. -> Farmer ID Generated after Official Approval</textarea>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+              <button type="button" class="btn btn-accent" onclick="downloadFarmerIdPdf()">⬇️ Download Farmer ID Slip &amp; Requirements PDF</button>
+              <a id="fm-official-link-btn" href="https://wbfr.agristack.gov.in/" target="_blank" rel="noopener" class="btn btn-primary" style="text-decoration:none;">🌐 Open Official AgriStack Portal</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>2. Live Farmer ID (AgriStack) Slip &amp; Requirements Preview</h3>
+            <div class="preview-frame">
+              <canvas id="fm-canvas"></canvas>
+              <span class="pill-info" id="fm-portal-badge">Official Portal: https://wbfr.agristack.gov.in/</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DEDICATED USER ACCOUNT & PROFILE PAGE (DP LOGO, OPTIONAL EMAIL/ADDRESS, HIDE CUSTOMER ID, PLAN STATUS) -->
+      <section class="tool-panel" id="panel-user-account">
+        <div class="panel-header">
+          <div>
+            <h2>👤 My User Account &amp; Profile Page</h2>
+            <p>Apna profile DP / Logo lagayein, Name, Mobile, optional Email aur Address update karein, Customer ID ko Hide/Show karein aur apna active plan dekhein.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" onclick="switchTool('subscription-plans')">💳 Subscription &amp; Plans</button>
+            <button type="button" class="btn" onclick="openUserLoginModal()">🔑 Switch / Login Account</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Left Card: Profile Photo / DP Logo & Customer ID Privacy -->
+          <div class="card" style="border-top:4px solid #0b3b75;">
+            <h3>1. Profile DP / Custom Logo &amp; Customer ID Privacy</h3>
+
+            <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap; background:var(--bg-surface-2); border:1px solid var(--border); border-radius:14px; padding:16px; margin-bottom:14px;">
+              <div style="position:relative; width:88px; height:88px; flex-shrink:0;">
+                <img id="up-dp-preview" src="dsr-logo.jpg" alt="User DP" style="width:88px; height:88px; border-radius:50%; object-fit:cover; border:3px solid #ea580c; background:#fff;">
+              </div>
+              <div style="flex:1; min-width:190px;">
+                <div style="font-size:16px; font-weight:800; color:var(--text-primary);" id="up-card-display-name">Guest User</div>
+                <div style="font-size:12.5px; color:var(--text-secondary); margin-top:2px;" id="up-card-display-phone">Mobile: Not Registered</div>
+                <div style="margin-top:8px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <span style="background:var(--accent-blue-soft); color:var(--accent-blue-light); font-weight:800; font-size:12.5px; padding:4px 10px; border-radius:8px;">
+                    🆔 Customer ID: <span id="up-cid-value">------</span>
+                  </span>
+                  <button type="button" class="btn" id="up-toggle-cid-btn" style="padding:4px 10px; font-size:11.5px;" onclick="toggleHideCustomerId()">🙈 Hide Customer ID</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label>Upload Your Profile DP / Shop Logo (Square or Round)</label>
+                <input type="file" id="up-dp-file-inp" accept="image/*" onchange="handleUserDpUpload(event)">
+              </div>
+              <div class="field" style="flex:0; justify-content:flex-end;">
+                <button type="button" class="btn" onclick="removeUserDpLogo()">🗑️ Remove DP</button>
+              </div>
+            </div>
+
+            <div id="up-plan-summary-card" style="background:var(--bg-surface-2); border:1px solid var(--border); border-radius:12px; padding:12px 14px; font-size:12.5px; line-height:1.6;">
+              <strong>Subscription Status:</strong> Free Account (No Active Plan)
+            </div>
+          </div>
+
+          <!-- Right Card: Edit Profile & Optional Basic Details -->
+          <div class="card" style="border-top:4px solid #ea580c;">
+            <h3>2. Account Details (Basic Info &amp; Optional Fields)</h3>
+
+            <div class="form-row">
+              <div class="field">
+                <label>Full Name *</label>
+                <input type="text" id="up-name-inp" placeholder="Enter your full name">
+              </div>
+              <div class="field">
+                <label>Mobile Number *</label>
+                <input type="text" id="up-phone-inp" placeholder="10-digit mobile number">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label>Email Address (Optional)</label>
+                <input type="email" id="up-email-inp" placeholder="e.g. yourname@gmail.com (Optional)">
+              </div>
+              <div class="field">
+                <label>City / District (Optional)</label>
+                <input type="text" id="up-city-inp" placeholder="e.g. Memari, Purba Bardhaman (Optional)">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label>Full Address / Shop Name (Optional)</label>
+                <textarea id="up-address-inp" rows="2" placeholder="Village/Town, Post Office, PIN Code or Shop Name (Optional)"></textarea>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:12.5px; color:var(--text-primary);">
+                  <input type="checkbox" id="up-hide-cid-chk" onchange="onHideCidCheckboxChange()">
+                  <span>🔒 Hide my Customer ID from Topbar &amp; Profile Badge (Privacy Mode)</span>
+                </label>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
+              <button type="button" class="btn btn-success" onclick="saveFullUserProfilePage()">💾 Save Profile &amp; Sync to Admin</button>
+              <button type="button" class="btn btn-primary" onclick="switchTool('subscription-plans')">💳 Upgrade / Choose Plan</button>
+              <button type="button" class="btn" style="color:#dc2626;" onclick="logoutCurrentUser()">🚪 Logout</button>
+            </div>
+            <div id="up-save-feedback" style="margin-top:10px; font-size:12.5px; font-weight:700; color:var(--accent-green);"></div>
+          </div>
+        </div>
+      </section>
+
     </main>
   </div>
 
@@ -5363,7 +5645,7 @@ Passport Photo &amp; Mobile Number</textarea></div>
       </div>
       <div style="display:flex; gap:5px;">
         <button type="button" onclick="resetDsrBotChat()" title="Clear Chat" style="background:rgba(255,255,255,0.16); color:#fff; border:none; border-radius:7px; padding:4px 7px; font-size:11px; cursor:pointer;">↺</button>
-        <button type="button" onclick="toggleDsrHelperBot()" title="Close" style="background:rgba(255,255,255,0.16); color:#fff; border:none; border-radius:7px; padding:4px 8px; font-size:12px; cursor:pointer;">✕</button>
+        <button type="button" onclick="setDsrBotWindowVisible(false)" title="Close" style="background:rgba(255,255,255,0.16); color:#fff; border:none; border-radius:7px; padding:4px 8px; font-size:12px; cursor:pointer;">✕</button>
       </div>
     </div>
 
@@ -5371,6 +5653,8 @@ Passport Photo &amp; Mobile Number</textarea></div>
 
     <div class="bot-quick-chips" id="dsr-bot-chips">
       <button type="button" class="bot-chip" onclick="sendBotQuickQuery('Hi')">👋 Hi</button>
+      <button type="button" class="bot-chip" onclick="sendBotQuickQuery('Farmer ID AgriStack kaise banaye')">🌾 Farmer ID (AgriStack)</button>
+      <button type="button" class="bot-chip" onclick="sendBotQuickQuery('User account page dp logo aur customer id hide kaise kare')">👤 User Account &amp; DP</button>
       <button type="button" class="bot-chip" onclick="sendBotQuickQuery('OASIS SVMCM CMO scholarship kaise apply kare')">🎓 Scholarships</button>
       <button type="button" class="bot-chip" onclick="sendBotQuickQuery('Trade license form aur requirements pdf kaise banaye')">🏪 Trade License</button>
       <button type="button" class="bot-chip" onclick="sendBotQuickQuery('Mukhyamantri help portal cmo grievance kaise kare')">📣 CM Help Portal</button>
@@ -5405,6 +5689,18 @@ Passport Photo &amp; Mobile Number</textarea></div>
     // U. SMART DSR CYBER HELPER BOT (SELF-CONTAINED & 100% RELIABLE)
     // ==========================================
     const DSR_BOT_KNOWLEDGE = [
+      {
+        toolId: 'farmer-id',
+        keywords: ['farmer id', 'farmer', 'agristack', 'agri stack', 'agri stuck', 'wbfr', 'upfr', 'kisan id', 'fid', 'farmer registry', 'kheti'],
+        title: '🌾 Farmer ID (AgriStack — Digital Agriculture Mission)',
+        guide: '• Kahan jana hai: Left menu → "🌾 Farmer ID (AgriStack)" (ya Dashboard card).\n• Official Websites:\n  - National AgriStack Portal: `https://agristack.gov.in/`\n  - West Bengal Farmer Registry (WBFR): `https://wbfr.agristack.gov.in/`\n  - State Portals: UP (`upfr.agristack.gov.in`), Bihar (`bhfr.agristack.gov.in`), Odisha (`odfr.agristack.gov.in`), Maharashtra (`mhfr.agristack.gov.in`), MP (`mpfr.agristack.gov.in`), Rajasthan (`rjfr.agristack.gov.in`).\n• Kaise kaam karta hai:\n  1. State Farmer Registry portal select karein aur Service Type (New Farmer ID Registration, Check Status, ya Land Linkage) chunein.\n  2. Farmer Full Name, Aadhaar-linked Mobile Number, aur Village/Khata/Dag No. bharein.\n  3. "⬇️ Download Farmer ID Slip & Requirements PDF" se A4 slip download karein aur "🌐 Open Official AgriStack Portal" se Aadhaar e-KYC aur RoR land verification karke Farmer ID banayein.'
+      },
+      {
+        toolId: 'user-account',
+        keywords: ['user account', 'my account', 'profile', 'dp', 'dp logo', 'profile photo', 'hide customer id', 'customer id hide', 'email', 'address', 'account page'],
+        title: '👤 My User Account & Profile Page (DP Logo, Optional Details & Hide Customer ID)',
+        guide: '• Kahan jana hai: Upar header bar mein "👤 Create Account" / apne User Account button par click karein — ek alag User Account Page khulega!\n• Is page par kya kar sakte hain:\n  1. Profile DP / Logo: "Upload Your Profile DP / Shop Logo" se apna photo ya shop logo DP par laga sakte hain (jo topbar aur profile par dikhega).\n  2. Basic & Optional Details: Name aur Mobile ke saath optional Email Address, City/District, aur Full Address save kar sakte hain (yeh sab Admin panel mein bhi sync hota hai).\n  3. Hide Customer ID: "🙈 Hide Customer ID" button ya "Hide my Customer ID" checkbox dabakar apni Customer ID ko privacy ke liye hide/show kar sakte hain.'
+      },
       {
         toolId: 'scholarship-hub',
         keywords: ['scholarship', 'oasis', 'svmcm', 'swami vivekananda', 'aikyashree', 'wbmdfc', 'nsp', 'cmo scholarship', 'chhatrabritti', 'scholarship pdf'],
@@ -5564,9 +5860,9 @@ Passport Photo &amp; Mobile Number</textarea></div>
       },
       {
         toolId: 'visiting-card',
-        keywords: ['visiting card', 'atm card', 'business card', 'cr80', '10 cards', '85.6'],
-        title: '📇 ATM Size Visiting Card Maker (85.6 × 54 mm)',
-        guide: '• Kahan jana hai: Left menu → "📇 ATM Size Visiting Card".\n• Kaise kaam karta hai:\n  1. 14 ready design models mein se koi bhi design chip dabayein.\n  2. Shop Name, Tagline, Your Name, Mobile, Services, Address aur QR Link/WhatsApp bharein (custom logo bhi upload kar sakte hain).\n  3. "🖼️ Single ATM Card PNG", "⬇️ A4 Print Sheet PDF" (10 cards per A4 with cut lines), ya "🖨️ Print A4 Sheet" dabayein.'
+        keywords: ['visiting card', 'atm card', 'business card', 'cr80', '10 cards', '85.6', 'instagram', 'facebook', 'social id'],
+        title: '📇 ATM Size Visiting Card Maker (Instagram, Facebook & Full Customization)',
+        guide: '• Kahan jana hai: Left menu → "📇 ATM Size Visiting Card".\n• Kaise kaam karta hai:\n  1. 14 ready design models mein se koi bhi design chunein.\n  2. Shop Name, Tagline, Your Name, Mobile ke saath 📸 Instagram User ID, 📘 Facebook User ID / Page, aur ✉️ Email/Website bharein — aap QR code ko direct Instagram, Facebook, WhatsApp ya Custom link par set kar sakte hain.\n  3. "🎨 Full Card Customization" box se Custom Header/Accent/Background/Text colors, Font style, Logo Frame Shape (Circle/Rounded Square) aur Outer Border frame customize karein.\n  4. "🖼️ Single ATM Card PNG", "⬇️ A4 Print Sheet PDF" (10 cards per A4), ya "🖨️ Print A4 Sheet" dabayein.'
       },
       {
         toolId: 'photo-sizer',
@@ -5764,6 +6060,24 @@ Passport Photo &amp; Mobile Number</textarea></div>
       }
     }
 
+    function setDsrBotWindowVisible(show) {
+      const win = document.getElementById('dsr-bot-window');
+      if (!win) return;
+      if (show) {
+        ensureBotGreetingRendered();
+        win.classList.add('open');
+        win.style.setProperty('display', 'flex', 'important');
+        win.style.setProperty('z-index', '2147483647', 'important');
+        setTimeout(() => {
+          const inp = document.getElementById('dsr-bot-input');
+          if (inp) inp.focus();
+        }, 60);
+      } else {
+        win.classList.remove('open');
+        win.style.setProperty('display', 'none', 'important');
+      }
+    }
+
     function toggleDsrHelperBot(ev) {
       if (ev) {
         ev.preventDefault();
@@ -5776,16 +6090,8 @@ Passport Photo &amp; Mobile Number</textarea></div>
       }
       const win = document.getElementById('dsr-bot-window');
       if (!win) return;
-      ensureBotGreetingRendered();
-      const willOpen = !win.classList.contains('open');
-      win.classList.toggle('open', willOpen);
-      win.style.display = willOpen ? 'flex' : 'none';
-      if (willOpen) {
-        setTimeout(() => {
-          const inp = document.getElementById('dsr-bot-input');
-          if (inp) inp.focus();
-        }, 60);
-      }
+      const isOpen = win.classList.contains('open') || getComputedStyle(win).display === 'flex';
+      setDsrBotWindowVisible(!isOpen);
     }
 
     function resetDsrBotChat() {
@@ -7470,9 +7776,17 @@ Passport Photo &amp; Mobile Number</textarea></div>
       r.readAsDataURL(f);
     });
 
+    function enableVcCustomColorsAndRender() {
+      const chk = document.getElementById('vc-use-custom-colors');
+      if (chk) chk.checked = true;
+      renderVisitingCard();
+    }
+
     function selectVisitingCardModel(modelId, chipEl) {
       const sel = document.getElementById('vc-theme');
       if (sel) sel.value = modelId;
+      const chk = document.getElementById('vc-use-custom-colors');
+      if (chk) chk.checked = false;
       document.querySelectorAll('#vc-model-chips .tpl-chip').forEach(c => c.classList.remove('active'));
       if (chipEl) chipEl.classList.add('active');
       renderVisitingCard();
@@ -7480,6 +7794,8 @@ Passport Photo &amp; Mobile Number</textarea></div>
 
     function syncVcChipsFromSelect() {
       const val = document.getElementById('vc-theme').value;
+      const chk = document.getElementById('vc-use-custom-colors');
+      if (chk) chk.checked = false;
       document.querySelectorAll('#vc-model-chips .tpl-chip').forEach(c => {
         const oc = c.getAttribute('onclick') || '';
         c.classList.toggle('active', oc.includes(`'${val}'`));
@@ -7509,6 +7825,47 @@ Passport Photo &amp; Mobile Number</textarea></div>
       }
     }
 
+    function drawVcLogoBadge(ctx, img, cx, cy, size, shape, ringCol) {
+      ctx.save();
+      ctx.fillStyle = '#ffffff';
+      if (shape === 'rounded') {
+        const x = cx - size / 2;
+        const y = cy - size / 2;
+        ctx.beginPath();
+        ctx.roundRect(x, y, size, size, 16);
+        ctx.fill();
+        if (ringCol) {
+          ctx.strokeStyle = ringCol;
+          ctx.lineWidth = 3;
+          ctx.stroke();
+        }
+        ctx.clip();
+        ctx.drawImage(img, x + 6, y + 6, size - 12, size - 12);
+      } else {
+        const r = size / 2;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.fill();
+        if (ringCol) {
+          ctx.strokeStyle = ringCol;
+          ctx.lineWidth = 3;
+          ctx.stroke();
+        }
+        ctx.clip();
+        const pad = Math.round(size * 0.08);
+        ctx.drawImage(img, cx - r + pad, cy - r + pad, size - pad * 2, size - pad * 2);
+      }
+      ctx.restore();
+    }
+
+    function formatSocialHandle(raw, prefix) {
+      const clean = String(raw || '').trim();
+      if (!clean) return '';
+      if (/^https?:\/\//i.test(clean)) return clean.replace(/^https?:\/\/(www\.)?/i, '');
+      if (prefix === '@' && !clean.startsWith('@') && !clean.includes('/')) return '@' + clean;
+      return clean;
+    }
+
     function renderVisitingCard() {
       const single = document.getElementById('vc-single-canvas');
       if (!single) return;
@@ -7526,75 +7883,119 @@ Passport Photo &amp; Mobile Number</textarea></div>
       const tag = document.getElementById('vc-tag').value.trim();
       const person = document.getElementById('vc-person').value.trim();
       const phone = document.getElementById('vc-phone').value.trim();
+      const instaRaw = (document.getElementById('vc-insta') ? document.getElementById('vc-insta').value : '').trim();
+      const fbRaw = (document.getElementById('vc-fb') ? document.getElementById('vc-fb').value : '').trim();
+      const emailRaw = (document.getElementById('vc-email') ? document.getElementById('vc-email').value : '').trim();
       const services = document.getElementById('vc-services').value.trim();
       const addr = document.getElementById('vc-addr').value.trim();
-      const qrData = document.getElementById('vc-qr-data').value.trim() || 'https://wa.me/919876543210';
+
+      const qrTarget = document.getElementById('vc-qr-target') ? document.getElementById('vc-qr-target').value : 'custom';
+      let qrData = document.getElementById('vc-qr-data').value.trim() || 'https://wa.me/919876543210';
+      if (qrTarget === 'insta' && instaRaw) {
+        const h = instaRaw.replace(/^@/, '').replace(/^https?:\/\/(www\.)?instagram\.com\//i, '');
+        qrData = 'https://instagram.com/' + h;
+      } else if (qrTarget === 'fb' && fbRaw) {
+        qrData = /^https?:\/\//i.test(fbRaw) ? fbRaw : ('https://facebook.com/' + fbRaw.replace(/^@/, '').replace(/^(www\.)?(facebook|fb)\.com\//i, ''));
+      } else if (qrTarget === 'whatsapp' && phone) {
+        const digits = phone.replace(/\D/g, '');
+        qrData = 'https://wa.me/' + (digits.length === 10 ? '91' + digits : digits);
+      }
+
+      const useCustomCol = Boolean(document.getElementById('vc-use-custom-colors') && document.getElementById('vc-use-custom-colors').checked);
+      const cHeader = (document.getElementById('vc-c-header') && document.getElementById('vc-c-header').value) || '#0b3b75';
+      const cAccent = (document.getElementById('vc-c-accent') && document.getElementById('vc-c-accent').value) || '#ea580c';
+      const cBg = (document.getElementById('vc-c-bg') && document.getElementById('vc-c-bg').value) || '#ffffff';
+      const cText = (document.getElementById('vc-c-text') && document.getElementById('vc-c-text').value) || '#0f172a';
+      const fontFam = (document.getElementById('vc-font-family') && document.getElementById('vc-font-family').value) || 'Arial, sans-serif';
+      const logoShape = (document.getElementById('vc-logo-shape') && document.getElementById('vc-logo-shape').value) || 'circle';
+      const outerBorder = (document.getElementById('vc-outer-border') && document.getElementById('vc-outer-border').value) || 'none';
+
+      const instaText = formatSocialHandle(instaRaw, '@');
+      const fbText = formatSocialHandle(fbRaw, '');
+      const socialParts = [];
+      if (instaText) socialParts.push('IG: ' + instaText);
+      if (fbText) socialParts.push('FB: ' + fbText);
+      if (emailRaw) socialParts.push('✉ ' + emailRaw);
+      const socialLine = socialParts.join('  |  ');
 
       const activeLogo = vcCustomLogoImg || (vcDefaultLogoImg.complete && vcDefaultLogoImg.naturalWidth > 0 ? vcDefaultLogoImg : null);
       const showLogo = (extras === 'both' || extras === 'logo') && activeLogo;
       const showQr = (extras === 'both' || extras === 'qr');
 
-      // Special Layout Model 7: Split Left Navy Sidebar + Clean White Right
+      // Special Layout Model 7: Split Left Sidebar + Right Details
       if (theme === 'split_left') {
-        ctx.fillStyle = '#ffffff';
+        const leftCol = useCustomCol ? cHeader : '#0b3b75';
+        const accCol = useCustomCol ? cAccent : '#ea580c';
+        const rightBg = useCustomCol ? cBg : '#ffffff';
+        const mainTxt = useCustomCol ? cText : '#0f172a';
+
+        ctx.fillStyle = rightBg;
         ctx.fillRect(0, 0, W, H);
-        ctx.fillStyle = '#0b3b75';
+        ctx.fillStyle = leftCol;
         ctx.fillRect(0, 0, 320, H);
-        ctx.fillStyle = '#ea580c';
+        ctx.fillStyle = accCol;
         ctx.fillRect(320, 0, 12, H);
 
         if (showLogo) {
-          ctx.fillStyle = '#ffffff';
-          ctx.beginPath();
-          ctx.arc(160, 165, 82, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.drawImage(activeLogo, 96, 101, 128, 128);
+          drawVcLogoBadge(ctx, activeLogo, 160, 155, 160, logoShape, accCol);
         }
         if (showQr) {
-          drawVcQrHelper(ctx, qrData, 78, 340, 164, '#ea580c');
+          drawVcQrHelper(ctx, qrData, 78, 335, 164, accCol);
         }
 
-        let rx = 365;
-        ctx.fillStyle = '#0b3b75';
+        const rx = 365;
+        ctx.fillStyle = leftCol;
         ctx.textAlign = 'left';
-        ctx.font = '800 35px Arial, sans-serif';
-        drawWrappedLines(ctx, biz.toUpperCase(), rx, 95, W - rx - 36, 42);
+        ctx.font = `800 34px ${fontFam}`;
+        drawWrappedLines(ctx, biz.toUpperCase(), rx, 85, W - rx - 36, 40);
 
-        ctx.fillStyle = '#ea580c';
-        ctx.font = '700 20px Arial, sans-serif';
-        ctx.fillText(tag, rx, 178);
+        ctx.fillStyle = accCol;
+        ctx.font = `700 19px ${fontFam}`;
+        ctx.fillText(tag, rx, 165);
 
         ctx.strokeStyle = '#cbd5e1';
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.moveTo(rx, 202);
-        ctx.lineTo(W - 40, 202);
+        ctx.moveTo(rx, 188);
+        ctx.lineTo(W - 40, 188);
         ctx.stroke();
 
-        ctx.fillStyle = '#0f172a';
-        ctx.font = '800 25px Arial, sans-serif';
-        ctx.fillText(person, rx, 250);
+        ctx.fillStyle = mainTxt;
+        ctx.font = `800 24px ${fontFam}`;
+        ctx.fillText(person, rx, 232);
 
-        ctx.fillStyle = '#1d4ed8';
-        ctx.font = '800 28px Arial, sans-serif';
-        ctx.fillText('📞 ' + phone, rx, 298);
+        ctx.fillStyle = accCol;
+        ctx.font = `800 26px ${fontFam}`;
+        ctx.fillText('📞 ' + phone, rx, 276);
+
+        let curY = 314;
+        if (socialLine) {
+          ctx.fillStyle = leftCol;
+          ctx.font = `700 18px ${fontFam}`;
+          curY = drawWrappedLines(ctx, socialLine, rx, curY, W - rx - 36, 24) + 6;
+        }
 
         ctx.fillStyle = '#475569';
-        ctx.font = '600 20px Arial, sans-serif';
-        drawWrappedLines(ctx, services, rx, 348, W - rx - 40, 29);
+        ctx.font = `600 19px ${fontFam}`;
+        drawWrappedLines(ctx, services, rx, curY + 4, W - rx - 40, 26);
 
         ctx.fillStyle = '#f1f5f9';
-        ctx.fillRect(332, H - 72, W - 332, 72);
-        ctx.fillStyle = '#0f172a';
-        ctx.font = '700 19px Arial, sans-serif';
-        ctx.fillText('📍 ' + addr, rx, H - 28);
+        ctx.fillRect(332, H - 68, W - 332, 68);
+        ctx.fillStyle = mainTxt;
+        ctx.font = `700 18.5px ${fontFam}`;
+        ctx.fillText('📍 ' + addr, rx, H - 26);
       }
       // Special Layout Model 8: Diagonal Modern Ribbon Pro
       else if (theme === 'diagonal_pro') {
-        ctx.fillStyle = '#f8fafc';
+        const topCol = useCustomCol ? cHeader : '#0f172a';
+        const accCol = useCustomCol ? cAccent : '#ea580c';
+        const bodyBg = useCustomCol ? cBg : '#f8fafc';
+        const mainTxt = useCustomCol ? cText : '#0f172a';
+
+        ctx.fillStyle = bodyBg;
         ctx.fillRect(0, 0, W, H);
 
-        ctx.fillStyle = '#0f172a';
+        ctx.fillStyle = topCol;
         ctx.beginPath();
         ctx.moveTo(0, 0);
         ctx.lineTo(W, 0);
@@ -7603,7 +8004,7 @@ Passport Photo &amp; Mobile Number</textarea></div>
         ctx.closePath();
         ctx.fill();
 
-        ctx.fillStyle = '#ea580c';
+        ctx.fillStyle = accCol;
         ctx.beginPath();
         ctx.moveTo(0, 225);
         ctx.lineTo(W, 150);
@@ -7614,69 +8015,78 @@ Passport Photo &amp; Mobile Number</textarea></div>
 
         let textStartX = 44;
         if (showLogo) {
-          ctx.fillStyle = '#ffffff';
-          ctx.beginPath();
-          ctx.arc(102, 102, 62, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.drawImage(activeLogo, 54, 54, 96, 96);
+          drawVcLogoBadge(ctx, activeLogo, 102, 102, 124, logoShape, accCol);
           textStartX = 186;
         }
         ctx.fillStyle = '#ffffff';
         ctx.textAlign = 'left';
-        ctx.font = '800 36px Arial, sans-serif';
+        ctx.font = `800 35px ${fontFam}`;
         ctx.fillText(biz.toUpperCase(), textStartX, 85);
         ctx.fillStyle = '#fdba74';
-        ctx.font = '700 20px Arial, sans-serif';
+        ctx.font = `700 19.5px ${fontFam}`;
         ctx.fillText(tag, textStartX, 126);
 
         let bodyMaxW = W - 88;
         if (showQr) {
-          const qrBox = 200;
+          const qrBox = 195;
           const qx = W - qrBox - 42;
-          drawVcQrHelper(ctx, qrData, qx, 245, qrBox, '#0f172a');
+          drawVcQrHelper(ctx, qrData, qx, 240, qrBox, topCol);
           bodyMaxW = qx - 65;
         }
-        ctx.fillStyle = '#0f172a';
-        ctx.font = '800 26px Arial, sans-serif';
-        ctx.fillText(person, 44, 290);
-        ctx.fillStyle = '#ea580c';
-        ctx.font = '800 28px Arial, sans-serif';
-        ctx.fillText('📞 ' + phone, 44, 336);
-        ctx.fillStyle = '#334155';
-        ctx.font = '600 20px Arial, sans-serif';
-        drawWrappedLines(ctx, services, 44, 384, bodyMaxW, 28);
+        ctx.fillStyle = mainTxt;
+        ctx.font = `800 25px ${fontFam}`;
+        ctx.fillText(person, 44, 280);
+        ctx.fillStyle = accCol;
+        ctx.font = `800 27px ${fontFam}`;
+        ctx.fillText('📞 ' + phone, 44, 324);
 
-        ctx.fillStyle = '#0f172a';
-        ctx.fillRect(0, H - 68, W, 68);
+        let curY = 362;
+        if (socialLine) {
+          ctx.fillStyle = topCol;
+          ctx.font = `700 18.5px ${fontFam}`;
+          curY = drawWrappedLines(ctx, socialLine, 44, curY, bodyMaxW, 25) + 6;
+        }
+
+        ctx.fillStyle = '#334155';
+        ctx.font = `600 19.5px ${fontFam}`;
+        drawWrappedLines(ctx, services, 44, curY + 4, bodyMaxW, 26);
+
+        ctx.fillStyle = topCol;
+        ctx.fillRect(0, H - 66, W, 66);
         ctx.fillStyle = '#f8fafc';
-        ctx.font = '700 19px Arial, sans-serif';
-        ctx.fillText('📍 ' + addr, 44, H - 26);
+        ctx.font = `700 18.5px ${fontFam}`;
+        ctx.fillText('📍 ' + addr, 44, H - 25);
       }
       // Special Layout Model 14: Double Frame Classic Ivory
       else if (theme === 'classic_border') {
-        ctx.fillStyle = '#fffbeb';
+        const bgCol = useCustomCol ? cBg : '#fffbeb';
+        const priCol = useCustomCol ? cHeader : '#78350f';
+        const accCol = useCustomCol ? cAccent : '#d97706';
+        const txtCol = useCustomCol ? cText : '#1c1917';
+
+        ctx.fillStyle = bgCol;
         ctx.fillRect(0, 0, W, H);
-        ctx.strokeStyle = '#78350f';
+        ctx.strokeStyle = priCol;
         ctx.lineWidth = 6;
         ctx.strokeRect(20, 20, W - 40, H - 40);
-        ctx.strokeStyle = '#d97706';
+        ctx.strokeStyle = accCol;
         ctx.lineWidth = 2;
         ctx.strokeRect(32, 32, W - 64, H - 64);
 
         let textStartX = 56;
         if (showLogo) {
-          ctx.drawImage(activeLogo, 54, 52, 110, 110);
+          drawVcLogoBadge(ctx, activeLogo, 108, 108, 110, logoShape, accCol);
           textStartX = 182;
         }
-        ctx.fillStyle = '#78350f';
+        ctx.fillStyle = priCol;
         ctx.textAlign = 'left';
-        ctx.font = '800 36px Georgia, serif';
+        ctx.font = `800 35px ${fontFam}`;
         ctx.fillText(biz.toUpperCase(), textStartX, 98);
-        ctx.fillStyle = '#b45309';
-        ctx.font = '700 20px Georgia, serif';
+        ctx.fillStyle = accCol;
+        ctx.font = `700 19.5px ${fontFam}`;
         ctx.fillText(tag, textStartX, 136);
 
-        ctx.strokeStyle = '#d97706';
+        ctx.strokeStyle = accCol;
         ctx.lineWidth = 2;
         ctx.beginPath();
         ctx.moveTo(54, 178);
@@ -7685,26 +8095,34 @@ Passport Photo &amp; Mobile Number</textarea></div>
 
         let bodyMaxW = W - 110;
         if (showQr) {
-          const qrBox = 195;
+          const qrBox = 190;
           const qx = W - qrBox - 56;
-          drawVcQrHelper(ctx, qrData, qx, 215, qrBox, '#78350f');
+          drawVcQrHelper(ctx, qrData, qx, 212, qrBox, priCol);
           bodyMaxW = qx - 75;
         }
-        ctx.fillStyle = '#1c1917';
-        ctx.font = '800 25px Georgia, serif';
-        ctx.fillText(person, 56, 240);
-        ctx.fillStyle = '#b45309';
-        ctx.font = '800 27px Georgia, serif';
-        ctx.fillText('📞 ' + phone, 56, 288);
-        ctx.fillStyle = '#44403c';
-        ctx.font = '600 20px Georgia, serif';
-        drawWrappedLines(ctx, services, 56, 336, bodyMaxW, 28);
+        ctx.fillStyle = txtCol;
+        ctx.font = `800 24.5px ${fontFam}`;
+        ctx.fillText(person, 56, 232);
+        ctx.fillStyle = accCol;
+        ctx.font = `800 26.5px ${fontFam}`;
+        ctx.fillText('📞 ' + phone, 56, 276);
 
-        ctx.fillStyle = '#78350f';
-        ctx.font = '700 19px Georgia, serif';
-        ctx.fillText('📍 ' + addr, 56, H - 54);
+        let curY = 314;
+        if (socialLine) {
+          ctx.fillStyle = priCol;
+          ctx.font = `700 18.5px ${fontFam}`;
+          curY = drawWrappedLines(ctx, socialLine, 56, curY, bodyMaxW, 25) + 6;
+        }
+
+        ctx.fillStyle = '#44403c';
+        ctx.font = `600 19.5px ${fontFam}`;
+        drawWrappedLines(ctx, services, 56, curY + 4, bodyMaxW, 26);
+
+        ctx.fillStyle = priCol;
+        ctx.font = `700 18.5px ${fontFam}`;
+        ctx.fillText('📍 ' + addr, 56, H - 52);
       }
-      // Header + Accent + Footer Band Themes (Models 1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13)
+      // Header + Accent + Footer Band Themes (Models 1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13 + Custom Colors)
       else {
         const palettes = {
           navy: { bg: '#ffffff', header: '#0b3b75', accent: '#ea580c', title: '#ffffff', sub: '#bae6fd', text: '#0f172a', muted: '#475569', footerBg: '#f1f5f9' },
@@ -7719,68 +8137,94 @@ Passport Photo &amp; Mobile Number</textarea></div>
           gold_luxury: { bg: '#09090b', header: '#18181b', accent: '#eab308', title: '#fde047', sub: '#e4e4e7', text: '#fafafa', muted: '#a1a1aa', footerBg: '#18181b' },
           sky_wave: { bg: '#f0f9ff', header: '#0284c7', accent: '#0b3b75', title: '#ffffff', sub: '#e0f2fe', text: '#0c4a6e', muted: '#0369a1', footerBg: '#e0f2fe' }
         };
-        const pal = palettes[theme] || palettes.navy;
+        const pal = Object.assign({}, palettes[theme] || palettes.navy);
+        if (useCustomCol) {
+          pal.header = cHeader;
+          pal.accent = cAccent;
+          pal.bg = cBg;
+          pal.text = cText;
+          pal.title = '#ffffff';
+          pal.sub = '#f8fafc';
+          pal.muted = cText;
+          pal.footerBg = 'rgba(148, 163, 184, 0.16)';
+        }
 
         ctx.fillStyle = pal.bg;
         ctx.fillRect(0, 0, W, H);
 
         // Header strip
         ctx.fillStyle = pal.header;
-        ctx.fillRect(0, 0, W, 175);
+        ctx.fillRect(0, 0, W, 170);
         ctx.fillStyle = pal.accent;
-        ctx.fillRect(0, 175, W, 10);
+        ctx.fillRect(0, 170, W, 10);
 
         let textStartX = 44;
         if (showLogo) {
-          ctx.fillStyle = '#ffffff';
-          ctx.beginPath();
-          ctx.roundRect(36, 26, 124, 124, 16);
-          ctx.fill();
-          ctx.drawImage(activeLogo, 44, 34, 108, 108);
+          drawVcLogoBadge(ctx, activeLogo, 98, 86, 122, logoShape, pal.accent);
           textStartX = 182;
         }
 
         ctx.fillStyle = pal.title;
         ctx.textAlign = 'left';
-        ctx.font = '800 38px Arial, sans-serif';
-        ctx.fillText(biz.toUpperCase(), textStartX, 82);
+        ctx.font = `800 37px ${fontFam}`;
+        ctx.fillText(biz.toUpperCase(), textStartX, 80);
 
         ctx.fillStyle = pal.sub;
-        ctx.font = '700 21px Arial, sans-serif';
-        ctx.fillText(tag, textStartX, 126);
+        ctx.font = `700 20px ${fontFam}`;
+        ctx.fillText(tag, textStartX, 124);
 
         // QR on right side
         let bodyMaxW = W - 88;
         if (showQr) {
-          const qrBox = 205;
+          const qrBox = 200;
           const qx = W - qrBox - 42;
-          const qy = 225;
+          const qy = 218;
           drawVcQrHelper(ctx, qrData, qx, qy, qrBox, pal.accent);
           bodyMaxW = qx - 65;
         }
 
         // Body details
-        let y = 245;
+        let y = 232;
         ctx.fillStyle = pal.text;
-        ctx.font = '800 26px Arial, sans-serif';
+        ctx.font = `800 25px ${fontFam}`;
         ctx.fillText(person, 44, y);
-        y += 42;
+        y += 40;
 
         ctx.fillStyle = pal.accent;
-        ctx.font = '800 28px Arial, sans-serif';
+        ctx.font = `800 27px ${fontFam}`;
         ctx.fillText('📞 ' + phone, 44, y);
-        y += 42;
+        y += 38;
+
+        if (socialLine) {
+          ctx.fillStyle = pal.header === '#f8fafc' ? pal.accent : (pal.bg === '#0f172a' || pal.bg === '#050814' || pal.bg === '#09090b' ? pal.sub : pal.header);
+          ctx.font = `700 18.5px ${fontFam}`;
+          y = drawWrappedLines(ctx, socialLine, 44, y, bodyMaxW, 25) + 6;
+        }
 
         ctx.fillStyle = pal.muted;
-        ctx.font = '600 20px Arial, sans-serif';
-        y = drawWrappedLines(ctx, services, 44, y, bodyMaxW, 28);
+        ctx.font = `600 19.5px ${fontFam}`;
+        y = drawWrappedLines(ctx, services, 44, y + 2, bodyMaxW, 26);
 
         // Footer Address Bar
         ctx.fillStyle = pal.footerBg;
-        ctx.fillRect(0, H - 72, W, 72);
+        ctx.fillRect(0, H - 68, W, 68);
         ctx.fillStyle = pal.text;
-        ctx.font = '700 20px Arial, sans-serif';
-        ctx.fillText('📍 ' + addr, 44, H - 28);
+        ctx.font = `700 19px ${fontFam}`;
+        ctx.fillText('📍 ' + addr, 44, H - 26);
+      }
+
+      // Optional Custom Outer Border Frame
+      if (outerBorder === 'thin') {
+        ctx.strokeStyle = useCustomCol ? cAccent : '#0b3b75';
+        ctx.lineWidth = 6;
+        ctx.strokeRect(10, 10, W - 20, H - 20);
+      } else if (outerBorder === 'double') {
+        ctx.strokeStyle = useCustomCol ? cHeader : '#0b3b75';
+        ctx.lineWidth = 6;
+        ctx.strokeRect(12, 12, W - 24, H - 24);
+        ctx.strokeStyle = useCustomCol ? cAccent : '#ea580c';
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(24, 24, W - 48, H - 48);
       }
 
       // Render 10-card (or selected count) A4 Print Sheet
@@ -9286,6 +9730,8 @@ Passport Photo &amp; Mobile Number</textarea></div>
       { id: 'pan-apply', label: '🪪 PAN Card Apply' },
       { id: 'aadhaar-service', label: '🆔 Aadhaar Seva' },
       { id: 'dbt-link', label: '🏦 DBT Bank Link' },
+      { id: 'farmer-id', label: '🌾 Farmer ID (AgriStack)' },
+      { id: 'user-account', label: '👤 User Account & Profile' },
       { id: 'form-checklist', label: '📋 Form Checklist & Slip' },
       { id: 'status-tracker', label: '📦 Token Tracker & WhatsApp' },
       { id: 'rate-combos', label: '🏷️ Rate Card & Combo Packs' },
@@ -10426,22 +10872,46 @@ Passport Photo &amp; Mobile Number</textarea></div>
       showToast('🚪 Logged out! You can log back in anytime with Customer ID & Mobile.');
     }
 
+    function isCustomerIdHiddenByUser(uRec) {
+      if (uRec && typeof uRec.hideCustomerId === 'boolean') return uRec.hideCustomerId;
+      return localStorage.getItem('dsr_hide_customer_id') === '1';
+    }
+
     function updateTopbarAccountBadge() {
       const btn = document.getElementById('topbar-account-btn');
+      const btnText = document.getElementById('topbar-account-btn-text');
+      const dpImg = document.getElementById('topbar-user-dp-img');
       const loginBtn = document.getElementById('topbar-login-btn');
       const logoutBtn = document.getElementById('topbar-logout-btn');
       if (!btn) return;
       const phone = (localStorage.getItem('dsr_active_user_phone') || '').trim();
       const name = (localStorage.getItem('dsr_active_user_name') || '').trim();
       const cid = (localStorage.getItem('dsr_active_user_cid') || '').trim() || (phone ? generateCustomerIdFromPhone(phone) : '');
+      const st = readPlanSystemState();
+      const uRec = getCurrentActiveUserRecord(st);
+      const hideCid = isCustomerIdHiddenByUser(uRec);
+      const dpData = (uRec && uRec.dpLogo) || localStorage.getItem('dsr_active_user_dp') || '';
+
+      if (dpImg) {
+        if (dpData) {
+          dpImg.src = dpData;
+          dpImg.style.display = 'inline-block';
+        } else {
+          dpImg.style.display = 'none';
+        }
+      }
+
       if (phone) {
-        btn.textContent = `👤 ${name || 'User'} • ${cid}`;
+        const label = hideCid ? `${dpData ? '' : '👤 '}${name || 'User'}` : `${dpData ? '' : '👤 '}${name || 'User'} • ${cid}`;
+        if (btnText) btnText.textContent = label;
+        else btn.textContent = label;
         btn.classList.remove('btn-primary');
         btn.classList.add('btn-success');
         if (loginBtn) loginBtn.style.display = 'none';
         if (logoutBtn) logoutBtn.style.display = 'inline-flex';
       } else {
-        btn.textContent = '👤 Create Account';
+        if (btnText) btnText.textContent = '👤 Create Account';
+        else btn.textContent = '👤 Create Account';
         btn.classList.remove('btn-success');
         btn.classList.add('btn-primary');
         if (loginBtn) loginBtn.style.display = 'inline-flex';
@@ -10457,7 +10927,214 @@ Passport Photo &amp; Mobile Number</textarea></div>
       if (subPhone && !subPhone.value && phone) subPhone.value = phone;
       if (cntName && !cntName.value && name) cntName.value = name;
       if (cntPhone && !cntPhone.value && phone) cntPhone.value = phone;
-      if (cntCid && !cntCid.value && cid) cntCid.value = cid;
+      if (cntCid && !cntCid.value && cid) cntCid.value = hideCid ? 'HIDDEN' : cid;
+    }
+
+    function openDedicatedUserAccountPage() {
+      if (typeof isToolLockedOnIndex === 'function' && isToolLockedOnIndex('user-account')) {
+        openLockedOptionModal('user-account');
+        return;
+      }
+      renderUserAccountPage();
+      switchTool('user-account');
+    }
+
+    function renderUserAccountPage() {
+      const phone = (localStorage.getItem('dsr_active_user_phone') || '').trim();
+      const name = (localStorage.getItem('dsr_active_user_name') || '').trim();
+      const cid = (localStorage.getItem('dsr_active_user_cid') || '').trim() || (phone ? generateCustomerIdFromPhone(phone) : '');
+      const st = readPlanSystemState();
+      const uRec = getCurrentActiveUserRecord(st);
+      const hideCid = isCustomerIdHiddenByUser(uRec);
+      const dpData = (uRec && uRec.dpLogo) || localStorage.getItem('dsr_active_user_dp') || 'dsr-logo.jpg';
+
+      const dpPrev = document.getElementById('up-dp-preview');
+      if (dpPrev) dpPrev.src = dpData || 'dsr-logo.jpg';
+
+      const dispName = document.getElementById('up-card-display-name');
+      const dispPhone = document.getElementById('up-card-display-phone');
+      const cidValEl = document.getElementById('up-cid-value');
+      const toggleCidBtn = document.getElementById('up-toggle-cid-btn');
+      const hideChk = document.getElementById('up-hide-cid-chk');
+
+      if (dispName) dispName.textContent = (uRec && uRec.name) || name || 'Guest User (Create Account Below)';
+      if (dispPhone) dispPhone.textContent = phone ? ('Mobile: ' + phone) : 'Mobile: Not Registered Yet';
+
+      if (cidValEl) {
+        if (!phone) cidValEl.textContent = 'Not Created';
+        else cidValEl.textContent = hideCid ? '•••••• (Hidden)' : (uRec && uRec.customerId ? uRec.customerId : cid);
+      }
+      if (toggleCidBtn) {
+        toggleCidBtn.textContent = hideCid ? '👁️ Show Customer ID' : '🙈 Hide Customer ID';
+      }
+      if (hideChk) hideChk.checked = hideCid;
+
+      const nameInp = document.getElementById('up-name-inp');
+      const phoneInp = document.getElementById('up-phone-inp');
+      const emailInp = document.getElementById('up-email-inp');
+      const cityInp = document.getElementById('up-city-inp');
+      const addrInp = document.getElementById('up-address-inp');
+
+      if (nameInp) nameInp.value = (uRec && uRec.name) || name || '';
+      if (phoneInp) phoneInp.value = (uRec && uRec.phone) || phone || '';
+      if (emailInp) emailInp.value = (uRec && uRec.email) || localStorage.getItem('dsr_active_user_email') || '';
+      if (cityInp) cityInp.value = (uRec && uRec.city) || localStorage.getItem('dsr_active_user_city') || '';
+      if (addrInp) addrInp.value = (uRec && uRec.address) || localStorage.getItem('dsr_active_user_address') || '';
+
+      const planBox = document.getElementById('up-plan-summary-card');
+      if (planBox) {
+        if (uRec) {
+          const pl = (st.plans || []).find(p => p.id === uRec.planId);
+          planBox.innerHTML =
+            `<div><strong>Active Plan:</strong> ${pl ? `${pl.name} (₹${pl.price})` : 'Free Account (No Paid Subscription)'}</div>` +
+            `<div><strong>Access Status:</strong> ${uRec.paymentReceived ? '<span style="color:#059669;font-weight:800;">🟢 Unlocked &amp; Active</span>' : '<span style="color:#ea580c;font-weight:800;">🟠 Standard / Pending Approval</span>'}</div>` +
+            (uRec.email ? `<div><strong>Email:</strong> ${uRec.email}</div>` : '') +
+            (uRec.city || uRec.address ? `<div><strong>Address:</strong> ${[uRec.city, uRec.address].filter(Boolean).join(' • ')}</div>` : '');
+        } else {
+          planBox.innerHTML = '<strong>Account Status:</strong> Apna Name aur Mobile Number bhar kar <strong>Save Profile</strong> dabayein — aapka account aur Customer ID turant ban jayega.';
+        }
+      }
+    }
+
+    function toggleHideCustomerId() {
+      const st = readPlanSystemState();
+      const uRec = getCurrentActiveUserRecord(st);
+      const nextVal = !isCustomerIdHiddenByUser(uRec);
+      localStorage.setItem('dsr_hide_customer_id', nextVal ? '1' : '0');
+      if (uRec) {
+        uRec.hideCustomerId = nextVal;
+        uRec.updatedAt = new Date().toLocaleString('en-IN');
+        writePlanSystemState(st);
+        persistUserRecordToCloud(uRec);
+        if (dsrRtdbRef) {
+          try { dsrRtdbRef.child('users').set(st.users).catch(() => {}); } catch (e) {}
+        }
+      }
+      renderUserAccountPage();
+      updateTopbarAccountBadge();
+      showToast(nextVal ? '🙈 Customer ID hidden for privacy' : '👁️ Customer ID visible');
+    }
+
+    function onHideCidCheckboxChange() {
+      const chk = document.getElementById('up-hide-cid-chk');
+      const wantHide = Boolean(chk && chk.checked);
+      localStorage.setItem('dsr_hide_customer_id', wantHide ? '1' : '0');
+      const st = readPlanSystemState();
+      const uRec = getCurrentActiveUserRecord(st);
+      if (uRec) {
+        uRec.hideCustomerId = wantHide;
+        writePlanSystemState(st);
+        persistUserRecordToCloud(uRec);
+        if (dsrRtdbRef) {
+          try { dsrRtdbRef.child('users').set(st.users).catch(() => {}); } catch (e) {}
+        }
+      }
+      renderUserAccountPage();
+      updateTopbarAccountBadge();
+    }
+
+    function handleUserDpUpload(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const im = new Image();
+        im.onload = () => {
+          // Compress DP to clean 220x220 square avatar so Firebase sync stays ultra-fast
+          const c = document.createElement('canvas');
+          c.width = 220;
+          c.height = 220;
+          const ctx = c.getContext('2d');
+          const scale = Math.max(220 / im.width, 220 / im.height);
+          const dw = im.width * scale;
+          const dh = im.height * scale;
+          ctx.drawImage(im, (220 - dw) / 2, (220 - dh) / 2, dw, dh);
+          const compressedDp = c.toDataURL('image/jpeg', 0.84);
+
+          localStorage.setItem('dsr_active_user_dp', compressedDp);
+          const st = readPlanSystemState();
+          const uRec = getCurrentActiveUserRecord(st);
+          if (uRec) {
+            uRec.dpLogo = compressedDp;
+            uRec.updatedAt = new Date().toLocaleString('en-IN');
+            writePlanSystemState(st);
+            persistUserRecordToCloud(uRec);
+            if (dsrRtdbRef) {
+              try { dsrRtdbRef.child('users').set(st.users).catch(() => {}); } catch (e) {}
+            }
+          }
+          renderUserAccountPage();
+          updateTopbarAccountBadge();
+          showToast('🖼️ Profile DP / Logo updated!');
+        };
+        im.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeUserDpLogo() {
+      localStorage.removeItem('dsr_active_user_dp');
+      const st = readPlanSystemState();
+      const uRec = getCurrentActiveUserRecord(st);
+      if (uRec) {
+        uRec.dpLogo = '';
+        uRec.updatedAt = new Date().toLocaleString('en-IN');
+        writePlanSystemState(st);
+        persistUserRecordToCloud(uRec);
+        if (dsrRtdbRef) {
+          try { dsrRtdbRef.child('users').set(st.users).catch(() => {}); } catch (e) {}
+        }
+      }
+      renderUserAccountPage();
+      updateTopbarAccountBadge();
+      showToast('🗑️ Profile DP removed');
+    }
+
+    function saveFullUserProfilePage() {
+      const name = (document.getElementById('up-name-inp').value || '').trim();
+      const phone = (document.getElementById('up-phone-inp').value || '').trim();
+      const email = (document.getElementById('up-email-inp').value || '').trim();
+      const city = (document.getElementById('up-city-inp').value || '').trim();
+      const address = (document.getElementById('up-address-inp').value || '').trim();
+      const hideCid = Boolean(document.getElementById('up-hide-cid-chk').checked);
+
+      if (!name || !phone) {
+        showToast('Please enter at least Name and Mobile Number.');
+        return;
+      }
+
+      const extraSummary = [email, city, address].filter(Boolean).join(' | ');
+      const rec = registerOrUpdateIndexUser(name, phone, extraSummary, null);
+      if (!rec) return;
+
+      localStorage.setItem('dsr_active_user_email', email);
+      localStorage.setItem('dsr_active_user_city', city);
+      localStorage.setItem('dsr_active_user_address', address);
+      localStorage.setItem('dsr_hide_customer_id', hideCid ? '1' : '0');
+
+      const st = readPlanSystemState();
+      const target = (st.users || []).find(u => String(u.phone).trim() === phone);
+      if (target) {
+        target.email = email;
+        target.city = city;
+        target.address = address;
+        target.extra = extraSummary;
+        target.hideCustomerId = hideCid;
+        const savedDp = localStorage.getItem('dsr_active_user_dp') || '';
+        if (savedDp) target.dpLogo = savedDp;
+        target.updatedAt = new Date().toLocaleString('en-IN');
+        writePlanSystemState(st);
+        persistUserRecordToCloud(target);
+        if (dsrRtdbRef) {
+          try { dsrRtdbRef.child('users').set(st.users).catch(() => {}); } catch (e) {}
+        }
+      }
+
+      renderUserAccountPage();
+      updateTopbarAccountBadge();
+      const fb = document.getElementById('up-save-feedback');
+      if (fb) fb.textContent = `✅ Profile saved & synced with Admin! (Customer ID: ${hideCid ? 'Hidden' : rec.customerId})`;
+      showToast('✅ User profile & optional details saved!');
     }
 
     function openUserAccountModal() {
@@ -11562,8 +12239,49 @@ Passport Photo &amp; Mobile Number</textarea></div>
     }
     async function downloadDbtSlipPdf() {
       renderDbtSlip();
+    if (typeof renderFarmerIdPreview === 'function') renderFarmerIdPreview();
+    if (typeof renderUserAccountPage === 'function') renderUserAccountPage();
       await canvasToA4Pdf(document.getElementById('db-canvas'), 'DSR-OGGY-DBT-Link-Slip.pdf');
       showToast('✅ DBT Link Slip PDF downloaded!');
+    }
+
+    function onFarmerPortalChange() {
+      const sel = document.getElementById('fm-portal-sel');
+      if (!sel) return;
+      const [url, label] = sel.value.split('|');
+      const btn = document.getElementById('fm-official-link-btn');
+      const badge = document.getElementById('fm-portal-badge');
+      if (btn) btn.href = url;
+      if (badge) badge.textContent = 'Official Portal: ' + url;
+      renderFarmerIdPreview();
+    }
+
+    function renderFarmerIdPreview() {
+      const sel = document.getElementById('fm-portal-sel');
+      const [url, portalLabel] = sel ? sel.value.split('|') : ['https://wbfr.agristack.gov.in/', 'West Bengal Farmer Registry'];
+      const srv = (document.getElementById('fm-service') && document.getElementById('fm-service').value) || 'New Farmer ID Registration (AgriStack)';
+      const name = ((document.getElementById('fm-name') && document.getElementById('fm-name').value) || '').trim() || '-';
+      const phone = ((document.getElementById('fm-phone') && document.getElementById('fm-phone').value) || '').trim() || '-';
+      const fid = ((document.getElementById('fm-fid') && document.getElementById('fm-fid').value) || '').trim() || 'New Enrollment';
+      const land = ((document.getElementById('fm-land') && document.getElementById('fm-land').value) || '').trim() || '-';
+      const reqs = ((document.getElementById('fm-reqs') && document.getElementById('fm-reqs').value) || '').trim();
+
+      drawServiceSlip('fm-canvas', 'FARMER ID (AGRISTACK REGISTRY) SLIP', [
+        'Portal: ' + portalLabel,
+        'Service: ' + srv,
+        'Farmer Name: ' + name,
+        'Aadhaar Mobile: ' + phone,
+        'Farmer ID / Ref: ' + fid,
+        'Village / Land: ' + land,
+        'Required Documents & Steps:',
+        ...reqs.split('\n').filter(Boolean)
+      ]);
+    }
+
+    async function downloadFarmerIdPdf() {
+      renderFarmerIdPreview();
+      await canvasToA4Pdf(document.getElementById('fm-canvas'), 'DSR-OGGY-Farmer-ID-AgriStack-Slip.pdf');
+      showToast('✅ Farmer ID (AgriStack) Slip & Requirements PDF downloaded!');
     }
 
     // Re-bind all sidebar navigation buttons reliably so every option is 100% clickable
@@ -11715,6 +12433,8 @@ Passport Photo &amp; Mobile Number</textarea></div>
     renderPanApplySlip();
     renderAadhaarSlip();
     renderDbtSlip();
+    if (typeof renderFarmerIdPreview === 'function') renderFarmerIdPreview();
+    if (typeof renderUserAccountPage === 'function') renderUserAccountPage();
 
     loadAgreementTemplate('rent');
     loadAffidavitTemplate('name');
