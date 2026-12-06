@@ -946,7 +946,7 @@ service cloud.firestore {
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
                 <input type="text" id="pop-img-url" placeholder="https://... (Optional image above title)" style="flex:1;" oninput="updateAdminPopupPreview()">
                 <label class="btn" style="padding:6px 10px; font-size:11.5px; cursor:pointer; margin:0;">📁 Upload<input type="file" accept="image/*" style="display:none;" onchange="handleAdminPopupImageUpload(this)"></label>
-                <button type="button" class="btn" style="padding:6px 9px; font-size:11.5px; color:#dc2626;" onclick="document.getElementById('pop-img-url').value=''; updateAdminPopupPreview();">✕</button>
+                <button type="button" class="btn" style="padding:6px 9px; font-size:11.5px; color:#dc2626;" onclick="document.getElementById('pop-img-url').value=''; markPopupStudioDirty(); updateAdminPopupPreview();">✕</button>
               </div>
             </div>
 
@@ -3766,6 +3766,27 @@ DSR DIGITAL SYSTEMS REVOLUTION`
     // ==========================================
     // CUSTOMISABLE INDEX POPUP STUDIO ENGINE
     // ==========================================
+    let isPopupStudioDirty = false;
+    let lastSyncedPopupStamp = null;
+
+    function markPopupStudioDirty() {
+      isPopupStudioDirty = true;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const studioBox = document.getElementById('admin-index-popup-studio');
+      if (studioBox) {
+        studioBox.addEventListener('input', markPopupStudioDirty);
+        studioBox.addEventListener('change', markPopupStudioDirty);
+      }
+    });
+    (function attachPopupDirtyListenersNow() {
+      const studioBox = document.getElementById('admin-index-popup-studio');
+      if (studioBox) {
+        studioBox.addEventListener('input', markPopupStudioDirty);
+        studioBox.addEventListener('change', markPopupStudioDirty);
+      }
+    })();
     function populateAdminPopupToolDropdown() {
       const sel = document.getElementById('pop-btn-tool');
       if (!sel || sel.options.length > 0) return;
@@ -3802,6 +3823,7 @@ DSR DIGITAL SYSTEMS REVOLUTION`
           const compressed = canvas.toDataURL('image/jpeg', 0.82);
           const urlInp = document.getElementById('pop-img-url');
           if (urlInp) urlInp.value = compressed;
+          markPopupStudioDirty();
           updateAdminPopupPreview();
           showAdminToast('🖼️ Popup banner image attached!');
         };
@@ -3896,7 +3918,7 @@ DSR DIGITAL SYSTEMS REVOLUTION`
       }
     }
 
-    function renderAdminIndexPopupStudio(st) {
+    function renderAdminIndexPopupStudio(st, forceHydrate) {
       populateAdminPopupToolDropdown();
       const cfg = st.indexPopupConfig || {};
       const statusBadge = document.getElementById('adm-popup-status-badge');
@@ -3911,6 +3933,18 @@ DSR DIGITAL SYSTEMS REVOLUTION`
           statusBadge.style.color = '#475569';
         }
       }
+      const incomingStamp = cfg.updatedAt ? String(cfg.updatedAt) : null;
+      // Do not overwrite fields while admin is editing unsaved changes in the popup studio
+      if (!forceHydrate && isPopupStudioDirty) {
+        togglePopupActionInputs();
+        updateAdminPopupPreview();
+        return;
+      }
+      if (!forceHydrate && lastSyncedPopupStamp !== null && lastSyncedPopupStamp === incomingStamp) {
+        return;
+      }
+      lastSyncedPopupStamp = incomingStamp;
+
       const setVal = (id, val) => {
         const el = document.getElementById(id);
         if (el && document.activeElement !== el) el.value = val;
@@ -3920,17 +3954,17 @@ DSR DIGITAL SYSTEMS REVOLUTION`
       setVal('pop-width', cfg.maxWidth ?? 460);
       setVal('pop-badge', cfg.badgeText !== undefined ? cfg.badgeText : '📢 IMPORTANT UPDATE');
       setVal('pop-icon', cfg.iconText !== undefined ? cfg.iconText : '🚀');
-      setVal('pop-title', cfg.title || 'Welcome to DSR OGGY Cyber Cafe Suite!');
+      setVal('pop-title', cfg.title !== undefined ? cfg.title : 'Welcome to DSR OGGY Cyber Cafe Suite!');
       setVal('pop-message', cfg.message !== undefined ? cfg.message : 'Naye CSC & Digital Seva tools live ho gaye hain! Neeche diye gaye button par click karke abhi check karein.');
       setVal('pop-img-url', cfg.imageUrl || '');
       setVal('pop-show-btn', cfg.showButton === false ? 'no' : 'yes');
-      setVal('pop-btn-text', cfg.btnText || 'Explore Services →');
+      setVal('pop-btn-text', cfg.btnText !== undefined ? cfg.btnText : 'Explore Services →');
       setVal('pop-btn-action', cfg.btnAction || 'url');
-      setVal('pop-btn-url', cfg.btnUrl || 'https://wa.me/919876543210');
+      setVal('pop-btn-url', cfg.btnUrl !== undefined ? cfg.btnUrl : 'https://wa.me/919876543210');
       if (cfg.btnTool) setVal('pop-btn-tool', cfg.btnTool);
       setVal('pop-new-tab', cfg.openNewTab === false ? 'no' : 'yes');
       setVal('pop-sec-close', cfg.showSecondaryClose === false ? 'no' : 'yes');
-      setVal('pop-sec-close-text', cfg.secondaryCloseText || 'Close');
+      setVal('pop-sec-close-text', cfg.secondaryCloseText !== undefined ? cfg.secondaryCloseText : 'Close');
       setVal('pop-bg-col', cfg.bgColor || '#0f172a');
       setVal('pop-text-col', cfg.textColor || '#ffffff');
       setVal('pop-border-col', cfg.borderColor || '#ea580c');
@@ -3946,6 +3980,8 @@ DSR DIGITAL SYSTEMS REVOLUTION`
     function saveAdminIndexPopupConfig(forceEnabled) {
       const st = getState();
       const cfg = collectAdminPopupConfig(forceEnabled);
+      isPopupStudioDirty = false;
+      lastSyncedPopupStamp = String(cfg.updatedAt);
       st.indexPopupConfig = cfg;
       if (typeof forceEnabled === 'boolean') {
         const sel = document.getElementById('pop-enabled');
