@@ -9,6 +9,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics-compat.js"></script>
+  <script src="env-loader.js"></script>
   <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
   <style>
@@ -889,6 +890,206 @@ service cloud.firestore {
         </div>
       </div>
 
+      <!-- CUSTOMISABLE INDEX POPUP STUDIO (MESSAGE + BUTTON + CLOSE + LIVE PREVIEW) -->
+      <div class="card" id="admin-index-popup-studio" style="border-left: 4px solid #ea580c;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <div>
+            <h3 style="margin:0; color:#0b3b75;">🔔 Index Welcome / Promo Popup Studio (Fully Customisable + Real-Time Sync)</h3>
+            <p style="margin:3px 0 0; font-size:12px; color:var(--text-secondary);">Index page par popup message, action button (URL ya Portal Tool), close options, colors, size aur animation control karein.</p>
+          </div>
+          <span id="adm-popup-status-badge" style="font-size:11.5px; font-weight:800; padding:4px 12px; border-radius:999px; background:#f1f5f9; color:#475569;">⚪ POPUP OFF</span>
+        </div>
+
+        <div class="grid-2" style="gap:14px; align-items:start;">
+          <!-- Left Controls -->
+          <div style="border:1px solid var(--border); background:var(--bg-surface-2); border-radius:12px; padding:12px;">
+            <div class="form-row" style="margin-bottom:8px;">
+              <div class="field">
+                <label>Popup Status (Show on Index)</label>
+                <select id="pop-enabled" onchange="updateAdminPopupPreview()">
+                  <option value="yes">🟢 ON — Show Popup on Index</option>
+                  <option value="no" selected>🔴 OFF — Hide Popup</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Popup Delay (Seconds)</label>
+                <input type="number" id="pop-delay" value="0.5" min="0" max="60" step="0.5" oninput="updateAdminPopupPreview()">
+              </div>
+              <div class="field">
+                <label>Popup Max Width (px)</label>
+                <input type="number" id="pop-width" value="460" min="300" max="760" step="10" oninput="updateAdminPopupPreview()">
+              </div>
+            </div>
+
+            <div class="form-row" style="margin-bottom:8px;">
+              <div class="field">
+                <label>Top Badge Text (Optional)</label>
+                <input type="text" id="pop-badge" value="📢 IMPORTANT UPDATE" placeholder="e.g. MEGA OFFER / NEW NOTICE" oninput="updateAdminPopupPreview()">
+              </div>
+              <div class="field">
+                <label>Center Icon / Emoji (Optional)</label>
+                <input type="text" id="pop-icon" value="🚀" placeholder="e.g. 🎉 / 🔔 / 🛡️" oninput="updateAdminPopupPreview()">
+              </div>
+            </div>
+
+            <div class="field" style="margin-bottom:8px;">
+              <label>Popup Heading / Title</label>
+              <input type="text" id="pop-title" value="Welcome to DSR OGGY Cyber Cafe Suite!" placeholder="Enter popup heading..." oninput="updateAdminPopupPreview()">
+            </div>
+
+            <div class="field" style="margin-bottom:8px;">
+              <label>Popup Message Body</label>
+              <textarea id="pop-message" rows="3" placeholder="Enter your popup message here..." oninput="updateAdminPopupPreview()">Naye CSC &amp; Digital Seva tools live ho gaye hain! Neeche diye gaye button par click karke abhi check karein ya close button se popup band karein.</textarea>
+            </div>
+
+            <div class="field" style="margin-bottom:10px;">
+              <label>Optional Banner Image URL / Upload Image</label>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <input type="text" id="pop-img-url" placeholder="https://... (Optional image above title)" style="flex:1;" oninput="updateAdminPopupPreview()">
+                <label class="btn" style="padding:6px 10px; font-size:11.5px; cursor:pointer; margin:0;">📁 Upload<input type="file" accept="image/*" style="display:none;" onchange="handleAdminPopupImageUpload(this)"></label>
+                <button type="button" class="btn" style="padding:6px 9px; font-size:11.5px; color:#dc2626;" onclick="document.getElementById('pop-img-url').value=''; updateAdminPopupPreview();">✕</button>
+              </div>
+            </div>
+
+            <div style="border-top:1px solid var(--border); padding-top:8px; margin-top:8px;">
+              <div style="font-size:12px; font-weight:800; color:#0b3b75; margin-bottom:6px;">🔘 Action Button Settings</div>
+              <div class="form-row" style="margin-bottom:8px;">
+                <div class="field">
+                  <label>Show Action Button</label>
+                  <select id="pop-show-btn" onchange="updateAdminPopupPreview()">
+                    <option value="yes" selected>✅ Yes — Show Button</option>
+                    <option value="no">❌ No — Hide Button</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Button Text</label>
+                  <input type="text" id="pop-btn-text" value="Explore Services →" placeholder="e.g. Open Tool / Join Now" oninput="updateAdminPopupPreview()">
+                </div>
+              </div>
+
+              <div class="form-row" style="margin-bottom:8px;">
+                <div class="field">
+                  <label>Button Action Type</label>
+                  <select id="pop-btn-action" onchange="togglePopupActionInputs(); updateAdminPopupPreview();">
+                    <option value="url" selected>🌐 Open Custom Link / URL</option>
+                    <option value="tool">🛠️ Open Portal Tool Directly</option>
+                  </select>
+                </div>
+                <div class="field" id="pop-url-wrap">
+                  <label>Button Redirect URL</label>
+                  <input type="text" id="pop-btn-url" value="https://wa.me/919876543210" placeholder="https://..." oninput="updateAdminPopupPreview()">
+                </div>
+                <div class="field" id="pop-tool-wrap" style="display:none;">
+                  <label>Select Portal Tool</label>
+                  <select id="pop-btn-tool" onchange="updateAdminPopupPreview()"></select>
+                </div>
+              </div>
+
+              <div class="form-row" style="margin-bottom:8px;">
+                <div class="field">
+                  <label>Open URL in New Tab</label>
+                  <select id="pop-new-tab">
+                    <option value="yes" selected>Yes (_blank)</option>
+                    <option value="no">No (Same Tab)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Show Extra "Close" Button</label>
+                  <select id="pop-sec-close" onchange="updateAdminPopupPreview()">
+                    <option value="yes" selected>Yes (Beside Action Button)</option>
+                    <option value="no">No (Only Top × Icon)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Secondary Close Label</label>
+                  <input type="text" id="pop-sec-close-text" value="Close" oninput="updateAdminPopupPreview()">
+                </div>
+              </div>
+            </div>
+
+            <div style="border-top:1px solid var(--border); padding-top:8px; margin-top:8px;">
+              <div style="font-size:12px; font-weight:800; color:#0b3b75; margin-bottom:6px;">🎨 Colors, Close Behavior &amp; Display Frequency</div>
+              <div class="form-row" style="margin-bottom:8px;">
+                <div class="field">
+                  <label>Card Background</label>
+                  <input type="color" id="pop-bg-col" value="#0f172a" oninput="updateAdminPopupPreview()">
+                </div>
+                <div class="field">
+                  <label>Text Color</label>
+                  <input type="color" id="pop-text-col" value="#ffffff" oninput="updateAdminPopupPreview()">
+                </div>
+                <div class="field">
+                  <label>Border Color</label>
+                  <input type="color" id="pop-border-col" value="#ea580c" oninput="updateAdminPopupPreview()">
+                </div>
+                <div class="field">
+                  <label>Button Color</label>
+                  <input type="color" id="pop-btn-bg" value="#ea580c" oninput="updateAdminPopupPreview()">
+                </div>
+                <div class="field">
+                  <label>Button Text</label>
+                  <input type="color" id="pop-btn-col" value="#ffffff" oninput="updateAdminPopupPreview()">
+                </div>
+              </div>
+
+              <div class="form-row" style="margin-bottom:0;">
+                <div class="field">
+                  <label>Close on Outside Click</label>
+                  <select id="pop-outside-close">
+                    <option value="yes" selected>Yes (Click Backdrop)</option>
+                    <option value="no">No (Only Close Button)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Display Frequency</label>
+                  <select id="pop-frequency">
+                    <option value="always" selected>Every Page Visit / Reload</option>
+                    <option value="session">Once Per Browser Session</option>
+                    <option value="daily">Once Per Day (24 Hours)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Border Radius (px)</label>
+                  <input type="number" id="pop-radius" value="20" min="0" max="40" oninput="updateAdminPopupPreview()">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Live Preview & Actions -->
+          <div style="border:1px solid var(--border); background:var(--bg-surface-2); border-radius:12px; padding:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <strong style="font-size:12.5px; color:#0b3b75;">👁️ Live Popup Preview</strong>
+              <span style="font-size:11px; color:var(--text-secondary);">Real-time WYSIWYG</span>
+            </div>
+
+            <div style="background:repeating-linear-gradient(45deg, rgba(15,23,42,0.06), rgba(15,23,42,0.06) 10px, rgba(15,23,42,0.12) 10px, rgba(15,23,42,0.12) 20px); border:1px dashed var(--border-strong); border-radius:12px; padding:20px 12px; display:flex; align-items:center; justify-content:center; min-height:310px;">
+              <div id="adm-pop-prev-card" style="position:relative; width:100%; max-width:390px; background:#0f172a; color:#ffffff; border:2.5px solid #ea580c; border-radius:20px; padding:24px 20px 20px; text-align:center; box-shadow:0 18px 40px rgba(0,0,0,0.45);">
+                <span style="position:absolute; top:10px; right:10px; width:28px; height:28px; border-radius:50%; background:rgba(148,163,184,0.22); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:16px;">&times;</span>
+                <img id="adm-pop-prev-img" src="" alt="" style="display:none; width:100%; max-height:130px; object-fit:cover; border-radius:12px; margin-bottom:10px;">
+                <div id="adm-pop-prev-badge" style="display:inline-block; padding:3px 11px; border-radius:999px; font-size:10.5px; font-weight:800; background:rgba(255,255,255,0.12); margin-bottom:8px;">📢 IMPORTANT UPDATE</div>
+                <div id="adm-pop-prev-icon" style="font-size:34px; line-height:1.1; margin-bottom:6px;">🚀</div>
+                <div id="adm-pop-prev-title" style="font-size:18px; font-weight:900; margin-bottom:8px; line-height:1.25;">Welcome to DSR OGGY Cyber Cafe Suite!</div>
+                <div id="adm-pop-prev-msg" style="font-size:13px; line-height:1.55; opacity:0.92; margin-bottom:16px; white-space:pre-line;">Naye CSC &amp; Digital Seva tools live ho gaye hain!</div>
+                <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+                  <span id="adm-pop-prev-btn" style="display:inline-block; padding:9px 18px; border-radius:10px; background:#ea580c; color:#ffffff; font-weight:800; font-size:12.5px;">Explore Services →</span>
+                  <span id="adm-pop-prev-close" style="display:inline-block; padding:9px 14px; border-radius:10px; border:1px solid currentColor; opacity:0.78; font-weight:700; font-size:12px;">Close</span>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+              <button type="button" class="btn btn-success" style="flex:1;" onclick="saveAdminIndexPopupConfig(true)">🟢 Save &amp; Enable Live on Index</button>
+              <button type="button" class="btn btn-primary" style="flex:1;" onclick="saveAdminIndexPopupConfig()">💾 Save Settings</button>
+              <button type="button" class="btn" style="color:#dc2626;" onclick="saveAdminIndexPopupConfig(false)">🔴 Turn OFF Popup</button>
+            </div>
+            <div style="margin-top:8px; font-size:11.5px; color:var(--text-secondary);">
+              💡 <strong>Note:</strong> Save karte hi <code>localStorage</code> aur <strong>Firebase Realtime DB + Firestore</strong> dono par sync ho jayega, jisse har user ko index.html par turant popup dikhega.
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- Users & Assigned Plans Manager -->
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
@@ -1177,16 +1378,7 @@ service cloud.firestore {
       el.style.color = isConnected ? '#059669' : '#ea580c';
     }
 
-    const CYBERDSR_FIREBASE_CONFIG = {
-      apiKey: "AIzaSyD70gfG9IpS2ul45OlpMTPlA_ds6iCAOBc",
-      authDomain: "cyberdsr-c47a1.firebaseapp.com",
-      databaseURL: "https://cyberdsr-c47a1-default-rtdb.asia-southeast1.firebasedatabase.app",
-      projectId: "cyberdsr-c47a1",
-      storageBucket: "cyberdsr-c47a1.firebasestorage.app",
-      messagingSenderId: "948460433282",
-      appId: "1:948460433282:web:2a0fa8627e80dcccd2a99b",
-      measurementId: "G-NXYN7V0RKJ"
-    };
+    const CYBERDSR_FIREBASE_CONFIG = null; // Loaded dynamically from .env via loadDsrEnvConfig()
 
     function attachFirebaseRealtime(cfg) {
       if (!cfg) cfg = CYBERDSR_FIREBASE_CONFIG;
@@ -1675,9 +1867,15 @@ service cloud.firestore {
         document.getElementById('admin-login-box').style.display = 'none';
         document.getElementById('admin-dashboard').style.display = 'block';
         document.getElementById('admin-topbar-actions').style.display = 'flex';
-        const savedCfgStr = localStorage.getItem(FIREBASE_CFG_KEY) || JSON.stringify(CYBERDSR_FIREBASE_CONFIG, null, 2);
-        document.getElementById('fb-config-inp').value = savedCfgStr;
-        attachFirebaseRealtime(parseFirebaseConfig(savedCfgStr) || CYBERDSR_FIREBASE_CONFIG);
+        (async () => {
+          let cfg = (typeof window.loadDsrEnvConfig === 'function' ? await window.loadDsrEnvConfig() : null) || parseFirebaseConfig(localStorage.getItem(FIREBASE_CFG_KEY)) || CYBERDSR_FIREBASE_CONFIG;
+          if (cfg) {
+            const cfgStr = JSON.stringify(cfg, null, 2);
+            localStorage.setItem(FIREBASE_CFG_KEY, JSON.stringify(cfg));
+            document.getElementById('fb-config-inp').value = cfgStr;
+            attachFirebaseRealtime(cfg);
+          }
+        })();
         renderAllAdmin();
         showAdminToast('🔓 Admin dashboard unlocked');
       } else {
@@ -2524,6 +2722,7 @@ service cloud.firestore {
       renderAdminUiStudioState(st);
       renderAdminNewBadgeSelector(st);
       renderAdminDynamicQrsTable(st);
+      renderAdminIndexPopupStudio(st);
 
       const plansGrid = document.getElementById('admin-plans-list-grid');
       if (plansGrid) {
@@ -3332,11 +3531,21 @@ DSR DIGITAL SYSTEMS REVOLUTION`
       }
     }
 
-    (function autoInitAdminFirebase() {
-      const saved = parseFirebaseConfig(localStorage.getItem(FIREBASE_CFG_KEY));
-      const cfg = (saved && saved.databaseURL) ? saved : CYBERDSR_FIREBASE_CONFIG;
-      localStorage.setItem(FIREBASE_CFG_KEY, JSON.stringify(cfg));
-      attachFirebaseRealtime(cfg);
+    (async function autoInitAdminFirebase() {
+      let cfg = null;
+      if (typeof window.loadDsrEnvConfig === 'function') {
+        cfg = await window.loadDsrEnvConfig();
+      }
+      if (!cfg) {
+        const saved = parseFirebaseConfig(localStorage.getItem(FIREBASE_CFG_KEY));
+        cfg = (saved && saved.databaseURL) ? saved : CYBERDSR_FIREBASE_CONFIG;
+      }
+      if (cfg && cfg.databaseURL) {
+        localStorage.setItem(FIREBASE_CFG_KEY, JSON.stringify(cfg));
+        const inp = document.getElementById('fb-config-inp');
+        if (inp) inp.value = JSON.stringify(cfg, null, 2);
+        attachFirebaseRealtime(cfg);
+      }
     })();
   
     const INDEX_UI_PRESETS = {
@@ -3559,6 +3768,211 @@ DSR DIGITAL SYSTEMS REVOLUTION`
       setVal('ui-show-desc', ui.showDesc === false ? 'no' : 'yes');
       setVal('ui-show-chip', ui.showChip === false ? 'no' : 'yes');
       setVal('ui-custom-css', ui.customCss || '');
+    }
+
+
+    // ==========================================
+    // CUSTOMISABLE INDEX POPUP STUDIO ENGINE
+    // ==========================================
+    function populateAdminPopupToolDropdown() {
+      const sel = document.getElementById('pop-btn-tool');
+      if (!sel || sel.options.length > 0) return;
+      ALL_TOOLS.forEach(t => {
+        const opt = document.createElement('option');
+        opt.value = t.id;
+        opt.textContent = t.label;
+        sel.appendChild(opt);
+      });
+    }
+
+    function togglePopupActionInputs() {
+      const act = document.getElementById('pop-btn-action') ? document.getElementById('pop-btn-action').value : 'url';
+      const urlWrap = document.getElementById('pop-url-wrap');
+      const toolWrap = document.getElementById('pop-tool-wrap');
+      if (urlWrap) urlWrap.style.display = act === 'url' ? '' : 'none';
+      if (toolWrap) toolWrap.style.display = act === 'tool' ? '' : 'none';
+    }
+
+    function handleAdminPopupImageUpload(inputEl) {
+      const f = inputEl && inputEl.files && inputEl.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        const im = new Image();
+        im.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxW = 720;
+          const scale = im.width > maxW ? (maxW / im.width) : 1;
+          canvas.width = Math.round(im.width * scale);
+          canvas.height = Math.round(im.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(im, 0, 0, canvas.width, canvas.height);
+          const compressed = canvas.toDataURL('image/jpeg', 0.82);
+          const urlInp = document.getElementById('pop-img-url');
+          if (urlInp) urlInp.value = compressed;
+          updateAdminPopupPreview();
+          showAdminToast('🖼️ Popup banner image attached!');
+        };
+        im.src = r.result;
+      };
+      r.readAsDataURL(f);
+    }
+
+    function collectAdminPopupConfig(forceEnabled) {
+      const enabledVal = typeof forceEnabled === 'boolean'
+        ? forceEnabled
+        : (document.getElementById('pop-enabled') && document.getElementById('pop-enabled').value === 'yes');
+      return {
+        enabled: enabledVal,
+        delaySeconds: Math.max(0, parseFloat(document.getElementById('pop-delay')?.value || '0.5') || 0),
+        maxWidth: Math.max(280, parseInt(document.getElementById('pop-width')?.value || '460', 10) || 460),
+        badgeText: (document.getElementById('pop-badge')?.value || '').trim(),
+        iconText: (document.getElementById('pop-icon')?.value || '').trim(),
+        title: (document.getElementById('pop-title')?.value || '').trim() || 'Welcome to DSR OGGY Portal!',
+        message: (document.getElementById('pop-message')?.value || ''),
+        imageUrl: (document.getElementById('pop-img-url')?.value || '').trim(),
+        showButton: (document.getElementById('pop-show-btn')?.value || 'yes') === 'yes',
+        btnText: (document.getElementById('pop-btn-text')?.value || '').trim() || 'Open Now →',
+        btnAction: document.getElementById('pop-btn-action')?.value || 'url',
+        btnUrl: (document.getElementById('pop-btn-url')?.value || '').trim() || '#',
+        btnTool: document.getElementById('pop-btn-tool')?.value || 'cyber-help',
+        openNewTab: (document.getElementById('pop-new-tab')?.value || 'yes') === 'yes',
+        showSecondaryClose: (document.getElementById('pop-sec-close')?.value || 'yes') === 'yes',
+        secondaryCloseText: (document.getElementById('pop-sec-close-text')?.value || '').trim() || 'Close',
+        bgColor: document.getElementById('pop-bg-col')?.value || '#0f172a',
+        textColor: document.getElementById('pop-text-col')?.value || '#ffffff',
+        borderColor: document.getElementById('pop-border-col')?.value || '#ea580c',
+        btnBgColor: document.getElementById('pop-btn-bg')?.value || '#ea580c',
+        btnTextColor: document.getElementById('pop-btn-col')?.value || '#ffffff',
+        closeOnOutsideClick: (document.getElementById('pop-outside-close')?.value || 'yes') === 'yes',
+        frequency: document.getElementById('pop-frequency')?.value || 'always',
+        borderRadius: Math.max(0, parseInt(document.getElementById('pop-radius')?.value || '20', 10) || 20),
+        updatedAt: Date.now()
+      };
+    }
+
+    function updateAdminPopupPreview() {
+      const cfg = collectAdminPopupConfig();
+      const card = document.getElementById('adm-pop-prev-card');
+      if (!card) return;
+      card.style.background = cfg.bgColor;
+      card.style.color = cfg.textColor;
+      card.style.borderColor = cfg.borderColor;
+      card.style.borderRadius = cfg.borderRadius + 'px';
+
+      const imgEl = document.getElementById('adm-pop-prev-img');
+      if (imgEl) {
+        if (cfg.imageUrl) {
+          imgEl.src = cfg.imageUrl;
+          imgEl.style.display = 'block';
+        } else {
+          imgEl.style.display = 'none';
+        }
+      }
+
+      const badgeEl = document.getElementById('adm-pop-prev-badge');
+      if (badgeEl) {
+        badgeEl.style.display = cfg.badgeText ? 'inline-block' : 'none';
+        badgeEl.textContent = cfg.badgeText;
+        badgeEl.style.color = cfg.btnBgColor;
+      }
+
+      const iconEl = document.getElementById('adm-pop-prev-icon');
+      if (iconEl) {
+        iconEl.style.display = cfg.iconText ? 'block' : 'none';
+        iconEl.textContent = cfg.iconText;
+      }
+
+      const titleEl = document.getElementById('adm-pop-prev-title');
+      if (titleEl) titleEl.textContent = cfg.title;
+
+      const msgEl = document.getElementById('adm-pop-prev-msg');
+      if (msgEl) msgEl.textContent = cfg.message;
+
+      const btnEl = document.getElementById('adm-pop-prev-btn');
+      if (btnEl) {
+        btnEl.style.display = cfg.showButton ? 'inline-block' : 'none';
+        btnEl.textContent = cfg.btnText;
+        btnEl.style.background = cfg.btnBgColor;
+        btnEl.style.color = cfg.btnTextColor;
+      }
+
+      const closeEl = document.getElementById('adm-pop-prev-close');
+      if (closeEl) {
+        closeEl.style.display = cfg.showSecondaryClose ? 'inline-block' : 'none';
+        closeEl.textContent = cfg.secondaryCloseText;
+      }
+    }
+
+    function renderAdminIndexPopupStudio(st) {
+      populateAdminPopupToolDropdown();
+      const cfg = st.indexPopupConfig || {};
+      const statusBadge = document.getElementById('adm-popup-status-badge');
+      if (statusBadge) {
+        if (cfg.enabled) {
+          statusBadge.textContent = '🟢 LIVE ON INDEX';
+          statusBadge.style.background = '#dcfce7';
+          statusBadge.style.color = '#059669';
+        } else {
+          statusBadge.textContent = '⚪ POPUP OFF';
+          statusBadge.style.background = '#f1f5f9';
+          statusBadge.style.color = '#475569';
+        }
+      }
+      const setVal = (id, val) => {
+        const el = document.getElementById(id);
+        if (el && document.activeElement !== el) el.value = val;
+      };
+      setVal('pop-enabled', cfg.enabled ? 'yes' : 'no');
+      setVal('pop-delay', cfg.delaySeconds ?? 0.5);
+      setVal('pop-width', cfg.maxWidth ?? 460);
+      setVal('pop-badge', cfg.badgeText !== undefined ? cfg.badgeText : '📢 IMPORTANT UPDATE');
+      setVal('pop-icon', cfg.iconText !== undefined ? cfg.iconText : '🚀');
+      setVal('pop-title', cfg.title || 'Welcome to DSR OGGY Cyber Cafe Suite!');
+      setVal('pop-message', cfg.message !== undefined ? cfg.message : 'Naye CSC & Digital Seva tools live ho gaye hain! Neeche diye gaye button par click karke abhi check karein.');
+      setVal('pop-img-url', cfg.imageUrl || '');
+      setVal('pop-show-btn', cfg.showButton === false ? 'no' : 'yes');
+      setVal('pop-btn-text', cfg.btnText || 'Explore Services →');
+      setVal('pop-btn-action', cfg.btnAction || 'url');
+      setVal('pop-btn-url', cfg.btnUrl || 'https://wa.me/919876543210');
+      if (cfg.btnTool) setVal('pop-btn-tool', cfg.btnTool);
+      setVal('pop-new-tab', cfg.openNewTab === false ? 'no' : 'yes');
+      setVal('pop-sec-close', cfg.showSecondaryClose === false ? 'no' : 'yes');
+      setVal('pop-sec-close-text', cfg.secondaryCloseText || 'Close');
+      setVal('pop-bg-col', cfg.bgColor || '#0f172a');
+      setVal('pop-text-col', cfg.textColor || '#ffffff');
+      setVal('pop-border-col', cfg.borderColor || '#ea580c');
+      setVal('pop-btn-bg', cfg.btnBgColor || '#ea580c');
+      setVal('pop-btn-col', cfg.btnTextColor || '#ffffff');
+      setVal('pop-outside-close', cfg.closeOnOutsideClick === false ? 'no' : 'yes');
+      setVal('pop-frequency', cfg.frequency || 'always');
+      setVal('pop-radius', cfg.borderRadius ?? 20);
+      togglePopupActionInputs();
+      updateAdminPopupPreview();
+    }
+
+    function saveAdminIndexPopupConfig(forceEnabled) {
+      const st = getState();
+      const cfg = collectAdminPopupConfig(forceEnabled);
+      st.indexPopupConfig = cfg;
+      if (typeof forceEnabled === 'boolean') {
+        const sel = document.getElementById('pop-enabled');
+        if (sel) sel.value = forceEnabled ? 'yes' : 'no';
+      }
+      logAdminAudit('Updated Index Popup Studio (' + (cfg.enabled ? 'ENABLED' : 'DISABLED') + ': ' + cfg.title + ')');
+      setState(st);
+      if (rtdbRef) {
+        rtdbRef.child('indexPopupConfig').set(cfg).catch(() => {});
+      }
+      try {
+        if (typeof window.firebase !== 'undefined') {
+          const admApp = firebase.apps.find(a => a.name === 'dsr_admin_app');
+          if (admApp && typeof admApp.firestore === 'function') {
+            admApp.firestore().collection('dsr_csc_suite').doc('planSystem').set({ indexPopupConfig: cfg }, { merge: true }).catch(() => {});
+          }
+        }
+      } catch (e) {}
+      showAdminToast(cfg.enabled ? '🔔 Popup LIVE on Index & synced to Firebase!' : '⚪ Popup saved (Currently OFF).');
     }
 
   </script>

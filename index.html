@@ -13,6 +13,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics-compat.js"></script>
+  <script src="env-loader.js"></script>
   <!-- PDF.js, PDF-Lib & Real Scannable QR Code Engine -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
@@ -11469,91 +11470,78 @@ Passport Photo &amp; Mobile Number</textarea></div>
       } catch (e) {}
     })();
 
-    const CYBERDSR_FIREBASE_CONFIG = {
-      apiKey: "AIzaSyD70gfG9IpS2ul45OlpMTPlA_ds6iCAOBc",
-      authDomain: "cyberdsr-c47a1.firebaseapp.com",
-      databaseURL: "https://cyberdsr-c47a1-default-rtdb.asia-southeast1.firebasedatabase.app",
-      projectId: "cyberdsr-c47a1",
-      storageBucket: "cyberdsr-c47a1.firebasestorage.app",
-      messagingSenderId: "948460433282",
-      appId: "1:948460433282:web:2a0fa8627e80dcccd2a99b",
-      measurementId: "G-NXYN7V0RKJ"
-    };
+    const CYBERDSR_FIREBASE_CONFIG = null; // Loaded securely from .env via loadDsrEnvConfig()
+    let dsrIndexInitPromise = null;
 
-    function initFirebaseRealtimeIndex() {
-      if (dsrRtdbInitialized) return;
-      if (typeof window.firebase === 'undefined') return;
-      let cfg = null;
-      try {
-        cfg = parseFirebaseConfigFromInput(localStorage.getItem(FIREBASE_CFG_KEY));
-      } catch (e) {}
-      if (!cfg || !cfg.databaseURL) cfg = CYBERDSR_FIREBASE_CONFIG;
-      try { localStorage.setItem(FIREBASE_CFG_KEY, JSON.stringify(cfg)); } catch (e) {}
-      if (!cfg || !cfg.apiKey || !cfg.projectId) return;
+    function getFirebaseDbBaseUrl() {
+      const cfg = window.__DSR_ENV_CONFIG__ || parseFirebaseConfigFromInput(localStorage.getItem(FIREBASE_CFG_KEY));
+      return (cfg && cfg.databaseURL ? cfg.databaseURL : '').replace(/\/+$/, '');
+    }
 
-      try {
-        const appName = 'dsr_index_app';
-        const existingApp = firebase.apps.find(a => a.name === appName);
-        const app = existingApp || firebase.initializeApp(cfg, appName);
-        dsrRtdbInitialized = true;
-
-        try {
-          if (typeof app.analytics === 'function') app.analytics();
-        } catch (anErr) {}
-
-        try {
-          if (typeof app.firestore === 'function') {
-            const fsDb = app.firestore();
-            const fsDocRef = fsDb.collection('dsr_csc_suite').doc('planSystem');
-            fsDocRef.onSnapshot((docSnap) => {
-              if (docSnap && docSnap.exists) {
-                const fsData = docSnap.data();
-                if (fsData && typeof fsData === 'object') {
-                  const merged = Object.assign({}, DEFAULT_PLAN_SYSTEM, fsData);
-                  if (merged.plans && !Array.isArray(merged.plans)) merged.plans = Object.values(merged.plans);
-                  if (merged.users && !Array.isArray(merged.users)) merged.users = Object.values(merged.users);
-                  if (merged.paymentRequests && !Array.isArray(merged.paymentRequests)) merged.paymentRequests = Object.values(merged.paymentRequests);
-          if (merged.noticesHistory && !Array.isArray(merged.noticesHistory)) merged.noticesHistory = Object.values(merged.noticesHistory);
-          if (merged.userNotifications && !Array.isArray(merged.userNotifications)) merged.userNotifications = Object.values(merged.userNotifications);
-                  if (!merged.lockedTools || typeof merged.lockedTools !== 'object') merged.lockedTools = {};
-                  const localStamp = Number(localStorage.getItem('dsr_csc_lock_stamp_v1') || 0);
-                  const remoteStamp = Number(merged.lockedToolsUpdatedAt || 0);
-                  if (localStamp > 0 && (!remoteStamp || remoteStamp < localStamp)) {
-                    const prevLocal = readPlanSystemState();
-                    merged.lockedTools = prevLocal.lockedTools || {};
-                  }
-                  localStorage.setItem(PLAN_STORAGE_KEY, JSON.stringify(merged));
-                  refreshPlanLocksOnIndex();
-                  checkAutoUnlockNotification();
-                  renderSubscriptionPlansView();
-                }
-              }
-            }, () => {});
-          }
-        } catch (fsErr) {}
-
-        if (cfg.databaseURL && typeof app.database === 'function') {
-          const db = app.database();
-          dsrRtdbRef = db.ref('dsr_csc_suite/planSystem');
-          dsrRtdbRef.on('value', (snap) => {
-            const remoteVal = snap.val();
-            if (remoteVal && typeof remoteVal === 'object') {
-              const merged = Object.assign({}, DEFAULT_PLAN_SYSTEM, remoteVal);
-              if (merged.plans && !Array.isArray(merged.plans)) merged.plans = Object.values(merged.plans);
-              if (merged.users && !Array.isArray(merged.users)) merged.users = Object.values(merged.users);
-              if (merged.paymentRequests && !Array.isArray(merged.paymentRequests)) merged.paymentRequests = Object.values(merged.paymentRequests);
-          if (merged.noticesHistory && !Array.isArray(merged.noticesHistory)) merged.noticesHistory = Object.values(merged.noticesHistory);
-          if (merged.userNotifications && !Array.isArray(merged.userNotifications)) merged.userNotifications = Object.values(merged.userNotifications);
-              if (!merged.lockedTools || typeof merged.lockedTools !== 'object') merged.lockedTools = {};
-              localStorage.setItem(PLAN_STORAGE_KEY, JSON.stringify(merged));
-              refreshPlanLocksOnIndex();
-              checkAutoUnlockNotification();
-              renderSubscriptionPlansView();
-              if (typeof applyAdminExtraControlsOnIndex === 'function') applyAdminExtraControlsOnIndex();
-            }
-          });
+    async function initFirebaseRealtimeIndex() {
+      if (dsrRtdbInitialized) return true;
+      if (dsrIndexInitPromise) return dsrIndexInitPromise;
+      dsrIndexInitPromise = (async () => {
+        if (typeof window.firebase === 'undefined') return false;
+        let cfg = null;
+        if (typeof window.loadDsrEnvConfig === 'function') {
+          cfg = await window.loadDsrEnvConfig();
         }
-      } catch (e) {}
+        if (!cfg) {
+          try {
+            cfg = parseFirebaseConfigFromInput(localStorage.getItem(FIREBASE_CFG_KEY));
+          } catch (e) {}
+        }
+        if (!cfg || !cfg.apiKey || !cfg.databaseURL) {
+          console.warn('DSR Index: Firebase config not found in .env or storage.');
+          return false;
+        }
+        try { localStorage.setItem(FIREBASE_CFG_KEY, JSON.stringify(cfg)); } catch (e) {}
+
+        try {
+          const appName = 'dsr_index_app';
+          const existingApp = firebase.apps.find(a => a.name === appName);
+          const app = existingApp || firebase.initializeApp(cfg, appName);
+          dsrRtdbInitialized = true;
+
+          try {
+            if (typeof app.analytics === 'function') app.analytics();
+          } catch (anErr) {}
+
+          try {
+            if (typeof app.firestore === 'function') {
+              const fsDb = app.firestore();
+              const fsDocRef = fsDb.collection('dsr_csc_suite').doc('planSystem');
+              fsDocRef.onSnapshot((docSnap) => {
+                if (docSnap && docSnap.exists) {
+                  const fsData = docSnap.data();
+                  if (fsData && typeof fsData === 'object') {
+                    applyRemoteMergedState(fsData);
+                  }
+                }
+              }, () => {});
+            }
+          } catch (fsErr) {}
+
+          if (cfg.databaseURL && typeof app.database === 'function') {
+            const db = app.database();
+            dsrRtdbRef = db.ref('dsr_csc_suite/planSystem');
+            dsrRtdbRef.on('value', (snap) => {
+              const remoteVal = snap.val();
+              if (remoteVal && typeof remoteVal === 'object') {
+                applyRemoteMergedState(remoteVal);
+              }
+            });
+          }
+          return true;
+        } catch (e) {
+          console.error('Firebase Index Init Error:', e);
+          return false;
+        }
+      })();
+      const ok = await dsrIndexInitPromise;
+      dsrIndexInitPromise = null;
+      return ok;
     }
 
     function getCloudEndpoint() {
@@ -13209,7 +13197,7 @@ Passport Photo &amp; Mobile Number</textarea></div>
     renderLogoMakerPreview();
 
     async function pullRemotePlanState() {
-      initFirebaseRealtimeIndex();
+      await initFirebaseRealtimeIndex();
       if (dsrRtdbRef) {
         try {
           const snap = await dsrRtdbRef.once('value');
@@ -13242,7 +13230,7 @@ Passport Photo &amp; Mobile Number</textarea></div>
     }
 
     async function pushRemotePlanState(st) {
-      initFirebaseRealtimeIndex();
+      await initFirebaseRealtimeIndex();
       if (dsrRtdbRef) {
         try {
           await dsrRtdbRef.set(st);
@@ -14741,16 +14729,29 @@ Passport Photo &amp; Mobile Number</textarea></div>
       showToast('🔄 Subscription & user status refreshed');
     }
 
-    // Poll periodically for local & remote cloud plan approvals from anywhere
-    initFirebaseRealtimeIndex();
-    pullRemotePlanState();
-    setInterval(() => {
-      if (!Number(localStorage.getItem('dsr_csc_lock_stamp_v1') || 0)) { pullRemotePlanState(); }
+    // Boot Firebase from .env and sync Admin controls in real-time
+    (async function bootIndexFirebaseAndSync() {
+      try { localStorage.removeItem('dsr_csc_lock_stamp_v1'); } catch (e) {}
+      await initFirebaseRealtimeIndex();
+      await pullRemotePlanState();
       refreshPlanLocksOnIndex();
       checkAutoUnlockNotification();
       renderSubscriptionPlansView();
       if (typeof renderPrivacyPolicyOnIndex === 'function') renderPrivacyPolicyOnIndex();
       if (typeof applyBotConfigFromState === 'function') applyBotConfigFromState();
+      if (typeof applyAdminExtraControlsOnIndex === 'function') applyAdminExtraControlsOnIndex();
+      if (typeof applyAdminIndexUiConfig === 'function') applyAdminIndexUiConfig();
+      if (typeof renderAndMaybeShowIndexPopup === 'function') renderAndMaybeShowIndexPopup();
+    })();
+
+    setInterval(() => {
+      pullRemotePlanState();
+      refreshPlanLocksOnIndex();
+      checkAutoUnlockNotification();
+      renderSubscriptionPlansView();
+      if (typeof renderPrivacyPolicyOnIndex === 'function') renderPrivacyPolicyOnIndex();
+      if (typeof applyBotConfigFromState === 'function') applyBotConfigFromState();
+      if (typeof applyAdminExtraControlsOnIndex === 'function') applyAdminExtraControlsOnIndex();
     }, 2500);
 
     refreshPlanLocksOnIndex();
@@ -17456,12 +17457,14 @@ Passport Photo &amp; Mobile Number</textarea></div>
     }
 
     async function syncDynamicQrMapToFirebase(dqrMap) {
-      if (typeof initFirebaseRealtimeIndex === 'function') initFirebaseRealtimeIndex();
+      if (typeof initFirebaseRealtimeIndex === 'function') await initFirebaseRealtimeIndex();
       if (typeof dsrRtdbRef !== 'undefined' && dsrRtdbRef) {
         try { await dsrRtdbRef.child('dynamicQrs').set(dqrMap); } catch (e) {}
       }
+      const dbBase = getFirebaseDbBaseUrl();
+      if (!dbBase) return;
       try {
-        await fetch('https://cyberdsr-c47a1-default-rtdb.asia-southeast1.firebasedatabase.app/dsr_csc_suite/planSystem/dynamicQrs.json', {
+        await fetch(`${dbBase}/dsr_csc_suite/planSystem/dynamicQrs.json`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(dqrMap)
@@ -17603,14 +17606,14 @@ Passport Photo &amp; Mobile Number</textarea></div>
           if (rec && goTarget(rec.targetUrl)) return;
         }
 
-        fetch(`https://cyberdsr-c47a1-default-rtdb.asia-southeast1.firebasedatabase.app/dsr_csc_suite/planSystem/dynamicQrs/${encodeURIComponent(qrCodeId.toUpperCase())}.json`, { cache: 'no-store' })
+        (async () => { if (typeof window.loadDsrEnvConfig === 'function') await window.loadDsrEnvConfig(); const dbBase = getFirebaseDbBaseUrl(); if (!dbBase) return; fetch(`${dbBase}/dsr_csc_suite/planSystem/dynamicQrs/${encodeURIComponent(qrCodeId.toUpperCase())}.json`, { cache: 'no-store' })
           .then(r => r.ok ? r.json() : null)
           .then(val => {
             if (val && val.targetUrl) {
               goTarget(val.targetUrl);
             }
           })
-          .catch(() => {});
+          .catch(() => {}); })()
       } catch (e) {}
     })();
 
@@ -18470,7 +18473,186 @@ Passport Photo &amp; Mobile Number</textarea></div>
     });
     setInterval(applyAdminIndexUiConfig, 2000);
 
+    // ==========================================
+    // ADMIN-CONTROLLED INDEX POPUP ENGINE
+    // ==========================================
+    let dsrIndexPopupShownThisLoad = false;
+    let dsrIndexPopupTimer = null;
+    let dsrLastPopupUpdatedAt = null;
+
+    function closeCustomIndexPopup() {
+      const overlay = document.getElementById('dsr-custom-index-popup');
+      if (overlay) overlay.style.display = 'none';
+      const st = readPlanSystemState();
+      const cfg = st.indexPopupConfig || {};
+      const stamp = String(cfg.updatedAt || 'default');
+      try {
+        sessionStorage.setItem('dsr_idx_pop_closed_' + stamp, '1');
+        localStorage.setItem('dsr_idx_pop_day_' + stamp, String(Date.now()));
+      } catch (e) {}
+    }
+
+    function handleCustomIndexPopupCta(ev) {
+      const st = readPlanSystemState();
+      const cfg = st.indexPopupConfig || {};
+      if (cfg.btnAction === 'tool' && cfg.btnTool) {
+        if (ev) ev.preventDefault();
+        closeCustomIndexPopup();
+        if (typeof switchTool === 'function') {
+          switchTool(cfg.btnTool);
+        }
+        return false;
+      }
+      closeCustomIndexPopup();
+      return true;
+    }
+
+    function renderAndMaybeShowIndexPopup() {
+      const st = readPlanSystemState();
+      const cfg = st.indexPopupConfig;
+      const overlay = document.getElementById('dsr-custom-index-popup');
+      if (!overlay) return;
+
+      if (!cfg || cfg.enabled !== true) {
+        overlay.style.display = 'none';
+        return;
+      }
+
+      const stamp = String(cfg.updatedAt || 'default');
+      // If admin pushed a brand new update while user is on page, allow re-showing
+      if (dsrLastPopupUpdatedAt !== null && dsrLastPopupUpdatedAt !== stamp) {
+        dsrIndexPopupShownThisLoad = false;
+      }
+      dsrLastPopupUpdatedAt = stamp;
+
+      if (dsrIndexPopupShownThisLoad) return;
+
+      if (cfg.frequency === 'session') {
+        try {
+          if (sessionStorage.getItem('dsr_idx_pop_closed_' + stamp) === '1') return;
+        } catch (e) {}
+      } else if (cfg.frequency === 'daily') {
+        try {
+          const lastClosed = Number(localStorage.getItem('dsr_idx_pop_day_' + stamp) || 0);
+          if (lastClosed && (Date.now() - lastClosed) < 86400000) return;
+        } catch (e) {}
+      }
+
+      const card = document.getElementById('dsr-idx-pop-card');
+      const imgEl = document.getElementById('dsr-idx-pop-img');
+      const badgeEl = document.getElementById('dsr-idx-pop-badge');
+      const iconEl = document.getElementById('dsr-idx-pop-icon');
+      const titleEl = document.getElementById('dsr-idx-pop-title');
+      const msgEl = document.getElementById('dsr-idx-pop-msg');
+      const ctaEl = document.getElementById('dsr-idx-pop-cta');
+      const closeBtnEl = document.getElementById('dsr-idx-pop-close-btn');
+
+      if (card) {
+        card.style.maxWidth = (cfg.maxWidth || 460) + 'px';
+        card.style.background = cfg.bgColor || '#0f172a';
+        card.style.color = cfg.textColor || '#ffffff';
+        card.style.borderColor = cfg.borderColor || '#ea580c';
+        card.style.borderRadius = (cfg.borderRadius ?? 20) + 'px';
+      }
+      if (imgEl) {
+        if (cfg.imageUrl) {
+          imgEl.src = cfg.imageUrl;
+          imgEl.style.display = 'block';
+        } else {
+          imgEl.style.display = 'none';
+        }
+      }
+      if (badgeEl) {
+        badgeEl.style.display = cfg.badgeText ? 'inline-block' : 'none';
+        badgeEl.textContent = cfg.badgeText || '';
+        badgeEl.style.color = cfg.btnBgColor || '#ea580c';
+      }
+      if (iconEl) {
+        iconEl.style.display = cfg.iconText ? 'block' : 'none';
+        iconEl.textContent = cfg.iconText || '';
+      }
+      if (titleEl) titleEl.textContent = cfg.title || 'Welcome!';
+      if (msgEl) msgEl.textContent = cfg.message || '';
+
+      if (ctaEl) {
+        if (cfg.showButton !== false) {
+          ctaEl.style.display = 'inline-block';
+          ctaEl.textContent = cfg.btnText || 'Explore Now →';
+          ctaEl.style.background = cfg.btnBgColor || '#ea580c';
+          ctaEl.style.color = cfg.btnTextColor || '#ffffff';
+          if (cfg.btnAction === 'tool') {
+            ctaEl.href = '#';
+            ctaEl.removeAttribute('target');
+          } else {
+            ctaEl.href = cfg.btnUrl || '#';
+            ctaEl.target = cfg.openNewTab !== false ? '_blank' : '_self';
+          }
+        } else {
+          ctaEl.style.display = 'none';
+        }
+      }
+
+      if (closeBtnEl) {
+        closeBtnEl.style.display = cfg.showSecondaryClose !== false ? 'inline-block' : 'none';
+        closeBtnEl.textContent = cfg.secondaryCloseText || 'Close';
+      }
+
+      overlay.onclick = function(e) {
+        if (e.target === overlay && cfg.closeOnOutsideClick !== false) {
+          closeCustomIndexPopup();
+        }
+      };
+
+      dsrIndexPopupShownThisLoad = true;
+      const delayMs = Math.max(0, (parseFloat(cfg.delaySeconds) || 0) * 1000);
+      clearTimeout(dsrIndexPopupTimer);
+      dsrIndexPopupTimer = setTimeout(() => {
+        const latestSt = readPlanSystemState();
+        if (latestSt.indexPopupConfig && latestSt.indexPopupConfig.enabled === true) {
+          overlay.style.display = 'flex';
+        }
+      }, delayMs);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const ov = document.getElementById('dsr-custom-index-popup');
+        if (ov && ov.style.display === 'flex') closeCustomIndexPopup();
+      }
+    });
+
+    renderAndMaybeShowIndexPopup();
+    window.addEventListener('storage', (ev) => {
+      if (ev.key === 'dsr_csc_plan_system_v1') renderAndMaybeShowIndexPopup();
+    });
+    setInterval(renderAndMaybeShowIndexPopup, 2000);
+
+
   </script>
+
+  <!-- CUSTOMISABLE ADMIN-CONTROLLED INDEX POPUP MODAL -->
+  <div id="dsr-custom-index-popup" style="display:none; position:fixed; inset:0; z-index:999990; background:rgba(2, 6, 23, 0.76); backdrop-filter:blur(5px); align-items:center; justify-content:center; padding:16px; overflow-y:auto;">
+    <div id="dsr-idx-pop-card" style="position:relative; width:100%; max-width:460px; background:#0f172a; color:#ffffff; border:2.5px solid #ea580c; border-radius:20px; padding:28px 24px 24px; text-align:center; box-shadow:0 24px 60px rgba(0,0,0,0.65); animation:dsrPopScaleIn 0.25s ease;">
+      <button type="button" id="dsr-idx-pop-x" onclick="closeCustomIndexPopup()" title="Close Popup" style="position:absolute; top:12px; right:12px; width:34px; height:34px; border-radius:50%; border:none; background:rgba(148,163,184,0.22); color:inherit; font-size:20px; font-weight:800; cursor:pointer; display:flex; align-items:center; justify-content:center; line-height:1;">&times;</button>
+      <img id="dsr-idx-pop-img" src="" alt="Popup Banner" style="display:none; width:100%; max-height:185px; object-fit:cover; border-radius:12px; margin-bottom:14px;">
+      <div id="dsr-idx-pop-badge" style="display:inline-block; padding:4px 12px; border-radius:999px; font-size:11px; font-weight:800; letter-spacing:0.6px; background:rgba(255,255,255,0.12); margin-bottom:10px;">📢 IMPORTANT UPDATE</div>
+      <div id="dsr-idx-pop-icon" style="font-size:42px; line-height:1.1; margin-bottom:8px;">🚀</div>
+      <h3 id="dsr-idx-pop-title" style="font-size:21px; font-weight:900; margin:0 0 10px; line-height:1.28;">Welcome to DSR OGGY Portal!</h3>
+      <p id="dsr-idx-pop-msg" style="font-size:14.5px; line-height:1.6; opacity:0.93; margin:0 0 20px; white-space:pre-line;"></p>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <a id="dsr-idx-pop-cta" href="#" onclick="handleCustomIndexPopupCta(event)" style="display:inline-block; padding:11px 22px; border-radius:10px; background:#ea580c; color:#ffffff; font-weight:800; font-size:14px; text-decoration:none; cursor:pointer;">Explore Now →</a>
+        <button type="button" id="dsr-idx-pop-close-btn" onclick="closeCustomIndexPopup()" style="display:inline-block; padding:11px 18px; border-radius:10px; background:transparent; border:1.5px solid currentColor; color:inherit; opacity:0.8; font-weight:700; font-size:13.5px; cursor:pointer;">Close</button>
+      </div>
+    </div>
+  </div>
+  <style>
+    @keyframes dsrPopScaleIn {
+      from { opacity: 0; transform: scale(0.92) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    #dsr-idx-pop-x:hover { background: #ef4444 !important; color: #ffffff !important; }
+    #dsr-idx-pop-close-btn:hover { opacity: 1 !important; }
+  </style>
 
   <!-- FULL-SCREEN WEBSITE STATUS OVERLAYS (MAINTENANCE / WEBSITE DOWNTIME / SERVER DOWN) -->
   <div id="dsr-maintenance-screen" style="display:none; position:fixed; inset:0; z-index:999999; background:radial-gradient(circle at top, #0b3b75 0%, #050a18 65%, #02040a 100%); color:#ffffff; align-items:center; justify-content:center; padding:24px; text-align:center; overflow-y:auto;">
