@@ -1,6 +1,7 @@
-# DSR OGGY — CSC & Cyber Cafe Digital Studio (v109 — Fixed Sync & .env API Setup)
+# DSR OGGY — CSC & Cyber Cafe Digital Studio (v107)
 
-## Fixes & Upgrades in v109
-- **Moved Firebase API Config to `.env`**: Removed hardcoded API keys from `index.html` and `admin.html`. Added `.env`, `env-loader.js`, and `api/config.js` (supports Vercel environment variables + local `.env` loading).
-- **Fixed Admin -> Index Real-Time Control Sync**: Removed stale `dsr_csc_lock_stamp_v1` polling block in `index.html` and awaited async `.env` Firebase initialization before attaching Realtime Database & Firestore listeners.
-- **Complete Realtime Database + Firestore Rules**: Updated `FIREBASE-RULES.md` with both Realtime Database and Cloud Firestore rules.
+## Advanced Upgrades Added in v107
+- **Expanded Smart Form Checklists + Auto-Fill Last Customer (`index.html`)**: Added Voter Form 6/7/8, Ration & Caste/Income, MSME Udyam & GST, Farmer ID (AgriStack), and Trade License checklists, plus **⚡ Auto-Fill Last Customer** from recent billing/tokens.
+- **Smart Duplicate UTR & Active Token Guard + WhatsApp Share (`index.html`)**: Warns on duplicate UTR numbers or duplicate active tokens for the same mobile + service, and adds 1-click **💬 WA** share on token rows.
+- **Quick Clause/Oath Snippets (`index.html`)**: Added 1-click clause insertion buttons in Agreement and Affidavit editors.
+- **Plan Expiry Status, Expiry Date & 1-Click Renewal Alert (`admin.html`)**: Shows plan expiry status/date per user and adds **⏰ Remind** to send a direct renewal notification to any user.

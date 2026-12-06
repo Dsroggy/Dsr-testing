@@ -13,7 +13,6 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics-compat.js"></script>
-  <script src="env-loader.js"></script>
   <!-- PDF.js, PDF-Lib & Real Scannable QR Code Engine -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
@@ -11470,78 +11469,91 @@ Passport Photo &amp; Mobile Number</textarea></div>
       } catch (e) {}
     })();
 
-    const CYBERDSR_FIREBASE_CONFIG = null; // Loaded securely from .env via loadDsrEnvConfig()
-    let dsrIndexInitPromise = null;
+    const CYBERDSR_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyD70gfG9IpS2ul45OlpMTPlA_ds6iCAOBc",
+      authDomain: "cyberdsr-c47a1.firebaseapp.com",
+      databaseURL: "https://cyberdsr-c47a1-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "cyberdsr-c47a1",
+      storageBucket: "cyberdsr-c47a1.firebasestorage.app",
+      messagingSenderId: "948460433282",
+      appId: "1:948460433282:web:2a0fa8627e80dcccd2a99b",
+      measurementId: "G-NXYN7V0RKJ"
+    };
 
-    function getFirebaseDbBaseUrl() {
-      const cfg = window.__DSR_ENV_CONFIG__ || parseFirebaseConfigFromInput(localStorage.getItem(FIREBASE_CFG_KEY));
-      return (cfg && cfg.databaseURL ? cfg.databaseURL : '').replace(/\/+$/, '');
-    }
+    function initFirebaseRealtimeIndex() {
+      if (dsrRtdbInitialized) return;
+      if (typeof window.firebase === 'undefined') return;
+      let cfg = null;
+      try {
+        cfg = parseFirebaseConfigFromInput(localStorage.getItem(FIREBASE_CFG_KEY));
+      } catch (e) {}
+      if (!cfg || !cfg.databaseURL) cfg = CYBERDSR_FIREBASE_CONFIG;
+      try { localStorage.setItem(FIREBASE_CFG_KEY, JSON.stringify(cfg)); } catch (e) {}
+      if (!cfg || !cfg.apiKey || !cfg.projectId) return;
 
-    async function initFirebaseRealtimeIndex() {
-      if (dsrRtdbInitialized) return true;
-      if (dsrIndexInitPromise) return dsrIndexInitPromise;
-      dsrIndexInitPromise = (async () => {
-        if (typeof window.firebase === 'undefined') return false;
-        let cfg = null;
-        if (typeof window.loadDsrEnvConfig === 'function') {
-          cfg = await window.loadDsrEnvConfig();
-        }
-        if (!cfg) {
-          try {
-            cfg = parseFirebaseConfigFromInput(localStorage.getItem(FIREBASE_CFG_KEY));
-          } catch (e) {}
-        }
-        if (!cfg || !cfg.apiKey || !cfg.databaseURL) {
-          console.warn('DSR Index: Firebase config not found in .env or storage.');
-          return false;
-        }
-        try { localStorage.setItem(FIREBASE_CFG_KEY, JSON.stringify(cfg)); } catch (e) {}
+      try {
+        const appName = 'dsr_index_app';
+        const existingApp = firebase.apps.find(a => a.name === appName);
+        const app = existingApp || firebase.initializeApp(cfg, appName);
+        dsrRtdbInitialized = true;
 
         try {
-          const appName = 'dsr_index_app';
-          const existingApp = firebase.apps.find(a => a.name === appName);
-          const app = existingApp || firebase.initializeApp(cfg, appName);
-          dsrRtdbInitialized = true;
+          if (typeof app.analytics === 'function') app.analytics();
+        } catch (anErr) {}
 
-          try {
-            if (typeof app.analytics === 'function') app.analytics();
-          } catch (anErr) {}
-
-          try {
-            if (typeof app.firestore === 'function') {
-              const fsDb = app.firestore();
-              const fsDocRef = fsDb.collection('dsr_csc_suite').doc('planSystem');
-              fsDocRef.onSnapshot((docSnap) => {
-                if (docSnap && docSnap.exists) {
-                  const fsData = docSnap.data();
-                  if (fsData && typeof fsData === 'object') {
-                    applyRemoteMergedState(fsData);
+        try {
+          if (typeof app.firestore === 'function') {
+            const fsDb = app.firestore();
+            const fsDocRef = fsDb.collection('dsr_csc_suite').doc('planSystem');
+            fsDocRef.onSnapshot((docSnap) => {
+              if (docSnap && docSnap.exists) {
+                const fsData = docSnap.data();
+                if (fsData && typeof fsData === 'object') {
+                  const merged = Object.assign({}, DEFAULT_PLAN_SYSTEM, fsData);
+                  if (merged.plans && !Array.isArray(merged.plans)) merged.plans = Object.values(merged.plans);
+                  if (merged.users && !Array.isArray(merged.users)) merged.users = Object.values(merged.users);
+                  if (merged.paymentRequests && !Array.isArray(merged.paymentRequests)) merged.paymentRequests = Object.values(merged.paymentRequests);
+          if (merged.noticesHistory && !Array.isArray(merged.noticesHistory)) merged.noticesHistory = Object.values(merged.noticesHistory);
+          if (merged.userNotifications && !Array.isArray(merged.userNotifications)) merged.userNotifications = Object.values(merged.userNotifications);
+                  if (!merged.lockedTools || typeof merged.lockedTools !== 'object') merged.lockedTools = {};
+                  const localStamp = Number(localStorage.getItem('dsr_csc_lock_stamp_v1') || 0);
+                  const remoteStamp = Number(merged.lockedToolsUpdatedAt || 0);
+                  if (localStamp > 0 && (!remoteStamp || remoteStamp < localStamp)) {
+                    const prevLocal = readPlanSystemState();
+                    merged.lockedTools = prevLocal.lockedTools || {};
                   }
+                  localStorage.setItem(PLAN_STORAGE_KEY, JSON.stringify(merged));
+                  refreshPlanLocksOnIndex();
+                  checkAutoUnlockNotification();
+                  renderSubscriptionPlansView();
                 }
-              }, () => {});
-            }
-          } catch (fsErr) {}
-
-          if (cfg.databaseURL && typeof app.database === 'function') {
-            const db = app.database();
-            dsrRtdbRef = db.ref('dsr_csc_suite/planSystem');
-            dsrRtdbRef.on('value', (snap) => {
-              const remoteVal = snap.val();
-              if (remoteVal && typeof remoteVal === 'object') {
-                applyRemoteMergedState(remoteVal);
               }
-            });
+            }, () => {});
           }
-          return true;
-        } catch (e) {
-          console.error('Firebase Index Init Error:', e);
-          return false;
+        } catch (fsErr) {}
+
+        if (cfg.databaseURL && typeof app.database === 'function') {
+          const db = app.database();
+          dsrRtdbRef = db.ref('dsr_csc_suite/planSystem');
+          dsrRtdbRef.on('value', (snap) => {
+            const remoteVal = snap.val();
+            if (remoteVal && typeof remoteVal === 'object') {
+              const merged = Object.assign({}, DEFAULT_PLAN_SYSTEM, remoteVal);
+              if (merged.plans && !Array.isArray(merged.plans)) merged.plans = Object.values(merged.plans);
+              if (merged.users && !Array.isArray(merged.users)) merged.users = Object.values(merged.users);
+              if (merged.paymentRequests && !Array.isArray(merged.paymentRequests)) merged.paymentRequests = Object.values(merged.paymentRequests);
+          if (merged.noticesHistory && !Array.isArray(merged.noticesHistory)) merged.noticesHistory = Object.values(merged.noticesHistory);
+          if (merged.userNotifications && !Array.isArray(merged.userNotifications)) merged.userNotifications = Object.values(merged.userNotifications);
+              if (!merged.lockedTools || typeof merged.lockedTools !== 'object') merged.lockedTools = {};
+              localStorage.setItem(PLAN_STORAGE_KEY, JSON.stringify(merged));
+              refreshPlanLocksOnIndex();
+              checkAutoUnlockNotification();
+              renderSubscriptionPlansView();
+              if (typeof applyAdminExtraControlsOnIndex === 'function') applyAdminExtraControlsOnIndex();
+            }
+          });
         }
-      })();
-      const ok = await dsrIndexInitPromise;
-      dsrIndexInitPromise = null;
-      return ok;
+      } catch (e) {}
     }
 
     function getCloudEndpoint() {
@@ -13197,7 +13209,7 @@ Passport Photo &amp; Mobile Number</textarea></div>
     renderLogoMakerPreview();
 
     async function pullRemotePlanState() {
-      await initFirebaseRealtimeIndex();
+      initFirebaseRealtimeIndex();
       if (dsrRtdbRef) {
         try {
           const snap = await dsrRtdbRef.once('value');
@@ -13230,7 +13242,7 @@ Passport Photo &amp; Mobile Number</textarea></div>
     }
 
     async function pushRemotePlanState(st) {
-      await initFirebaseRealtimeIndex();
+      initFirebaseRealtimeIndex();
       if (dsrRtdbRef) {
         try {
           await dsrRtdbRef.set(st);
@@ -14729,29 +14741,16 @@ Passport Photo &amp; Mobile Number</textarea></div>
       showToast('🔄 Subscription & user status refreshed');
     }
 
-    // Boot Firebase from .env and sync Admin controls in real-time
-    (async function bootIndexFirebaseAndSync() {
-      try { localStorage.removeItem('dsr_csc_lock_stamp_v1'); } catch (e) {}
-      await initFirebaseRealtimeIndex();
-      await pullRemotePlanState();
-      refreshPlanLocksOnIndex();
-      checkAutoUnlockNotification();
-      renderSubscriptionPlansView();
-      if (typeof renderPrivacyPolicyOnIndex === 'function') renderPrivacyPolicyOnIndex();
-      if (typeof applyBotConfigFromState === 'function') applyBotConfigFromState();
-      if (typeof applyAdminExtraControlsOnIndex === 'function') applyAdminExtraControlsOnIndex();
-      if (typeof applyAdminIndexUiConfig === 'function') applyAdminIndexUiConfig();
-      if (typeof renderAndMaybeShowIndexPopup === 'function') renderAndMaybeShowIndexPopup();
-    })();
-
+    // Poll periodically for local & remote cloud plan approvals from anywhere
+    initFirebaseRealtimeIndex();
+    pullRemotePlanState();
     setInterval(() => {
-      pullRemotePlanState();
+      if (!Number(localStorage.getItem('dsr_csc_lock_stamp_v1') || 0)) { pullRemotePlanState(); }
       refreshPlanLocksOnIndex();
       checkAutoUnlockNotification();
       renderSubscriptionPlansView();
       if (typeof renderPrivacyPolicyOnIndex === 'function') renderPrivacyPolicyOnIndex();
       if (typeof applyBotConfigFromState === 'function') applyBotConfigFromState();
-      if (typeof applyAdminExtraControlsOnIndex === 'function') applyAdminExtraControlsOnIndex();
     }, 2500);
 
     refreshPlanLocksOnIndex();
@@ -17457,14 +17456,12 @@ Passport Photo &amp; Mobile Number</textarea></div>
     }
 
     async function syncDynamicQrMapToFirebase(dqrMap) {
-      if (typeof initFirebaseRealtimeIndex === 'function') await initFirebaseRealtimeIndex();
+      if (typeof initFirebaseRealtimeIndex === 'function') initFirebaseRealtimeIndex();
       if (typeof dsrRtdbRef !== 'undefined' && dsrRtdbRef) {
         try { await dsrRtdbRef.child('dynamicQrs').set(dqrMap); } catch (e) {}
       }
-      const dbBase = getFirebaseDbBaseUrl();
-      if (!dbBase) return;
       try {
-        await fetch(`${dbBase}/dsr_csc_suite/planSystem/dynamicQrs.json`, {
+        await fetch('https://cyberdsr-c47a1-default-rtdb.asia-southeast1.firebasedatabase.app/dsr_csc_suite/planSystem/dynamicQrs.json', {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(dqrMap)
@@ -17606,14 +17603,14 @@ Passport Photo &amp; Mobile Number</textarea></div>
           if (rec && goTarget(rec.targetUrl)) return;
         }
 
-        (async () => { if (typeof window.loadDsrEnvConfig === 'function') await window.loadDsrEnvConfig(); const dbBase = getFirebaseDbBaseUrl(); if (!dbBase) return; fetch(`${dbBase}/dsr_csc_suite/planSystem/dynamicQrs/${encodeURIComponent(qrCodeId.toUpperCase())}.json`, { cache: 'no-store' })
+        fetch(`https://cyberdsr-c47a1-default-rtdb.asia-southeast1.firebasedatabase.app/dsr_csc_suite/planSystem/dynamicQrs/${encodeURIComponent(qrCodeId.toUpperCase())}.json`, { cache: 'no-store' })
           .then(r => r.ok ? r.json() : null)
           .then(val => {
             if (val && val.targetUrl) {
               goTarget(val.targetUrl);
             }
           })
-          .catch(() => {}); })()
+          .catch(() => {});
       } catch (e) {}
     })();
 

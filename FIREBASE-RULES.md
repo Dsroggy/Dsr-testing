@@ -1,21 +1,6 @@
-# Firebase Rules for `cyberdsr-c47a1` (Realtime Database + Cloud Firestore)
+# Final Cloud Firestore Rules for `cyberdsr-c47a1`
 
-## 1. Realtime Database Rules (Required for Live Admin -> Index Control)
-Paste into **Firebase Console → Realtime Database → Rules** and click **Publish**:
-
-```json
-{
-  "rules": {
-    "dsr_csc_suite": {
-      ".read": true,
-      ".write": true
-    }
-  }
-}
-```
-
-## 2. Cloud Firestore Rules
-Paste into **Firebase Console → Cloud Firestore → Rules** and click **Publish**:
+Paste this exact code into **Firebase Console → Cloud Firestore → Rules** and click **Publish**:
 
 ```rules
 rules_version = '2';

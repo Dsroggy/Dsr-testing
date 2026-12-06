@@ -9,7 +9,6 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics-compat.js"></script>
-  <script src="env-loader.js"></script>
   <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
   <style>
@@ -1378,7 +1377,16 @@ service cloud.firestore {
       el.style.color = isConnected ? '#059669' : '#ea580c';
     }
 
-    const CYBERDSR_FIREBASE_CONFIG = null; // Loaded dynamically from .env via loadDsrEnvConfig()
+    const CYBERDSR_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyD70gfG9IpS2ul45OlpMTPlA_ds6iCAOBc",
+      authDomain: "cyberdsr-c47a1.firebaseapp.com",
+      databaseURL: "https://cyberdsr-c47a1-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "cyberdsr-c47a1",
+      storageBucket: "cyberdsr-c47a1.firebasestorage.app",
+      messagingSenderId: "948460433282",
+      appId: "1:948460433282:web:2a0fa8627e80dcccd2a99b",
+      measurementId: "G-NXYN7V0RKJ"
+    };
 
     function attachFirebaseRealtime(cfg) {
       if (!cfg) cfg = CYBERDSR_FIREBASE_CONFIG;
@@ -1867,15 +1875,9 @@ service cloud.firestore {
         document.getElementById('admin-login-box').style.display = 'none';
         document.getElementById('admin-dashboard').style.display = 'block';
         document.getElementById('admin-topbar-actions').style.display = 'flex';
-        (async () => {
-          let cfg = (typeof window.loadDsrEnvConfig === 'function' ? await window.loadDsrEnvConfig() : null) || parseFirebaseConfig(localStorage.getItem(FIREBASE_CFG_KEY)) || CYBERDSR_FIREBASE_CONFIG;
-          if (cfg) {
-            const cfgStr = JSON.stringify(cfg, null, 2);
-            localStorage.setItem(FIREBASE_CFG_KEY, JSON.stringify(cfg));
-            document.getElementById('fb-config-inp').value = cfgStr;
-            attachFirebaseRealtime(cfg);
-          }
-        })();
+        const savedCfgStr = localStorage.getItem(FIREBASE_CFG_KEY) || JSON.stringify(CYBERDSR_FIREBASE_CONFIG, null, 2);
+        document.getElementById('fb-config-inp').value = savedCfgStr;
+        attachFirebaseRealtime(parseFirebaseConfig(savedCfgStr) || CYBERDSR_FIREBASE_CONFIG);
         renderAllAdmin();
         showAdminToast('🔓 Admin dashboard unlocked');
       } else {
@@ -3531,21 +3533,11 @@ DSR DIGITAL SYSTEMS REVOLUTION`
       }
     }
 
-    (async function autoInitAdminFirebase() {
-      let cfg = null;
-      if (typeof window.loadDsrEnvConfig === 'function') {
-        cfg = await window.loadDsrEnvConfig();
-      }
-      if (!cfg) {
-        const saved = parseFirebaseConfig(localStorage.getItem(FIREBASE_CFG_KEY));
-        cfg = (saved && saved.databaseURL) ? saved : CYBERDSR_FIREBASE_CONFIG;
-      }
-      if (cfg && cfg.databaseURL) {
-        localStorage.setItem(FIREBASE_CFG_KEY, JSON.stringify(cfg));
-        const inp = document.getElementById('fb-config-inp');
-        if (inp) inp.value = JSON.stringify(cfg, null, 2);
-        attachFirebaseRealtime(cfg);
-      }
+    (function autoInitAdminFirebase() {
+      const saved = parseFirebaseConfig(localStorage.getItem(FIREBASE_CFG_KEY));
+      const cfg = (saved && saved.databaseURL) ? saved : CYBERDSR_FIREBASE_CONFIG;
+      localStorage.setItem(FIREBASE_CFG_KEY, JSON.stringify(cfg));
+      attachFirebaseRealtime(cfg);
     })();
   
     const INDEX_UI_PRESETS = {
