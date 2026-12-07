@@ -7362,6 +7362,47 @@ Passport Photo &amp; Mobile Number</textarea></div>
     }
 
     function switchTool(toolId) {
+      if (typeof checkAndRenderUserBanOverlay === 'function' && checkAndRenderUserBanOverlay(readPlanSystemState())) {
+        return;
+      }
+      if (typeof isToolLockedOnIndex === 'function' && isToolLockedOnIndex(toolId)) {
+        closeMobileSidebar();
+        openLockedOptionModal(toolId);
+        return;
+      }
+      const curSt = readPlanSystemState();
+      const exemptTools = ['dashboard', 'user-account', 'subscription-plans', 'privacy-policy', 'contact-us', 'notices-board'];
+      if (typeof isUserLoggedInOnIndex === 'function' && !isUserLoggedInOnIndex()) {
+        if (typeof isGuestForcedToLoginByAdmin === 'function' && isGuestForcedToLoginByAdmin(curSt) && toolId && !exemptTools.includes(toolId)) {
+          if (typeof recordGuestActivityAndRealtimeUsage === 'function') {
+            recordGuestActivityAndRealtimeUsage(toolId, 'Forced Login Required on ' + toolId);
+          }
+          forceLoginModalForGuest('🔐 Bina login ke is option ko kholne ke liye Login compulsory hai! Kripya Customer ID aur Mobile Number daal kar Login karein.');
+          return;
+        }
+        if (typeof consumeGuestOptionUse === 'function') {
+          const check = consumeGuestOptionUse(toolId);
+          if (!check.allowed) {
+            if (typeof recordGuestActivityAndRealtimeUsage === 'function') {
+              recordGuestActivityAndRealtimeUsage(toolId, 'Reached 3-Use Guest Limit on ' + toolId);
+            }
+            promptLoginRequiredAfterThreeUses(toolId);
+            return;
+          }
+          if (typeof recordGuestActivityAndRealtimeUsage === 'function') {
+            recordGuestActivityAndRealtimeUsage(toolId, 'Opened/Used ' + (toolId || 'dashboard'));
+          }
+          if (toolId && toolId !== 'dashboard') {
+            showToast(`🔓 Guest use ${GUEST_MAX_USES_PER_OPT - check.remaining}/${GUEST_MAX_USES_PER_OPT} (${check.remaining} free uses left before Login)`);
+          }
+        }
+      } else if (typeof recordLoggedInRealtimeUsage === 'function' && toolId) {
+        recordLoggedInRealtimeUsage(toolId, 'Opened/Used ' + toolId);
+      }
+      _switchToolCore(toolId);
+    }
+
+    function _switchToolCore(toolId) {
       document.querySelectorAll('.nav-item').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.tool === toolId);
       });
@@ -13948,6 +13989,17 @@ Passport Photo &amp; Mobile Number</textarea></div>
         refreshUserNotificationBadge();
       }
       checkAndRenderUserBanOverlay(st);
+      if (typeof isUserLoggedInOnIndex === 'function' && !isUserLoggedInOnIndex() && typeof isGuestForcedToLoginByAdmin === 'function' && isGuestForcedToLoginByAdmin(st)) {
+        const activePanel = document.querySelector('.tool-panel.active');
+        const activeToolId = activePanel && activePanel.id ? activePanel.id.replace(/^panel-/, '') : 'dashboard';
+        const exemptTools = ['dashboard', 'user-account', 'subscription-plans', 'privacy-policy', 'contact-us', 'notices-board'];
+        if (activeToolId && !exemptTools.includes(activeToolId) && !window._dsrForceLoginShownThisSync) {
+          window._dsrForceLoginShownThisSync = true;
+          forceLoginModalForGuest('🔐 Bina login ke aage kaam karne ke liye Login compulsory kar diya gaya hai! Kripya Login karein.');
+        }
+      } else {
+        window._dsrForceLoginShownThisSync = false;
+      }
       const activeUser = getCurrentActiveUserRecord(st);
       const activePlan = activeUser && activeUser.paymentReceived
         ? (st.plans || []).find(p => p.id === activeUser.planId)
@@ -14258,13 +14310,10 @@ Passport Photo &amp; Mobile Number</textarea></div>
 
     function promptLoginRequiredAfterThreeUses(toolId) {
       closeMobileSidebar();
+      const msg = '⚠️ Bina login ke is option ka 3-baar ka limit poora ho gaya hai! Aage use karne ke liye Login karein (login ke baad sabhi options khul jayenge). Note: Kisi bhi illegal kaam ke liye DSR zimmedar nahi hoga.';
+      setPendingLoginModalNotice(msg);
       if (typeof openUserLoginModal === 'function') {
-        openUserLoginModal();
-      }
-      const fb = document.getElementById('login-acc-feedback');
-      if (fb) {
-        fb.style.color = '#dc2626';
-        fb.textContent = '⚠️ Bina login ke is option ka 3-baar ka limit poora ho gaya hai! Aage use karne ke liye Login karein (login ke baad sabhi options khul jayenge). Note: Kisi bhi illegal kaam ke liye DSR zimmedar nahi hoga.';
+        openUserLoginModal(msg);
       }
       showToast('🔐 3 free guest uses complete! Please Login to continue using options.');
     }
@@ -14336,15 +14385,12 @@ Passport Photo &amp; Mobile Number</textarea></div>
 
     function forceLoginModalForGuest(reasonMsg) {
       closeMobileSidebar();
+      const msg = reasonMsg || '🔐 Bina login ke aage use karne ke liye Login zaroori hai! Kripya apna Customer ID aur Mobile Number daal kar Login karein.';
+      setPendingLoginModalNotice(msg);
       if (typeof openUserLoginModal === 'function') {
-        openUserLoginModal();
+        openUserLoginModal(msg);
       }
-      const fb = document.getElementById('login-acc-feedback');
-      if (fb) {
-        fb.style.color = '#dc2626';
-        fb.textContent = reasonMsg || '🔐 Admin ne bina login ke aage use karne ke liye Login compulsory kar diya hai! Kripya apna Customer ID aur Mobile Number daal kar Login karein.';
-      }
-      showToast('🔐 Please Login to continue (Required by Admin).');
+      showToast('🔐 Please Login to continue.');
     }
 
     function recordGuestActivityAndRealtimeUsage(toolId, actionLabel) {
@@ -14426,36 +14472,7 @@ Passport Photo &amp; Mobile Number</textarea></div>
       pushRemotePlanState(st);
     }
 
-    const _origSwitchToolFn = switchTool;
-    switchTool = function(toolId) {
-      if (checkAndRenderUserBanOverlay(readPlanSystemState())) { return; }
-      if (isToolLockedOnIndex(toolId)) {
-        closeMobileSidebar();
-        openLockedOptionModal(toolId);
-        return;
-      }
-      const curSt = readPlanSystemState();
-      if (!isUserLoggedInOnIndex()) {
-        if (isGuestForcedToLoginByAdmin(curSt) && toolId && toolId !== 'user-account' && toolId !== 'subscription-plans' && toolId !== 'privacy-policy' && toolId !== 'contact-us') {
-          recordGuestActivityAndRealtimeUsage(toolId, 'Forced Login Prompt on ' + toolId);
-          forceLoginModalForGuest('🔐 Admin ne bina login ke option use karne par Login compulsory kar diya hai! Kripya Customer ID + Mobile Number se Login karein.');
-          return;
-        }
-        const check = consumeGuestOptionUse(toolId);
-        if (!check.allowed) {
-          recordGuestActivityAndRealtimeUsage(toolId, 'Reached 3-Use Guest Limit on ' + toolId);
-          promptLoginRequiredAfterThreeUses(toolId);
-          return;
-        }
-        recordGuestActivityAndRealtimeUsage(toolId, 'Opened/Used ' + (toolId || 'dashboard'));
-        if (toolId && toolId !== 'dashboard') {
-          showToast(`🔓 Guest use ${GUEST_MAX_USES_PER_OPT - check.remaining}/${GUEST_MAX_USES_PER_OPT} (${check.remaining} free uses left before Login)`);
-        }
-      } else {
-        recordLoggedInRealtimeUsage(toolId, 'Opened/Used ' + (toolId || 'dashboard'));
-      }
-      _origSwitchToolFn(toolId);
-    };
+
     switchTool = function(toolId) {
       if (checkAndRenderUserBanOverlay(readPlanSystemState())) { return; }
       if (isToolLockedOnIndex(toolId)) {
@@ -14825,12 +14842,26 @@ Passport Photo &amp; Mobile Number</textarea></div>
       if (modal) modal.classList.remove('open');
     }
 
-    function openUserLoginModal() {
+    let _pendingLoginModalNotice = '';
+    function setPendingLoginModalNotice(msg) {
+      _pendingLoginModalNotice = msg || '';
+    }
+    function openUserLoginModal(customNotice) {
       const modal = document.getElementById('user-login-modal');
       if (!modal) return;
       document.getElementById('login-acc-cid').value = (localStorage.getItem('dsr_active_user_cid') || '').trim();
       document.getElementById('login-acc-phone').value = (localStorage.getItem('dsr_active_user_phone') || '').trim();
-      document.getElementById('login-acc-feedback').textContent = '';
+      const fb = document.getElementById('login-acc-feedback');
+      const note = customNotice || _pendingLoginModalNotice || '';
+      if (fb) {
+        if (note) {
+          fb.style.color = '#dc2626';
+          fb.textContent = note;
+        } else {
+          fb.textContent = '';
+        }
+      }
+      _pendingLoginModalNotice = '';
       modal.classList.add('open');
     }
 

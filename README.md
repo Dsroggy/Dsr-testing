@@ -1,4 +1,4 @@
-# DSR OGGY — CSC & Cyber Cafe Digital Studio (v115)
+# DSR OGGY — CSC & Cyber Cafe Digital Studio (v116)
 
-## Updates Added in v115
-- **Bot Restricted From Admin Topics on `index.html`**: Removed admin-related instructions from `DSR_BOT_KNOWLEDGE` and quick chips, and added a guard in `buildSmartBotReply` so the bot on `index.html` does not discuss or reveal admin details.
+## Updates Added in v116
+- **Fixed Force Login Enforcement (`index.html` & `admin.html`)**: Resolved `switchTool` declaration override and `openUserLoginModal` message reset so Force Login for guest users (global or per-Guest ID) works reliably on option clicks and live sync, with RTDB + Firestore sync.

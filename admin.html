@@ -2961,6 +2961,14 @@ service cloud.firestore {
       if (rtdbRef) {
         rtdbRef.child('featureControls').set(st.featureControls).catch(() => {});
       }
+      try {
+        if (typeof window.firebase !== 'undefined') {
+          const admApp = firebase.apps.find(a => a.name === 'dsr_admin_app');
+          if (admApp && typeof admApp.firestore === 'function') {
+            admApp.firestore().collection('dsr_csc_suite').doc('planSystem').set({ featureControls: st.featureControls }, { merge: true }).catch(() => {});
+          }
+        }
+      } catch (e) {}
       showAdminToast(forceOn ? '🔐 Force Login ON for bina-login users!' : '🔓 3-Use Guest Mode active!');
     }
 
