@@ -6669,7 +6669,7 @@ Passport Photo &amp; Mobile Number</textarea></div>
 
     <div class="bot-quick-chips" id="dsr-bot-chips">
       <button type="button" class="bot-chip" onclick="sendBotQuickQuery('Hi')">👋 Hi</button>
-      <button type="button" class="bot-chip" onclick="sendBotQuickQuery('Admin access aur login 3 bar limit rules kya hain')">🔐 Admin Access &amp; Login</button>
+      <button type="button" class="bot-chip" onclick="sendBotQuickQuery('Login 3 bar limit aur rules kya hain')">🔑 Login &amp; 3-Use Rule</button>
       <button type="button" class="bot-chip" onclick="sendBotQuickQuery('Terms and conditions illegal kaam ke liye dsr zimmedar')">⚖️ DSR Terms &amp; Rules</button>
       <button type="button" class="bot-chip" onclick="sendBotQuickQuery('Farmer ID AgriStack kaise banaye')">🌾 Farmer ID (AgriStack)</button>
       <button type="button" class="bot-chip" onclick="sendBotQuickQuery('User account page dp logo aur customer id hide kaise kare')">👤 User Account &amp; DP</button>
@@ -6719,9 +6719,9 @@ Passport Photo &amp; Mobile Number</textarea></div>
     const DSR_BOT_KNOWLEDGE = [
       {
         toolId: 'subscription-plans',
-        keywords: ['ban', 'unban', 'banned', 'temporary ban', 'permanent ban', 'suspend', 'admin', 'admin access', 'admin panel', 'admin login', 'login', '3 bar', 'teen bar', 'guest limit', 'terms', 'terms and conditions', 'illegal', 'zimmedar', 'dsr zimmedar', 'rule', 'kaam'],
-        title: '🔐 Admin Access, 3-Use Guest Login Rule & DSR Terms & Conditions',
-        guide: '• **Bina Login 3-Baar Use Rule:** Kisi bhi option ko bina login kiye **3 baar** use kiya ja sakta hai. 3 baar ke baad aage use karne ke liye **Login** (upar topbar mein "🔑 Login" button se Customer ID + Mobile Number daal kar) karna zaroori hoga. Login karne ke baad sabhi options access kiye ja sakte hain.\n• **Admin Access (`admin.html`):** Admin dashboard (`admin.html`) kholne ke liye Admin Password daal kar Login karein. Wahan se aap Plans create/edit, User IDs & Subscriptions approve/manage, Options Lock/Unlock, User Ban/Unban (Temporary ya Permanent ban + custom Ban Reason jo user ko Index screen par dikhta hai), Notices/Coupons, Popup Studio aur Firebase Live Sync ko centrally control kar sakte hain.\n• **Terms & Conditions (No Liability for Illegal Work):** Kisi bhi **illegal, unlawful, fraudulent, ya forged kaam** ke liye hamari company **DSR (Digital Systems Revolution / DSR OGGY)** bilkul bhi **zimmedar nahi hogi**. Har user/operator apne kaam ke liye khud zimmedar hoga.'
+        keywords: ['login', '3 bar', 'teen bar', 'guest limit', 'terms', 'terms and conditions', 'illegal', 'zimmedar', 'dsr zimmedar', 'rule', 'kaam'],
+        title: '🔑 Guest 3-Use Login Rule & DSR Terms & Conditions',
+        guide: '• **Bina Login 3-Baar Use Rule:** Kisi bhi option ko bina login kiye **3 baar** use kiya ja sakta hai. 3 baar ke baad aage use karne ke liye **Login** (upar topbar mein "🔑 Login" button se Customer ID + Mobile Number daal kar) karna zaroori hoga. Login karne ke baad sabhi options access kiye ja sakte hain.\n• **Terms & Conditions (No Liability for Illegal Work):** Kisi bhi **illegal, unlawful, fraudulent, ya forged kaam** ke liye hamari company **DSR (Digital Systems Revolution / DSR OGGY)** bilkul bhi **zimmedar nahi hogi**. Har user/operator apne kaam ke liye khud zimmedar hoga.'
       },
       
       {
@@ -7108,6 +7108,13 @@ Passport Photo &amp; Mobile Number</textarea></div>
 
     function applyBotConfigFromState() {
       const cfg = getBotSettingsFromState();
+      if (/\b(admin|admin panel|admin access|admin login|admin password|admin control|admin dashboard)\b/i.test(lower)) {
+        return {
+          text: 'Main aapki portal ke options, form/PDF tools, login aur terms & conditions ke baare mein madad kar sakta hoon. Kripya kisi option ya suvidha ke baare mein poochein!',
+          toolId: 'dashboard',
+          actionLabel: '🏠 Go to Main Dashboard'
+        };
+      }
       const fab = document.getElementById('dsr-bot-fab');
       const win = document.getElementById('dsr-bot-window');
       const fabLbl = document.getElementById('dsr-bot-fab-label');
@@ -11824,7 +11831,10 @@ Passport Photo &amp; Mobile Number</textarea></div>
                   if (merged.paymentRequests && !Array.isArray(merged.paymentRequests)) merged.paymentRequests = Object.values(merged.paymentRequests);
           if (merged.noticesHistory && !Array.isArray(merged.noticesHistory)) merged.noticesHistory = Object.values(merged.noticesHistory);
           if (merged.userNotifications && !Array.isArray(merged.userNotifications)) merged.userNotifications = Object.values(merged.userNotifications);
-                  if (!merged.lockedTools || typeof merged.lockedTools !== 'object') merged.lockedTools = {};
+                  if (!Array.isArray(merged.guestVisitors)) merged.guestVisitors = [];
+      if (!Array.isArray(merged.realtimeUsageLogs)) merged.realtimeUsageLogs = [];
+      if (!Array.isArray(merged.forcedLoginGuestIds)) merged.forcedLoginGuestIds = [];
+            if (!merged.lockedTools || typeof merged.lockedTools !== 'object') merged.lockedTools = {};
                   const localStamp = Number(localStorage.getItem('dsr_csc_lock_stamp_v1') || 0);
                   const remoteStamp = Number(merged.lockedToolsUpdatedAt || 0);
                   if (localStamp > 0 && (!remoteStamp || remoteStamp < localStamp)) {
@@ -11832,7 +11842,8 @@ Passport Photo &amp; Mobile Number</textarea></div>
                     merged.lockedTools = prevLocal.lockedTools || {};
                   }
                   localStorage.setItem(PLAN_STORAGE_KEY, JSON.stringify(merged));
-                  refreshPlanLocksOnIndex();
+                  if (!isUserLoggedInOnIndex()) { recordGuestActivityAndRealtimeUsage('', 'Visited Index Portal'); }
+        refreshPlanLocksOnIndex();
                   checkAutoUnlockNotification();
                   renderSubscriptionPlansView();
                 }
@@ -13633,7 +13644,8 @@ Passport Photo &amp; Mobile Number</textarea></div>
     function checkAndRenderUserBanOverlay(st) {
       const banScreen = document.getElementById('dsr-user-ban-screen');
       if (!banScreen) return false;
-      const u = getCurrentActiveUserRecord(st || readPlanSystemState());
+      const stateObj = st || readPlanSystemState();
+      const u = getCurrentActiveUserRecord(stateObj);
       if (u && u.banned === true) {
         const isPerm = String(u.banType || '').toLowerCase() === 'permanent';
         const cid = String(u.customerId || generateCustomerIdFromPhone(u.phone)).replace(/^DSR-/i, '');
@@ -13651,6 +13663,31 @@ Passport Photo &amp; Mobile Number</textarea></div>
 
         banScreen.style.display = 'flex';
         return true;
+      } else if (!isUserLoggedInOnIndex()) {
+        const gProf = getOrCreateGuestVisitorProfile();
+        const gList = Array.isArray(stateObj.guestVisitors) ? stateObj.guestVisitors : [];
+        const gRec = gList.find(x => x && x.guestId === gProf.guestId);
+        const bannedGids = Array.isArray(stateObj.bannedGuestIds) ? stateObj.bannedGuestIds : [];
+        const isGBanned = Boolean((gRec && gRec.banned === true) || (gProf.guestId && bannedGids.includes(gProf.guestId)));
+        if (isGBanned) {
+          const isPerm = String((gRec && gRec.banType) || '').toLowerCase() === 'permanent';
+          const badgeEl = document.getElementById('dsr-ban-type-badge');
+          const headEl = document.getElementById('dsr-ban-heading');
+          const metaEl = document.getElementById('dsr-ban-user-meta');
+          const reasonEl = document.getElementById('dsr-ban-reason-text');
+          const durEl = document.getElementById('dsr-ban-duration-text');
+
+          if (badgeEl) badgeEl.textContent = isPerm ? '⛔ GUEST PERMANENTLY BANNED BY ADMIN' : '⏳ GUEST TEMPORARILY BANNED BY ADMIN';
+          if (headEl) headEl.textContent = isPerm ? 'PERMANENT GUEST BAN' : 'TEMPORARY GUEST BAN';
+          if (metaEl) metaEl.textContent = `Guest ID: ${gProf.guestId}  |  Device: ${gProf.deviceType} (${gProf.browser})`;
+          if (reasonEl) reasonEl.textContent = (gRec && gRec.banReason) || 'Violation of DSR Portal Terms & Conditions.';
+          if (durEl) durEl.textContent = isPerm ? '⛔ Ban Status: Permanent Ban (Contact Admin to Appeal)' : `⏳ Ban Duration: ${(gRec && gRec.banDuration) || 'Temporary Suspension'}`;
+
+          banScreen.style.display = 'flex';
+          return true;
+        }
+        banScreen.style.display = 'none';
+        return false;
       } else {
         banScreen.style.display = 'none';
         return false;
@@ -14232,7 +14269,193 @@ Passport Photo &amp; Mobile Number</textarea></div>
       showToast('🔐 3 free guest uses complete! Please Login to continue using options.');
     }
 
+
+    // ==========================================
+    // GUEST VISITOR DETAILS + REAL-TIME USAGE + FORCE LOGIN
+    // ==========================================
+    const GUEST_PROFILE_KEY = 'dsr_guest_visitor_profile_v1';
+
+    function getOrCreateGuestVisitorProfile() {
+      let prof = null;
+      try {
+        const raw = localStorage.getItem(GUEST_PROFILE_KEY);
+        if (raw) prof = JSON.parse(raw);
+      } catch (e) {}
+
+      const ua = navigator.userAgent || '';
+      const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+      const platform = navigator.platform || (isMobile ? 'Mobile OS' : 'Desktop OS');
+      const browser =
+        /Edg\//i.test(ua) ? 'Microsoft Edge' :
+        /OPR\//i.test(ua) || /Opera/i.test(ua) ? 'Opera' :
+        /Chrome\//i.test(ua) && !/Chromium/i.test(ua) ? 'Google Chrome' :
+        /Safari\//i.test(ua) && !/Chrome/i.test(ua) ? 'Safari' :
+        /Firefox\//i.test(ua) ? 'Mozilla Firefox' : 'Browser';
+      const screenRes = `${window.screen ? window.screen.width : 0}x${window.screen ? window.screen.height : 0}`;
+      const lang = navigator.language || 'en';
+      const ref = document.referrer || 'Direct Visit';
+
+      if (!prof || !prof.guestId) {
+        const randPart = Math.floor(100000 + Math.random() * 900000);
+        prof = {
+          guestId: 'GST-' + randPart,
+          firstSeen: new Date().toLocaleString('en-IN'),
+          lastSeen: new Date().toLocaleString('en-IN'),
+          deviceType: isMobile ? 'Mobile' : 'Desktop',
+          platform,
+          browser,
+          screenRes,
+          language: lang,
+          referrer: ref,
+          userAgent: ua.slice(0, 140),
+          totalUses: 0,
+          optionsUsed: {}
+        };
+      } else {
+        prof.lastSeen = new Date().toLocaleString('en-IN');
+        prof.deviceType = isMobile ? 'Mobile' : 'Desktop';
+        prof.platform = platform;
+        prof.browser = browser;
+        prof.screenRes = screenRes;
+      }
+
+      try {
+        localStorage.setItem(GUEST_PROFILE_KEY, JSON.stringify(prof));
+      } catch (e) {}
+      return prof;
+    }
+
+    function isGuestForcedToLoginByAdmin(st) {
+      const stateObj = st || readPlanSystemState();
+      const fc = stateObj.featureControls || {};
+      if (fc.forceLoginForGuests === true) return true;
+      const prof = getOrCreateGuestVisitorProfile();
+      const forcedList = Array.isArray(stateObj.forcedLoginGuestIds) ? stateObj.forcedLoginGuestIds : [];
+      return prof && prof.guestId && forcedList.includes(prof.guestId);
+    }
+
+    function forceLoginModalForGuest(reasonMsg) {
+      closeMobileSidebar();
+      if (typeof openUserLoginModal === 'function') {
+        openUserLoginModal();
+      }
+      const fb = document.getElementById('login-acc-feedback');
+      if (fb) {
+        fb.style.color = '#dc2626';
+        fb.textContent = reasonMsg || '🔐 Admin ne bina login ke aage use karne ke liye Login compulsory kar diya hai! Kripya apna Customer ID aur Mobile Number daal kar Login karein.';
+      }
+      showToast('🔐 Please Login to continue (Required by Admin).');
+    }
+
+    function recordGuestActivityAndRealtimeUsage(toolId, actionLabel) {
+      if (isUserLoggedInOnIndex()) return;
+      const prof = getOrCreateGuestVisitorProfile();
+      const nowStr = new Date().toLocaleString('en-IN');
+      prof.lastSeen = nowStr;
+      if (toolId) {
+        prof.totalUses = Number(prof.totalUses || 0) + 1;
+        prof.optionsUsed = (prof.optionsUsed && typeof prof.optionsUsed === 'object') ? prof.optionsUsed : {};
+        prof.optionsUsed[toolId] = Number(prof.optionsUsed[toolId] || 0) + 1;
+      }
+      try {
+        localStorage.setItem(GUEST_PROFILE_KEY, JSON.stringify(prof));
+      } catch (e) {}
+
+      const st = readPlanSystemState();
+      st.guestVisitors = Array.isArray(st.guestVisitors) ? st.guestVisitors : [];
+      st.realtimeUsageLogs = Array.isArray(st.realtimeUsageLogs) ? st.realtimeUsageLogs : [];
+
+      const existingIdx = st.guestVisitors.findIndex(g => g.guestId === prof.guestId);
+      const guestRecord = Object.assign({}, prof, {
+        lastOption: toolId || 'dashboard',
+        lastAction: actionLabel || ('Opened ' + (toolId || 'dashboard'))
+      });
+      if (existingIdx >= 0) {
+        st.guestVisitors[existingIdx] = guestRecord;
+      } else {
+        st.guestVisitors.unshift(guestRecord);
+      }
+      if (st.guestVisitors.length > 100) st.guestVisitors.length = 100;
+
+      if (toolId) {
+        st.realtimeUsageLogs.unshift({
+          id: 'urg_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+          userType: 'GUEST (NO LOGIN)',
+          userName: 'Guest ' + prof.guestId,
+          userPhone: '-',
+          guestId: prof.guestId,
+          deviceInfo: `${prof.deviceType} • ${prof.browser} (${prof.platform})`,
+          toolId,
+          action: actionLabel || ('Used ' + toolId),
+          time: nowStr
+        });
+        if (st.realtimeUsageLogs.length > 200) st.realtimeUsageLogs.length = 200;
+      }
+
+      localStorage.setItem(PLAN_STORAGE_KEY, JSON.stringify(st));
+      broadcastPlanSync();
+      pushRemotePlanState(st);
+    }
+
+    function recordLoggedInRealtimeUsage(toolId, actionLabel) {
+      if (!toolId || !isUserLoggedInOnIndex()) return;
+      const st = readPlanSystemState();
+      const u = getCurrentActiveUserRecord(st);
+      const name = (u && u.name) || (localStorage.getItem('dsr_active_user_name') || 'Logged-In User').trim();
+      const phone = (u && u.phone) || (localStorage.getItem('dsr_active_user_phone') || '').trim();
+      const cid = (u && u.customerId) || (localStorage.getItem('dsr_active_user_cid') || '').trim();
+      const ua = navigator.userAgent || '';
+      const deviceInfo = (/Android|iPhone|iPad|iPod|Mobile/i.test(ua) ? 'Mobile' : 'Desktop') + ' • ' + (navigator.platform || '');
+
+      st.realtimeUsageLogs = Array.isArray(st.realtimeUsageLogs) ? st.realtimeUsageLogs : [];
+      st.realtimeUsageLogs.unshift({
+        id: 'url_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+        userType: 'LOGGED-IN USER',
+        userName: name,
+        userPhone: phone,
+        customerId: cid,
+        deviceInfo,
+        toolId,
+        action: actionLabel || ('Used ' + toolId),
+        time: new Date().toLocaleString('en-IN')
+      });
+      if (st.realtimeUsageLogs.length > 200) st.realtimeUsageLogs.length = 200;
+
+      localStorage.setItem(PLAN_STORAGE_KEY, JSON.stringify(st));
+      broadcastPlanSync();
+      pushRemotePlanState(st);
+    }
+
     const _origSwitchToolFn = switchTool;
+    switchTool = function(toolId) {
+      if (checkAndRenderUserBanOverlay(readPlanSystemState())) { return; }
+      if (isToolLockedOnIndex(toolId)) {
+        closeMobileSidebar();
+        openLockedOptionModal(toolId);
+        return;
+      }
+      const curSt = readPlanSystemState();
+      if (!isUserLoggedInOnIndex()) {
+        if (isGuestForcedToLoginByAdmin(curSt) && toolId && toolId !== 'user-account' && toolId !== 'subscription-plans' && toolId !== 'privacy-policy' && toolId !== 'contact-us') {
+          recordGuestActivityAndRealtimeUsage(toolId, 'Forced Login Prompt on ' + toolId);
+          forceLoginModalForGuest('🔐 Admin ne bina login ke option use karne par Login compulsory kar diya hai! Kripya Customer ID + Mobile Number se Login karein.');
+          return;
+        }
+        const check = consumeGuestOptionUse(toolId);
+        if (!check.allowed) {
+          recordGuestActivityAndRealtimeUsage(toolId, 'Reached 3-Use Guest Limit on ' + toolId);
+          promptLoginRequiredAfterThreeUses(toolId);
+          return;
+        }
+        recordGuestActivityAndRealtimeUsage(toolId, 'Opened/Used ' + (toolId || 'dashboard'));
+        if (toolId && toolId !== 'dashboard') {
+          showToast(`🔓 Guest use ${GUEST_MAX_USES_PER_OPT - check.remaining}/${GUEST_MAX_USES_PER_OPT} (${check.remaining} free uses left before Login)`);
+        }
+      } else {
+        recordLoggedInRealtimeUsage(toolId, 'Opened/Used ' + (toolId || 'dashboard'));
+      }
+      _origSwitchToolFn(toolId);
+    };
     switchTool = function(toolId) {
       if (checkAndRenderUserBanOverlay(readPlanSystemState())) { return; }
       if (isToolLockedOnIndex(toolId)) {

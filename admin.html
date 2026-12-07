@@ -788,6 +788,18 @@ service cloud.firestore {
       <!-- Useful Index Feature Controls & Portal Switches -->
       <div class="card" style="border-top:4px solid #0b3b75;">
         <h3>🎛️ Useful Portal Feature Controls &amp; Live Switches (Control index.html Behavior)</h3>
+        <div style="background:rgba(29,78,216,0.07); border:1.5px solid rgba(29,78,216,0.3); border-radius:12px; padding:12px 14px; margin-bottom:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div>
+              <strong style="font-size:13px; color:#0b3b75;">🔐 Force Login For Bina-Login (Guest) Users</strong>
+              <div style="font-size:12px; color:var(--text-secondary);">ON karne par bina login aane wale users ko options kholne se pehle Login ke liye force kiya jayega.</div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-accent" onclick="setGuestForceLoginMode(true)">🔐 Force Login ON (All Guests)</button>
+              <button type="button" class="btn btn-success" onclick="setGuestForceLoginMode(false)">🔓 Allow 3-Use Guest Mode</button>
+            </div>
+          </div>
+        </div>
         <div class="form-row">
           <div class="field">
             <label>Portal Theme Control on Index</label>
@@ -1223,7 +1235,88 @@ service cloud.firestore {
           </div>
         </div>
       </div>
-      <!-- Master Printed QR Code Control (Upload Old Printed QR & Change URL Live) -->
+      <!-- Bina Login (Guest) User Details + Real-Time Usage (All Users) -->
+      <div class="card" style="border-top:4px solid #1d4ed8;">
+        <div style="background:rgba(220,38,38,0.06); border:1.5px solid rgba(220,38,38,0.35); border-left:5px solid #dc2626; border-radius:12px; padding:12px 14px; margin-bottom:12px;">
+          <div style="font-size:13px; font-weight:800; color:#dc2626; margin-bottom:8px;">🚫 Guest User Ban / Unban Control (Bina-Login Guest Ko Ban / Unban Karein)</div>
+          <div class="form-row" style="margin-bottom:6px;">
+            <div class="field">
+              <label>Select Guest User *</label>
+              <select id="gban-user-select" onchange="loadSelectedGuestBanDetails()"></select>
+            </div>
+            <div class="field" style="max-width:210px;">
+              <label>Ban Type *</label>
+              <select id="gban-type-inp" onchange="toggleGuestBanDurationField()">
+                <option value="temporary" selected>⏳ Temporary Ban</option>
+                <option value="permanent">⛔ Permanent Ban</option>
+              </select>
+            </div>
+            <div class="field" id="gban-duration-wrap" style="max-width:210px;">
+              <label>Temporary Ban Duration</label>
+              <input type="text" id="gban-duration-inp" value="7 Days (Temporary Guest Ban)" placeholder="e.g. 24 Hours / 7 Days / Till 15 Dec">
+            </div>
+          </div>
+          <div class="form-row" style="margin-bottom:4px;">
+            <div class="field" style="flex:2;">
+              <label>Ban Reason (Guest User Ko Index Screen Par Yahi Reason Dikhega) *</label>
+              <input type="text" id="gban-reason-inp" placeholder="e.g. Misuse of tools / Spam / Violation of DSR Terms & Conditions">
+            </div>
+            <div class="field" style="flex:0; justify-content:flex-end; display:flex; flex-direction:row; gap:6px; align-items:flex-end;">
+              <button type="button" class="btn" style="background:#dc2626; color:#fff; border:none;" onclick="banSelectedGuestFromAdmin()">🚫 Ban Guest</button>
+              <button type="button" class="btn btn-success" onclick="unbanSelectedGuestFromAdmin()">✅ Unban Guest</button>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <div>
+            <h3 style="margin:0; color:#0b3b75;">🕵️ Bina Login (Guest) User Details &amp; Force Login Control</h3>
+            <p style="margin:2px 0 0; font-size:12px; color:var(--text-secondary);">Jo user bina login ke portal par aakar kaam karega uski device/browser/session details aur options usage yahan dikhega — yahin se kisi bhi guest ko Login ke liye force kar sakte hain.</p>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <span id="adm-force-login-status-pill" style="font-size:11.5px; font-weight:800; padding:4px 10px; border-radius:999px; background:#dcfce7; color:#059669;">3-Use Guest Mode</span>
+            <button type="button" class="btn" style="padding:4px 9px; font-size:11px; color:#dc2626;" onclick="clearGuestTelemetryAdmin()">🧹 Clear Guest Logs</button>
+          </div>
+        </div>
+        <div style="overflow-x:auto; max-height:280px; overflow-y:auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Guest ID &amp; Visit Time</th>
+                <th>Device, OS, Browser &amp; Screen</th>
+                <th>Options Used &amp; Total Uses</th>
+                <th>Login Force Status</th>
+                <th>Admin Action</th>
+              </tr>
+            </thead>
+            <tbody id="admin-guest-visitors-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="border-top:4px solid #059669;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <div>
+            <h3 style="margin:0; color:#059669;">📡 Sabka Real-Time Usage (Guest + Logged-In Users Live Activity)</h3>
+            <p style="margin:2px 0 0; font-size:12px; color:var(--text-secondary);">Kaun sa user (Guest ya Logged-In) kis option ko kab open/use kar raha hai uska real-time feed.</p>
+          </div>
+          <button type="button" class="btn" style="padding:4px 9px; font-size:11px; color:#dc2626;" onclick="clearRealtimeUsageLogsAdmin()">🧹 Clear Usage Feed</button>
+        </div>
+        <div style="overflow-x:auto; max-height:280px; overflow-y:auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>User Type &amp; Identity</th>
+                <th>Option / Tool</th>
+                <th>Activity / Device</th>
+              </tr>
+            </thead>
+            <tbody id="admin-realtime-usage-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+            <!-- Master Printed QR Code Control (Upload Old Printed QR & Change URL Live) -->
       <div class="card" style="border-top:4px solid #059669;">
         <h3>🔄 Printed QR Code Master Control (Upload Old Visiting Card QR &amp; Change Redirect URL)</h3>
         <p style="font-size:12.5px; color:var(--text-secondary); margin-bottom:12px;">Visiting card print hone ke baad purana QR photo upload karke ya QR ID daal kar uska destination URL kabhi bhi change karein — QR purana hi rahega aur scan karne par naya URL open hoga.</p>
@@ -1452,7 +1545,10 @@ service cloud.firestore {
                   if (merged.noticesHistory && !Array.isArray(merged.noticesHistory)) merged.noticesHistory = Object.values(merged.noticesHistory);
                   if (merged.userNotifications && !Array.isArray(merged.userNotifications)) merged.userNotifications = Object.values(merged.userNotifications);
                   if (!merged.dynamicQrs || typeof merged.dynamicQrs !== 'object') merged.dynamicQrs = {};
-                  if (!merged.lockedTools || typeof merged.lockedTools !== 'object') merged.lockedTools = {};
+                  if (!Array.isArray(merged.guestVisitors)) merged.guestVisitors = [];
+                  if (!Array.isArray(merged.realtimeUsageLogs)) merged.realtimeUsageLogs = [];
+                  if (!Array.isArray(merged.forcedLoginGuestIds)) merged.forcedLoginGuestIds = [];
+                                    if (!merged.lockedTools || typeof merged.lockedTools !== 'object') merged.lockedTools = {};
                   const localStamp = Number(localStorage.getItem(LOCK_STAMP_KEY) || lastAdminLockTs || 0);
                   const remoteStamp = Number(fsData.lockedToolsUpdatedAt || 0);
                   if (localStamp > 0 && (!remoteStamp || remoteStamp < localStamp)) {
@@ -2852,11 +2948,259 @@ service cloud.firestore {
       showAdminToast(`⏰ Renewal reminder sent to ${userName}!`);
     }
 
+
+    function setGuestForceLoginMode(forceOn) {
+      if (!isAdminAuthenticated) { showAdminToast('🔐 Please login as Admin first.'); return; }
+      const st = getState();
+      st.featureControls = Object.assign({}, st.featureControls || {}, {
+        forceLoginForGuests: Boolean(forceOn),
+        updatedAt: Date.now()
+      });
+      logAdminAudit(forceOn ? 'Enabled Force Login For All Guest Users' : 'Disabled Force Login For Guests (3-Use Mode Active)');
+      setState(st);
+      if (rtdbRef) {
+        rtdbRef.child('featureControls').set(st.featureControls).catch(() => {});
+      }
+      showAdminToast(forceOn ? '🔐 Force Login ON for bina-login users!' : '🔓 3-Use Guest Mode active!');
+    }
+
+    function toggleForceLoginForSpecificGuest(guestId) {
+      if (!isAdminAuthenticated) { showAdminToast('🔐 Please login as Admin first.'); return; }
+      const st = getState();
+      st.forcedLoginGuestIds = Array.isArray(st.forcedLoginGuestIds) ? st.forcedLoginGuestIds : [];
+      const exists = st.forcedLoginGuestIds.includes(guestId);
+      if (exists) {
+        st.forcedLoginGuestIds = st.forcedLoginGuestIds.filter(id => id !== guestId);
+      } else {
+        st.forcedLoginGuestIds.push(guestId);
+      }
+      logAdminAudit((exists ? 'Removed Force Login for ' : 'Forced Login for ') + guestId);
+      setState(st);
+      if (rtdbRef) {
+        rtdbRef.child('forcedLoginGuestIds').set(st.forcedLoginGuestIds).catch(() => {});
+      }
+      showAdminToast(exists ? `🔓 Login force removed for ${guestId}` : `🔐 ${guestId} forced to Login!`);
+    }
+
+    function clearGuestTelemetryAdmin() {
+      if (!isAdminAuthenticated) return;
+      const st = getState();
+      st.guestVisitors = [];
+      st.forcedLoginGuestIds = [];
+      setState(st);
+      if (rtdbRef) {
+        rtdbRef.child('guestVisitors').set([]).catch(() => {});
+        rtdbRef.child('forcedLoginGuestIds').set([]).catch(() => {});
+      }
+      showAdminToast('🧹 Cleared guest visitor records');
+    }
+
+    function clearRealtimeUsageLogsAdmin() {
+      if (!isAdminAuthenticated) return;
+      const st = getState();
+      st.realtimeUsageLogs = [];
+      setState(st);
+      if (rtdbRef) {
+        rtdbRef.child('realtimeUsageLogs').set([]).catch(() => {});
+      }
+      showAdminToast('🧹 Cleared real-time usage feed');
+    }
+
+
+    function toggleGuestBanDurationField() {
+      const bt = document.getElementById('gban-type-inp') ? document.getElementById('gban-type-inp').value : 'temporary';
+      const wrap = document.getElementById('gban-duration-wrap');
+      if (wrap) wrap.style.display = (bt === 'permanent') ? 'none' : '';
+    }
+
+    function populateGuestBanDropdown(st) {
+      const sel = document.getElementById('gban-user-select');
+      if (!sel) return;
+      const prev = sel.value;
+      sel.innerHTML = '<option value="">-- Select Guest User --</option>';
+      (st.guestVisitors || []).forEach(g => {
+        if (!g || !g.guestId) return;
+        const opt = document.createElement('option');
+        opt.value = String(g.guestId).trim();
+        opt.textContent = `${g.banned ? '🚫 [BANNED] ' : '🕵️ '}${g.guestId} (${g.deviceType || 'Device'} • ${g.browser || ''})`;
+        sel.appendChild(opt);
+      });
+      if (prev && Array.from(sel.options).some(o => o.value === prev)) {
+        sel.value = prev;
+      }
+    }
+
+    function loadSelectedGuestBanDetails() {
+      const gid = (document.getElementById('gban-user-select') ? document.getElementById('gban-user-select').value : '').trim();
+      if (!gid) return;
+      const st = getState();
+      const g = (st.guestVisitors || []).find(x => String(x.guestId).trim() === gid);
+      if (!g) return;
+      if (document.getElementById('gban-type-inp')) document.getElementById('gban-type-inp').value = g.banType || 'temporary';
+      if (document.getElementById('gban-duration-inp')) document.getElementById('gban-duration-inp').value = g.banDuration || '7 Days (Temporary Guest Ban)';
+      if (document.getElementById('gban-reason-inp')) document.getElementById('gban-reason-inp').value = g.banReason || '';
+      toggleGuestBanDurationField();
+    }
+
+    function selectGuestForBanAdmin(gid) {
+      const sel = document.getElementById('gban-user-select');
+      if (sel) {
+        sel.value = String(gid).trim();
+        loadSelectedGuestBanDetails();
+      }
+      const rInp = document.getElementById('gban-reason-inp');
+      if (rInp) rInp.focus();
+      showAdminToast('🚫 Enter Guest Ban Type & Reason above, then click Ban Guest');
+    }
+
+    function banSelectedGuestFromAdmin() {
+      if (!isAdminAuthenticated) { showAdminToast('🔐 Please login as Admin first.'); return; }
+      const gid = (document.getElementById('gban-user-select') ? document.getElementById('gban-user-select').value : '').trim();
+      if (!gid) { showAdminToast('Please select a Guest ID to ban.'); return; }
+      const banType = document.getElementById('gban-type-inp') ? document.getElementById('gban-type-inp').value : 'temporary';
+      const banDuration = (document.getElementById('gban-duration-inp') ? document.getElementById('gban-duration-inp').value : '').trim() || '7 Days';
+      const banReason = (document.getElementById('gban-reason-inp') ? document.getElementById('gban-reason-inp').value : '').trim();
+      if (!banReason) {
+        showAdminToast('⚠️ Please enter a Ban Reason so the guest sees why they were banned.');
+        if (document.getElementById('gban-reason-inp')) document.getElementById('gban-reason-inp').focus();
+        return;
+      }
+
+      const st = getState();
+      st.guestVisitors = Array.isArray(st.guestVisitors) ? st.guestVisitors : [];
+      let g = st.guestVisitors.find(x => String(x.guestId).trim() === gid);
+      if (!g) {
+        g = { guestId: gid, firstSeen: new Date().toLocaleString('en-IN') };
+        st.guestVisitors.unshift(g);
+      }
+      g.banned = true;
+      g.banType = banType;
+      g.banDuration = banType === 'permanent' ? 'Permanent (No Expiry)' : banDuration;
+      g.banReason = banReason;
+      g.bannedAt = new Date().toLocaleString('en-IN');
+
+      st.bannedGuestIds = Array.isArray(st.bannedGuestIds) ? st.bannedGuestIds : [];
+      if (!st.bannedGuestIds.includes(gid)) st.bannedGuestIds.push(gid);
+
+      logAdminAudit(`BANNED Guest ${gid} [${banType.toUpperCase()}] Reason: ${banReason}`);
+      setState(st);
+      if (rtdbRef) {
+        rtdbRef.child('guestVisitors').set(st.guestVisitors).catch(() => {});
+        rtdbRef.child('bannedGuestIds').set(st.bannedGuestIds).catch(() => {});
+      }
+      showAdminToast(`🚫 Guest ${gid} has been ${banType === 'permanent' ? 'Permanently' : 'Temporarily'} Banned!`);
+    }
+
+    function unbanSelectedGuestFromAdmin() {
+      const gid = (document.getElementById('gban-user-select') ? document.getElementById('gban-user-select').value : '').trim();
+      if (!gid) { showAdminToast('Please select a Guest ID to unban.'); return; }
+      quickUnbanGuestAdmin(gid);
+    }
+
+    function quickUnbanGuestAdmin(gid) {
+      if (!isAdminAuthenticated) { showAdminToast('🔐 Please login as Admin first.'); return; }
+      const st = getState();
+      st.guestVisitors = Array.isArray(st.guestVisitors) ? st.guestVisitors : [];
+      const g = st.guestVisitors.find(x => String(x.guestId).trim() === String(gid).trim());
+      if (g) {
+        g.banned = false;
+        g.banType = '';
+        g.banDuration = '';
+        g.banReason = '';
+        g.unbannedAt = new Date().toLocaleString('en-IN');
+      }
+      st.bannedGuestIds = (Array.isArray(st.bannedGuestIds) ? st.bannedGuestIds : []).filter(id => id !== String(gid).trim());
+
+      logAdminAudit(`UNBANNED Guest ${gid}`);
+      setState(st);
+      if (rtdbRef) {
+        rtdbRef.child('guestVisitors').set(st.guestVisitors).catch(() => {});
+        rtdbRef.child('bannedGuestIds').set(st.bannedGuestIds).catch(() => {});
+      }
+      showAdminToast(`✅ Guest ${gid} has been Unbanned!`);
+    }
+
+    function renderGuestAndRealtimeUsageAdmin(st) {
+      populateGuestBanDropdown(st);
+      const fc = st.featureControls || {};
+      const globalForce = fc.forceLoginForGuests === true;
+      const forcedIds = Array.isArray(st.forcedLoginGuestIds) ? st.forcedLoginGuestIds : [];
+
+      const statusPill = document.getElementById('adm-force-login-status-pill');
+      if (statusPill) {
+        if (globalForce) {
+          statusPill.textContent = '🔐 FORCE LOGIN: ON (ALL GUESTS)';
+          statusPill.style.background = '#fee2e2';
+          statusPill.style.color = '#dc2626';
+        } else {
+          statusPill.textContent = '🔓 3-USE GUEST MODE (OR PER-GUEST FORCE)';
+          statusPill.style.background = '#dcfce7';
+          statusPill.style.color = '#059669';
+        }
+      }
+
+      const gTbody = document.getElementById('admin-guest-visitors-tbody');
+      if (gTbody) {
+        gTbody.innerHTML = '';
+        const gList = Array.isArray(st.guestVisitors) ? st.guestVisitors : [];
+        if (!gList.length) {
+          gTbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--text-secondary);">Abhi koi bina-login guest activity record nahi hui hai. Jab koi guest index kholega ya option use karega to yahan details dikhengi.</td></tr>';
+        } else {
+          gList.forEach(g => {
+            const isForced = globalForce || forcedIds.includes(g.guestId);
+            const optsObj = (g.optionsUsed && typeof g.optionsUsed === 'object') ? g.optionsUsed : {};
+            const optsSummary = Object.keys(optsObj).map(k => `${k} (${optsObj[k]}x)`).join(', ') || 'Portal Visit Only';
+            const safeGid = String(g.guestId || '').replace(/'/g, '&#39;');
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td><strong>${g.guestId || 'GUEST'}</strong><br><span style="font-size:11px; color:var(--text-secondary);">First: ${g.firstSeen || '-'}<br>Last: ${g.lastSeen || '-'}</span></td>
+              <td style="font-size:11.5px;"><strong>${g.deviceType || 'Device'}</strong> • ${g.browser || '-'}<br><span style="color:var(--text-secondary);">OS: ${g.platform || '-'} | Screen: ${g.screenRes || '-'}<br>Ref: ${String(g.referrer || 'Direct').slice(0, 32)}</span></td>
+              <td style="font-size:11.5px;"><strong>Total Uses: ${Number(g.totalUses || 0)}</strong><br><span style="color:#0b3b75;">${optsSummary}</span></td>
+              <td>
+                ${g.banned ? `<span style="background:#fee2e2;color:#dc2626;font-weight:800;font-size:11px;padding:2px 8px;border-radius:999px;">🚫 ${g.banType === 'permanent' ? 'PERMANENT BAN' : 'TEMP BAN'}</span><br><span style="font-size:11px;color:#991b1b;font-weight:700;">Reason: ${String(g.banReason || 'Policy Violation').replace(/</g, '&lt;')}</span>${g.banType !== 'permanent' && g.banDuration ? `<br><span style="font-size:10.5px;color:var(--text-secondary);">Duration: ${String(g.banDuration).replace(/</g, '&lt;')}</span>` : ''}` : (isForced ? '<span style="background:#fee2e2;color:#dc2626;font-weight:800;font-size:11px;padding:2px 8px;border-radius:999px;">🔐 FORCED TO LOGIN</span>' : '<span style="background:#dcfce7;color:#059669;font-weight:700;font-size:11px;padding:2px 8px;border-radius:999px;">🟢 Guest Allowed</span>')}
+              </td>
+              <td>
+                <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                  ${g.banned
+                    ? `<button type="button" class="btn btn-success" style="padding:4px 8px;font-size:11px;" onclick="quickUnbanGuestAdmin('${safeGid}')">✅ Unban</button>`
+                    : `<button type="button" class="btn" style="padding:4px 8px;font-size:11px;background:#dc2626;color:#fff;border:none;" onclick="selectGuestForBanAdmin('${safeGid}')">🚫 Ban</button>`}
+                  <button type="button" class="btn ${isForced ? 'btn-success' : 'btn-accent'}" style="padding:4px 8px;font-size:11px;" onclick="toggleForceLoginForSpecificGuest('${safeGid}')">${isForced ? '🔓 Allow Guest' : '🔐 Force Login'}</button>
+                </div>
+              </td>
+            `;
+            gTbody.appendChild(tr);
+          });
+        }
+      }
+
+      const uTbody = document.getElementById('admin-realtime-usage-tbody');
+      if (uTbody) {
+        uTbody.innerHTML = '';
+        const logs = Array.isArray(st.realtimeUsageLogs) ? st.realtimeUsageLogs : [];
+        if (!logs.length) {
+          uTbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--text-secondary);">No real-time usage events recorded yet.</td></tr>';
+        } else {
+          logs.slice(0, 60).forEach(item => {
+            const isGuest = String(item.userType || '').includes('GUEST');
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td style="font-size:11px; white-space:nowrap;">${item.time || '-'}</td>
+              <td><span style="background:${isGuest ? '#ffedd5' : '#dbeafe'}; color:${isGuest ? '#ea580c' : '#1d4ed8'}; font-weight:800; font-size:10.5px; padding:2px 7px; border-radius:999px;">${item.userType || 'USER'}</span><br><strong>${item.userName || 'User'}</strong> ${item.userPhone && item.userPhone !== '-' ? `<span style="font-size:11px;color:var(--text-secondary);">(${item.userPhone})</span>` : ''}</td>
+              <td><strong>${item.toolId || '-'}</strong><br><span style="font-size:11px; color:var(--text-secondary);">${item.action || ''}</span></td>
+              <td style="font-size:11px; color:var(--text-secondary);">${item.deviceInfo || '-'}</td>
+            `;
+            uTbody.appendChild(tr);
+          });
+        }
+      }
+    }
+
     function renderAllAdmin() {
       const st = getState();
       populatePlanDropdowns(st);
       renderHelpBotAdminSection(st);
       renderAdminNotificationsSection(st);
+      renderGuestAndRealtimeUsageAdmin(st);
       populateBanUserDropdown(st);
       renderAdminFeatureControls(st);
       renderAdminUiStudioState(st);
