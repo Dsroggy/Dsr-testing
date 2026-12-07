@@ -1136,6 +1136,37 @@ service cloud.firestore {
             <button type="button" class="btn btn-success" onclick="saveOrUpdateUser()">➕ Save / Activate User</button>
           </div>
         </div>
+        <div style="background:rgba(220,38,38,0.06); border:1.5px solid rgba(220,38,38,0.35); border-left:5px solid #dc2626; border-radius:12px; padding:12px 14px; margin-bottom:12px;">
+          <div style="font-size:13px; font-weight:800; color:#dc2626; margin-bottom:8px;">🚫 User Ban / Unban Master Control (Temporary / Permanent + Ban Reason on Index)</div>
+          <div class="form-row" style="margin-bottom:6px;">
+            <div class="field">
+              <label>Select User to Ban / Unban *</label>
+              <select id="ban-user-select" onchange="loadSelectedUserBanDetails()"></select>
+            </div>
+            <div class="field" style="max-width:210px;">
+              <label>Ban Type *</label>
+              <select id="ban-type-inp" onchange="toggleBanDurationField()">
+                <option value="temporary" selected>⏳ Temporary Ban</option>
+                <option value="permanent">⛔ Permanent Ban</option>
+              </select>
+            </div>
+            <div class="field" id="ban-duration-wrap" style="max-width:210px;">
+              <label>Temporary Ban Duration / Until</label>
+              <input type="text" id="ban-duration-inp" value="7 Days (Temporary Suspension)" placeholder="e.g. 24 Hours / 7 Days / Till 15 Dec">
+            </div>
+          </div>
+          <div class="form-row" style="margin-bottom:8px;">
+            <div class="field" style="flex:2;">
+              <label>Ban Reason (User ko Index par yahi reason dikhega) *</label>
+              <input type="text" id="ban-reason-inp" placeholder="e.g. Violation of DSR Terms & Conditions / Illegal document activity / Payment fraud">
+            </div>
+            <div class="field" style="flex:0; justify-content:flex-end; display:flex; flex-direction:row; gap:6px; align-items:flex-end;">
+              <button type="button" class="btn" style="background:#dc2626; color:#fff; border:none;" onclick="banSelectedUserFromAdmin()">🚫 Ban User Now</button>
+              <button type="button" class="btn btn-success" onclick="unbanSelectedUserFromAdmin()">✅ Unban User</button>
+            </div>
+          </div>
+        </div>
+
         <div class="form-row" style="margin-bottom:10px;">
           <div class="field">
             <input type="text" id="usr-search-inp" placeholder="🔍 Search user by Name, Mobile / User ID, or City/Email..." oninput="renderAllAdmin()">
@@ -1250,6 +1281,7 @@ service cloud.firestore {
       { id: 'pdf-editor', label: '✏️ PDF Editor & Unlocker' },
       { id: 'agreement-maker', label: '📜 Agreement Paper Maker' },
       { id: 'affidavit-maker', label: '⚖️ Affidavit & Oath Studio' },
+      { id: 'legal-notice-maker', label: '📩 Legal Notice Writer (PDF)' },
       { id: 'letter-studio', label: '✉️ Letter Ideas & Templates' },
       { id: 'resume-builder', label: '👔 Professional Resume / CV' },
       { id: 'certificate-maker', label: '🏆 Certificate Maker Studio' },
@@ -1316,7 +1348,7 @@ service cloud.firestore {
       lockedTools: {},
       plans: [
         { id: 'plan_basic', name: 'Basic Docs & Print Plan', price: 49, tools: ['letter-studio', 'resume-builder', 'passport-maker', 'photo-sizer', 'img-kb-resizer'] },
-        { id: 'plan_pro', name: 'Pro Legal & PDF Studio Plan', price: 149, tools: ['pdf-editor', 'agreement-maker', 'affidavit-maker', 'pvc-card', 'visiting-card', 'pdf-merge-split', 'pdf-compress', 'img-pdf-convert'] },
+        { id: 'plan_pro', name: 'Pro Legal & PDF Studio Plan', price: 149, tools: ['pdf-editor', 'agreement-maker', 'affidavit-maker', 'legal-notice-maker', 'pvc-card', 'visiting-card', 'pdf-merge-split', 'pdf-compress', 'img-pdf-convert'] },
         { id: 'plan_all', name: 'All-in-One Full Access Plan', price: 299, tools: ALL_TOOLS.map(t => t.id) }
       ],
       users: [],
@@ -1327,6 +1359,10 @@ service cloud.firestore {
         subtitle: 'Official Privacy Policy, Zero Data Leak Guarantee & Refund Promise',
         body: '1. ZERO DATA LEAK & 100% PRIVACY GUARANTEE\nDigital Systems Revolution (DSR OGGY — CSC & Cyber Cafe Digital Studio) respects the privacy and security of every customer and operator. All documents, photos, PDFs, ID cards, agreements, and customer details processed on our platform remain completely private and confidential. We never sell, rent, leak, or share your personal data, uploaded files, or customer records with any unauthorized third party.\n\n2. LOCAL BROWSER PROCESSING & SECURE CLOUD SYNC\n• All PDF editing, password unlocking, passport photo resizing, and document generation happen directly inside your secure browser session.\n• Account and subscription records are protected with encrypted cloud storage so your Customer ID and plan remain safe across sessions.\n\n3. TRANSPARENT REFUND & SUPPORT PROMISE\n• If any technical issue or duplicate payment occurs during subscription activation, Digital Systems Revolution guarantees prompt resolution or full refund verification through our official Admin Support desk.\n• Once a subscription plan is verified and activated, users enjoy uninterrupted access to all included digital tools for the full validity period.\n• For any billing, account, or technical assistance, users can contact us directly via the Contact Us section with their Customer ID and Transaction Reference.\n\n4. FAIR USE & CUSTOMER TRUST COMMITMENT\n• Users are responsible for lawful use of generated forms, letters, and ID printouts in accordance with Indian IT and CSC guidelines.\n• Digital Systems Revolution continuously upgrades security and service quality to ensure zero problems and complete peace of mind.',
         updatedAt: '29/11/2026'
+      },
+      termsAndConditions: {
+        title: 'TERMS & CONDITIONS — DSR (DIGITAL SYSTEMS REVOLUTION)',
+        disclaimer: 'IMPORTANT LEGAL DISCLAIMER: Any illegal, unlawful, forged, fraudulent, or unauthorized activity/work performed by any user or operator is strictly prohibited. DSR (Digital Systems Revolution / DSR OGGY) will NOT be responsible or liable in any way for any illegal work, misuse of tools, or unlawful acts committed by any user.'
       }
     };
 
@@ -2309,6 +2345,107 @@ service cloud.firestore {
       showAdminToast('🗑️ User deleted & synced');
     }
 
+
+    function toggleBanDurationField() {
+      const bt = document.getElementById('ban-type-inp') ? document.getElementById('ban-type-inp').value : 'temporary';
+      const wrap = document.getElementById('ban-duration-wrap');
+      if (wrap) wrap.style.display = (bt === 'permanent') ? 'none' : '';
+    }
+
+    function populateBanUserDropdown(st) {
+      const sel = document.getElementById('ban-user-select');
+      if (!sel) return;
+      const prev = sel.value;
+      sel.innerHTML = '<option value="">-- Select User --</option>';
+      (st.users || []).forEach(u => {
+        const cid = String(u.customerId || generateCustomerIdFromPhone(u.phone)).replace(/^DSR-/i, '');
+        const opt = document.createElement('option');
+        opt.value = String(u.phone).trim();
+        opt.textContent = `${u.banned ? '🚫 [BANNED] ' : '👤 '}${u.name || 'User'} — ${u.phone} (ID: ${cid})`;
+        sel.appendChild(opt);
+      });
+      if (prev && Array.from(sel.options).some(o => o.value === prev)) {
+        sel.value = prev;
+      }
+    }
+
+    function loadSelectedUserBanDetails() {
+      const phone = (document.getElementById('ban-user-select') ? document.getElementById('ban-user-select').value : '').trim();
+      if (!phone) return;
+      const st = getState();
+      const u = (st.users || []).find(x => String(x.phone).trim() === phone);
+      if (!u) return;
+      if (document.getElementById('ban-type-inp')) document.getElementById('ban-type-inp').value = u.banType || 'temporary';
+      if (document.getElementById('ban-duration-inp')) document.getElementById('ban-duration-inp').value = u.banDuration || '7 Days (Temporary Suspension)';
+      if (document.getElementById('ban-reason-inp')) document.getElementById('ban-reason-inp').value = u.banReason || '';
+      toggleBanDurationField();
+    }
+
+    function selectUserForBanAdmin(phone) {
+      const sel = document.getElementById('ban-user-select');
+      if (sel) {
+        sel.value = String(phone).trim();
+        loadSelectedUserBanDetails();
+      }
+      const rInp = document.getElementById('ban-reason-inp');
+      if (rInp) rInp.focus();
+      showAdminToast('🚫 Enter Ban Type & Reason above, then click Ban User Now');
+    }
+
+    function banSelectedUserFromAdmin() {
+      if (!isAdminAuthenticated) { showAdminToast('🔐 Please login as Admin first.'); return; }
+      const phone = (document.getElementById('ban-user-select') ? document.getElementById('ban-user-select').value : '').trim();
+      if (!phone) { showAdminToast('Please select a user to ban.'); return; }
+      const banType = document.getElementById('ban-type-inp') ? document.getElementById('ban-type-inp').value : 'temporary';
+      const banDuration = (document.getElementById('ban-duration-inp') ? document.getElementById('ban-duration-inp').value : '').trim() || '7 Days';
+      const banReason = (document.getElementById('ban-reason-inp') ? document.getElementById('ban-reason-inp').value : '').trim();
+      if (!banReason) {
+        showAdminToast('⚠️ Please enter a Ban Reason so the user sees why they were banned.');
+        if (document.getElementById('ban-reason-inp')) document.getElementById('ban-reason-inp').focus();
+        return;
+      }
+
+      const st = getState();
+      const u = (st.users || []).find(x => String(x.phone).trim() === phone);
+      if (!u) { showAdminToast('User not found.'); return; }
+
+      u.banned = true;
+      u.banType = banType;
+      u.banDuration = banType === 'permanent' ? 'Permanent (No Expiry)' : banDuration;
+      u.banReason = banReason;
+      u.bannedAt = new Date().toLocaleString('en-IN');
+      u.updatedAt = u.bannedAt;
+
+      logAdminAudit(`BANNED User ${u.name} (${u.phone}) [${banType.toUpperCase()}] Reason: ${banReason}`);
+      setState(st);
+      syncUsersDirect(st.users);
+      showAdminToast(`🚫 ${u.name} has been ${banType === 'permanent' ? 'Permanently' : 'Temporarily'} Banned!`);
+    }
+
+    function unbanSelectedUserFromAdmin() {
+      const phone = (document.getElementById('ban-user-select') ? document.getElementById('ban-user-select').value : '').trim();
+      if (!phone) { showAdminToast('Please select a user to unban.'); return; }
+      quickUnbanUserAdmin(phone);
+    }
+
+    function quickUnbanUserAdmin(phone) {
+      if (!isAdminAuthenticated) { showAdminToast('🔐 Please login as Admin first.'); return; }
+      const st = getState();
+      const u = (st.users || []).find(x => String(x.phone).trim() === String(phone).trim());
+      if (!u) return;
+      u.banned = false;
+      u.banType = '';
+      u.banDuration = '';
+      u.banReason = '';
+      u.unbannedAt = new Date().toLocaleString('en-IN');
+      u.updatedAt = u.unbannedAt;
+
+      logAdminAudit(`UNBANNED User ${u.name} (${u.phone})`);
+      setState(st);
+      syncUsersDirect(st.users);
+      showAdminToast(`✅ ${u.name} has been Unbanned & restored!`);
+    }
+
     function toggleUserPaymentReceived(phone) {
       const st = getState();
       const u = (st.users || []).find(x => String(x.phone) === String(phone));
@@ -2324,7 +2461,7 @@ service cloud.firestore {
     function saveHelpBotSettingsAdmin() {
       const enabled = document.getElementById('bot-enabled-inp').value === 'yes';
       const botName = (document.getElementById('bot-name-inp').value || '').trim() || 'DSR Cyber Helper';
-      const greeting = (document.getElementById('bot-greeting-inp').value || '').trim() || 'Hello! Main DSR Cyber ka helper hu 🤖 Aapko kis option ke baare mein help chahiye?';
+      const greeting = (document.getElementById('bot-greeting-inp').value || '').trim() || 'Hello! Main DSR Cyber ka helper hu 🤖 Aapko kisi option, Admin Access, 3-use login rule ya DSR Terms & Conditions ke baare mein help chahiye?';
       const st = getState();
       st.helpBot = Object.assign({}, st.helpBot || {}, { enabled, botName, greeting });
       logAdminAudit(`Updated DSR Helper Bot (${enabled ? 'Enabled' : 'Disabled'} - ${botName})`);
@@ -2526,7 +2663,7 @@ service cloud.firestore {
     function getDefaultNewBadgeMap() {
       const m = {};
       ALL_TOOLS.forEach(t => { m[t.id] = false; });
-      ['farmer-id', 'ration-caste', 'gst-udyam', 'self-attest', 'voter-services', 'scholarship-hub', 'trade-license', 'cm-help', 'job-apply', 'qr-url-updater', 'img-crop-studio', 'banner-maker', 'poster-maker', 'announcement-maker', 'invitation-studio', 'certificate-maker', 'ai-photo-enhancer', 'batch-4k-kb', 'sig-thumb-ext', 'scratch-spot-fix', 'gst-invoice-maker', 'cust-doc-vault', 'daily-closing-sheet', 'pdf-page-stamp', 'form-ready-check'].forEach(id => {
+      ['farmer-id', 'ration-caste', 'gst-udyam', 'self-attest', 'legal-notice-maker', 'voter-services', 'scholarship-hub', 'trade-license', 'cm-help', 'job-apply', 'qr-url-updater', 'img-crop-studio', 'banner-maker', 'poster-maker', 'announcement-maker', 'invitation-studio', 'certificate-maker', 'ai-photo-enhancer', 'batch-4k-kb', 'sig-thumb-ext', 'scratch-spot-fix', 'gst-invoice-maker', 'cust-doc-vault', 'daily-closing-sheet', 'pdf-page-stamp', 'form-ready-check'].forEach(id => {
         if (id in m) m[id] = true;
       });
       return m;
@@ -2720,6 +2857,7 @@ service cloud.firestore {
       populatePlanDropdowns(st);
       renderHelpBotAdminSection(st);
       renderAdminNotificationsSection(st);
+      populateBanUserDropdown(st);
       renderAdminFeatureControls(st);
       renderAdminUiStudioState(st);
       renderAdminNewBadgeSelector(st);
@@ -2841,10 +2979,13 @@ service cloud.firestore {
               </div>
             </td>
             <td>
-              ${u.paymentReceived ? (u.expiresAt && Number(u.expiresAt) < Date.now() ? '🟡 Plan Expired' : '🟢 Active / Plan Unlocked') : '🔴 Locked / Pending'}
-              ${u.expiresAt ? `<br><span style="font-size:10.5px;color:var(--text-secondary);">Exp: ${new Date(Number(u.expiresAt)).toLocaleDateString('en-IN')}</span>` : ''}
+              ${u.banned ? `<span style="display:inline-block; background:#fee2e2; color:#dc2626; font-weight:800; font-size:11px; padding:2px 8px; border-radius:999px;">🚫 ${u.banType === 'permanent' ? 'PERMANENT BAN' : 'TEMP BAN'}</span><br><span style="font-size:11px; color:#991b1b; font-weight:700;">Reason: ${String(u.banReason || 'Policy Violation').replace(/</g, '&lt;')}</span>${u.banType !== 'permanent' && u.banDuration ? `<br><span style="font-size:10.5px; color:var(--text-secondary);">Duration: ${String(u.banDuration).replace(/</g, '&lt;')}</span>` : ''}` : (u.paymentReceived ? (u.expiresAt && Number(u.expiresAt) < Date.now() ? '🟡 Plan Expired' : '🟢 Active / Plan Unlocked') : '🔴 Locked / Pending')}
+              ${!u.banned && u.expiresAt ? `<br><span style="font-size:10.5px;color:var(--text-secondary);">Exp: ${new Date(Number(u.expiresAt)).toLocaleDateString('en-IN')}</span>` : ''}
             </td>
             <td style="display:flex; gap:5px; flex-wrap:wrap;">
+              ${u.banned
+                ? `<button type="button" class="btn btn-success" style="padding:4px 8px; font-size:11px;" onclick="quickUnbanUserAdmin('${safePhone}')">✅ Unban</button>`
+                : `<button type="button" class="btn" style="padding:4px 8px; font-size:11px; background:#dc2626; color:#fff; border:none;" onclick="selectUserForBanAdmin('${safePhone}')">🚫 Ban</button>`}
               <button type="button" class="btn ${u.paymentReceived ? '' : 'btn-success'}" style="padding:4px 8px; font-size:11px;" onclick="toggleUserPaymentReceived('${safePhone}')">${u.paymentReceived ? '🔒 Lock' : '🔓 Unlock'}</button>
               <button type="button" class="btn" style="padding:4px 8px; font-size:11px;" onclick="toggleUserHideCidAdmin('${safePhone}')">${u.hideCustomerId ? '👁️ Show ID' : '🙈 Hide ID'}</button>
               <button type="button" class="btn btn-primary" style="padding:4px 8px; font-size:11px;" onclick="loadUserIntoAdminForm('${safePhone}')">✏️ Edit</button>

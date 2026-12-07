@@ -1117,6 +1117,7 @@
       <div class="nav-section-label">Agreements, Affidavits &amp; Letters</div>
       <button type="button" class="nav-item" data-tool="agreement-maker"><span class="ico">📜</span> Agreement Paper Maker</button>
       <button type="button" class="nav-item" data-tool="affidavit-maker"><span class="ico">⚖️</span> Affidavit &amp; Oath Studio</button>
+      <button type="button" class="nav-item" data-tool="legal-notice-maker"><span class="ico">📩</span> Legal Notice Writer (PDF) <span class="idx-dyn-new-tag" data-for-tool="legal-notice-maker" style="margin-left:auto; background:#dc2626; color:#fff; font-size:10px; font-weight:800; padding:2px 6px; border-radius:999px;">NEW</span></button>
       <button type="button" class="nav-item" data-tool="letter-studio"><span class="ico">✉️</span> Letter Ideas &amp; Templates</button>
       <button type="button" class="nav-item" data-tool="resume-builder"><span class="ico">👔</span> Professional Resume / CV</button>
       <button type="button" class="nav-item" data-tool="certificate-maker"><span class="ico">🏆</span> Certificate Maker Studio <span class="idx-dyn-new-tag" data-for-tool="certificate-maker" style="margin-left:auto; background:#d97706; color:#fff; font-size:10px; font-weight:800; padding:2px 6px; border-radius:999px;">NEW</span></button>
@@ -1367,6 +1368,15 @@
               <p>Name Change, DOB Proof, Address Proof, Study Gap Year, Lost Document/Marksheet Affidavit with Stamp Paper margin &amp; Deponent block.</p>
             </div>
             <span style="font-size:12px; font-weight:700; color:var(--accent-green);">Create Affidavit PDF →</span>
+          </div>
+
+          <div class="hub-card orange" onclick="switchTool('legal-notice-maker')">
+            <div>
+              <div class="hub-icon" style="background:rgba(220,38,38,0.12); color:#dc2626;">📩</div>
+              <h4>Legal Notice Writer &amp; Generator (PDF) <span class="idx-dyn-new-tag" data-for-tool="legal-notice-maker" style="background:#dc2626;color:#fff;font-size:10px;padding:2px 6px;border-radius:999px;vertical-align:middle;">NEW</span></h4>
+              <p>Cheque Bounce (Sec. 138 NI Act), Money Recovery, Tenant Eviction, Defamation, Consumer Dispute &amp; Breach of Contract Legal Notice — instant A4 PDF.</p>
+            </div>
+            <span style="font-size:12px; font-weight:700; color:#dc2626;">Write Legal Notice PDF →</span>
           </div>
 
           <div class="hub-card green" onclick="switchTool('letter-studio')">
@@ -2444,6 +2454,113 @@
             <div class="preview-frame">
               <canvas id="aff-canvas"></canvas>
               <span class="pill-info">Includes Deponent Signature &amp; Verification Block</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4B. LEGAL NOTICE WRITER & GENERATOR STUDIO -->
+      <section class="tool-panel" id="panel-legal-notice-maker">
+        <div class="panel-header">
+          <div>
+            <h2>📩 Legal Notice Writer &amp; Generator (A4 Court/Advocate Format PDF)</h2>
+            <p>Cheque Bounce (Sec. 138 NI Act), Money Recovery, Tenant Eviction, Defamation, Consumer Complaint ya Custom Legal Notice likhein — live preview aur A4 PDF download ke saath.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" onclick="printLegalNoticeDirect()">🖨️ Print Legal Notice</button>
+            <button type="button" class="btn btn-accent" onclick="downloadLegalNoticePdf()">⬇️ Download Legal Notice PDF</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>1. Select Legal Notice Template &amp; Fill Details</h3>
+            <div class="template-chips" id="ln-chips">
+              <button type="button" class="tpl-chip active" onclick="loadLegalNoticeTemplate('cheque', this)">💳 Cheque Bounce (Sec. 138 NI Act)</button>
+              <button type="button" class="tpl-chip" onclick="loadLegalNoticeTemplate('recovery', this)">💰 Money / Loan Recovery Notice</button>
+              <button type="button" class="tpl-chip" onclick="loadLegalNoticeTemplate('eviction', this)">🏠 Tenant Eviction / Rent Default</button>
+              <button type="button" class="tpl-chip" onclick="loadLegalNoticeTemplate('consumer', this)">🛒 Defective Product / Service Refund</button>
+              <button type="button" class="tpl-chip" onclick="loadLegalNoticeTemplate('contract', this)">📄 Breach of Contract / Agreement</button>
+              <button type="button" class="tpl-chip" onclick="loadLegalNoticeTemplate('defamation', this)">⚠️ Defamation / Harassment Cease</button>
+              <button type="button" class="tpl-chip" onclick="loadLegalNoticeTemplate('custom', this)">✍️ Custom Legal Notice</button>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label>Mode of Dispatch</label>
+                <select id="ln-dispatch" onchange="renderLegalNoticePreview()">
+                  <option value="BY REGISTERED POST A/D / SPEED POST / EMAIL" selected>BY REGISTERED POST A/D / SPEED POST / EMAIL</option>
+                  <option value="BY SPEED POST A/D &amp; WHATSAPP">BY SPEED POST A/D &amp; WHATSAPP</option>
+                  <option value="BY HAND / COURIER / REGISTERED POST">BY HAND / COURIER / REGISTERED POST</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Reference No. &amp; Date</label>
+                <input type="text" id="ln-ref-date" value="Ref No: LN/2026/108  |  Date: 07/12/2026" oninput="renderLegalNoticePreview()">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label>Sender / Advocate / Client Header</label>
+                <textarea id="ln-sender" rows="3" oninput="renderLegalNoticePreview()">Adv. S. K. Chakraborty (LL.B.) / On Behalf of Client:
+Sri Rajesh Kumar Ghosh, S/o Late Bimal Ghosh,
+Residing at Station Road, Memari, Purba Bardhaman, WB - 713146</textarea>
+              </div>
+              <div class="field">
+                <label>To (Recipient / Opposite Party Name &amp; Address)</label>
+                <textarea id="ln-recipient" rows="3" oninput="renderLegalNoticePreview()">Sri Subrata Mondal, S/o Sri Kartik Mondal,
+Proprietor of M/s Mondal Traders,
+G.T. Road, Bardhaman, Purba Bardhaman, WB - 713101</textarea>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label>Legal Notice Subject Heading</label>
+                <input type="text" id="ln-subject" oninput="renderLegalNoticePreview()">
+              </div>
+              <div class="field" style="max-width:170px;">
+                <label>Compliance Period</label>
+                <select id="ln-days" onchange="renderLegalNoticePreview()">
+                  <option value="15 days" selected>15 Days (Standard / Sec. 138)</option>
+                  <option value="7 days">7 Days (Urgent)</option>
+                  <option value="30 days">30 Days (Civil / Eviction)</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:8px;">
+              <span style="font-size:11px; font-weight:700; color:var(--text-muted);">⚡ Quick Legal Clause:</span>
+              <button type="button" class="btn" style="padding:3px 8px; font-size:11px;" onclick="insertSnippetIntoField('ln-body', '• Please take notice that failing compliance within the stipulated period, my client shall be constrained to initiate appropriate civil and criminal proceedings entirely at your risk, cost, and consequences.')">+ Court Action Warning</button>
+              <button type="button" class="btn" style="padding:3px 8px; font-size:11px;" onclick="insertSnippetIntoField('ln-body', '• A copy of this Legal Notice is retained in my office for future legal reference and record.')">+ Office Copy Clause</button>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label>Legal Notice Body &amp; Numbered Paragraphs (Fully Editable)</label>
+                <textarea id="ln-body" rows="11" oninput="renderLegalNoticePreview()"></textarea>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label>Signatory / Sender / Advocate Name</label>
+                <input type="text" id="ln-sign" value="Signature of Sender / Advocate (With Seal)" oninput="renderLegalNoticePreview()">
+              </div>
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+              <button type="button" class="btn btn-accent" onclick="downloadLegalNoticePdf()">⬇️ Download Legal Notice A4 PDF</button>
+              <button type="button" class="btn btn-primary" onclick="printLegalNoticeDirect()">🖨️ Print Notice</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>2. Live A4 Legal Notice Preview (300 DPI Crisp Format)</h3>
+            <div class="preview-frame">
+              <canvas id="ln-canvas"></canvas>
+              <span class="pill-info">Ready for Speed Post / Registered A/D &amp; Court Record</span>
             </div>
           </div>
         </div>
@@ -5377,6 +5494,12 @@ We kindly request everyone to avail these digital services with zero waiting tim
           <!-- Read View -->
           <div id="idx-ppol-read-view" style="white-space:pre-line; font-size:14px; line-height:1.75; color:var(--text-primary); background:var(--bg-surface-2); border:1px solid var(--border); border-radius:12px; padding:18px;"></div>
 
+          <div id="idx-terms-illegal-box" style="margin-top:16px; white-space:pre-line; font-size:13.5px; line-height:1.7; color:var(--text-primary); background:rgba(220,38,38,0.06); border:1.5px solid rgba(220,38,38,0.35); border-left:5px solid #dc2626; border-radius:12px; padding:16px;">
+            <strong style="color:#dc2626; font-size:14.5px;">⚖️ TERMS &amp; CONDITIONS — NO LIABILITY FOR ILLEGAL WORK (DSR)</strong>
+            <div style="margin-top:6px;">• Koi bhi <strong>illegal, unlawful, fraudulent, forged, ya unauthorized kaam</strong> karna sakht mana hai.
+• Kisi bhi illegal kaam ya galat istemal ke liye hamari company <strong>DSR (Digital Systems Revolution / DSR OGGY)</strong> kisi bhi tarah se <strong>zimmedar (responsible) nahi hogi</strong>. Poori zimmedari sambandhit user ya operator ki hogi.</div>
+          </div>
+
 
 
           <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
@@ -6546,6 +6669,8 @@ Passport Photo &amp; Mobile Number</textarea></div>
 
     <div class="bot-quick-chips" id="dsr-bot-chips">
       <button type="button" class="bot-chip" onclick="sendBotQuickQuery('Hi')">👋 Hi</button>
+      <button type="button" class="bot-chip" onclick="sendBotQuickQuery('Admin access aur login 3 bar limit rules kya hain')">🔐 Admin Access &amp; Login</button>
+      <button type="button" class="bot-chip" onclick="sendBotQuickQuery('Terms and conditions illegal kaam ke liye dsr zimmedar')">⚖️ DSR Terms &amp; Rules</button>
       <button type="button" class="bot-chip" onclick="sendBotQuickQuery('Farmer ID AgriStack kaise banaye')">🌾 Farmer ID (AgriStack)</button>
       <button type="button" class="bot-chip" onclick="sendBotQuickQuery('User account page dp logo aur customer id hide kaise kare')">👤 User Account &amp; DP</button>
       <button type="button" class="bot-chip" onclick="sendBotQuickQuery('OASIS SVMCM CMO scholarship kaise apply kare')">🎓 Scholarships</button>
@@ -6592,6 +6717,13 @@ Passport Photo &amp; Mobile Number</textarea></div>
     // U. SMART DSR CYBER HELPER BOT (SELF-CONTAINED & 100% RELIABLE)
     // ==========================================
     const DSR_BOT_KNOWLEDGE = [
+      {
+        toolId: 'subscription-plans',
+        keywords: ['ban', 'unban', 'banned', 'temporary ban', 'permanent ban', 'suspend', 'admin', 'admin access', 'admin panel', 'admin login', 'login', '3 bar', 'teen bar', 'guest limit', 'terms', 'terms and conditions', 'illegal', 'zimmedar', 'dsr zimmedar', 'rule', 'kaam'],
+        title: '🔐 Admin Access, 3-Use Guest Login Rule & DSR Terms & Conditions',
+        guide: '• **Bina Login 3-Baar Use Rule:** Kisi bhi option ko bina login kiye **3 baar** use kiya ja sakta hai. 3 baar ke baad aage use karne ke liye **Login** (upar topbar mein "🔑 Login" button se Customer ID + Mobile Number daal kar) karna zaroori hoga. Login karne ke baad sabhi options access kiye ja sakte hain.\n• **Admin Access (`admin.html`):** Admin dashboard (`admin.html`) kholne ke liye Admin Password daal kar Login karein. Wahan se aap Plans create/edit, User IDs & Subscriptions approve/manage, Options Lock/Unlock, User Ban/Unban (Temporary ya Permanent ban + custom Ban Reason jo user ko Index screen par dikhta hai), Notices/Coupons, Popup Studio aur Firebase Live Sync ko centrally control kar sakte hain.\n• **Terms & Conditions (No Liability for Illegal Work):** Kisi bhi **illegal, unlawful, fraudulent, ya forged kaam** ke liye hamari company **DSR (Digital Systems Revolution / DSR OGGY)** bilkul bhi **zimmedar nahi hogi**. Har user/operator apne kaam ke liye khud zimmedar hoga.'
+      },
+      
       {
         toolId: 'notices-board',
         keywords: ['notice', 'notices', 'live notice', 'purana notice', 'announcement', 'broadcast'],
@@ -6700,6 +6832,12 @@ Passport Photo &amp; Mobile Number</textarea></div>
         keywords: ['agreement', 'rent', 'kiraya', 'lease', 'vehicle sale', 'loan agreement', 'stamp', 'witness', 'contract'],
         title: '📜 Legal Agreement Paper Maker (A4 Stamp-Ready PDF)',
         guide: '• Kahan jana hai: Left menu → "📜 Agreement Paper Maker".\n• Kaise kaam karta hai:\n  1. Upar template chips se chunein: House Rent, Shop Lease, Bike/Car Sale, Friendly Loan, ya Service Contract.\n  2. "Stamp Paper Top Margin" dropdown se chunein ki plain A4 chahiye ya ₹10/₹50/₹100/₹500 Stamp Paper ke liye upar khali jagah chhodni hai.\n  3. Execution Date/Place, First Party, Second Party, Clauses aur Witness 1 & 2 edit karein (right side mein live A4 preview dikhega).\n  4. "⬇️ Download Agreement PDF" dabane par ready A4 PDF download hoga.'
+      },
+      {
+        toolId: 'legal-notice-maker',
+        keywords: ['legal notice', 'notice likhne', 'cheque bounce', '138', 'recovery notice', 'eviction notice', 'advocate notice', 'court notice', 'kanuni notice'],
+        title: '📩 Legal Notice Writer & Generator (A4 PDF)',
+        guide: '• Kahan jana hai: Left menu → "📩 Legal Notice Writer (PDF)" (ya Dashboard card).\n• Kaise kaam karta hai:\n  1. Ready templates mein se chunein: Cheque Bounce (Sec. 138 NI Act), Money Recovery, Tenant Eviction, Consumer Refund, Breach of Contract, Defamation, ya Custom Legal Notice.\n  2. Dispatch mode (Registered Post A/D / Speed Post), Reference No., Sender/Advocate details, Recipient details, Compliance Days (7/15/30 days) aur numbered paragraphs edit karein.\n  3. "⬇️ Download Legal Notice PDF" dabane par A4 Legal Notice PDF download ho jayega.'
       },
       {
         toolId: 'affidavit-maker',
@@ -7794,6 +7932,172 @@ Passport Photo &amp; Mobile Number</textarea></div>
       renderAffidavitPreview();
       await canvasToA4Pdf(document.getElementById('aff-canvas'), 'DSR-OGGY-Affidavit.pdf');
       showToast('✅ Affidavit A4 PDF downloaded!');
+    }
+
+    // ==========================================
+    // B2. LEGAL NOTICE WRITER & GENERATOR (PDF)
+    // ==========================================
+    const LEGAL_NOTICE_TEMPLATES = {
+      cheque: {
+        subject: 'LEGAL NOTICE UNDER SECTION 138 OF THE NEGOTIABLE INSTRUMENTS ACT, 1881 FOR DISHONOUR OF CHEQUE',
+        body: `Under instructions from and on behalf of my client named above, I hereby serve upon you the following Legal Notice:\n\n1. That towards discharge of your legally enforceable debt and liability, you issued Cheque No. 458912 dated 20/11/2026 for a sum of Rs. 85,000/- (Rupees Eighty-Five Thousand Only) drawn on State Bank of India, Bardhaman Branch in favour of my client.\n\n2. That my client presented the aforesaid cheque for encashment through his banker, but the same was returned dishonoured/unpaid vide Bank Return Memo dated 25/11/2026 with the remarks "FUNDS INSUFFICIENT".\n\n3. That my client immediately informed you regarding the dishonour of the said cheque and requested payment, but you deliberately avoided making payment on one pretext or another.\n\n4. You are hereby called upon through this Legal Notice to pay the aforesaid cheque amount of Rs. 85,000/- along with notice charges within 15 days from the date of receipt of this notice, failing which my client shall be constrained to file a criminal complaint against you under Section 138 of the Negotiable Instruments Act, 1881 read with relevant provisions of BNS/IPC in the competent Court of Law entirely at your own risk, cost, and consequences.`
+      },
+      recovery: {
+        subject: 'LEGAL NOTICE FOR RECOVERY OF OUTSTANDING DUES / FRIENDLY LOAN AMOUNT',
+        body: `Under instructions from and on behalf of my client named above, I hereby serve upon you the following Legal Notice:\n\n1. That you approached my client and borrowed a sum of Rs. 1,20,000/- (Rupees One Lakh Twenty Thousand Only) via Bank Transfer / UPI on 10/05/2026 with a clear promise to repay the entire amount within 4 months.\n\n2. That despite expiry of the agreed repayment period and repeated personal reminders, phone calls, and messages from my client, you have failed and neglected to repay the said legitimate dues.\n\n3. You are hereby called upon to pay the total outstanding principal sum of Rs. 1,20,000/- along with accrued interest within the stipulated notice period from the receipt of this notice, failing which my client shall institute appropriate Civil Recovery Suit and criminal proceedings for cheating and breach of trust at your sole cost and risk.`
+      },
+      eviction: {
+        subject: 'LEGAL NOTICE FOR TERMINATION OF TENANCY, ARREARS OF RENT & VACANT POSSESSION',
+        body: `Under instructions from and on behalf of my client (Landlord/Owner), I hereby serve upon you the following Legal Notice:\n\n1. That you were inducted as a monthly tenant in respect of the residential/commercial premises situated at Station Road, Memari at a monthly rent of Rs. 6,500/- payable by the 7th day of each English calendar month.\n\n2. That you have defaulted in payment of monthly rent since August 2026 and are currently in arrears of Rs. 26,000/-, and further my client bona fide requires the said premises for personal use and occupation.\n\n3. Your tenancy is hereby terminated upon expiry of the notice period, and you are called upon to clear all arrears of rent and hand over peaceful, vacant physical possession of the tenanted premises to my client, failing which eviction suit for ejectment and mesne profits shall be filed against you.`
+      },
+      consumer: {
+        subject: 'LEGAL NOTICE FOR DEFICIENCY IN SERVICE / DEFECTIVE PRODUCT & REFUND CLAIM',
+        body: `Under instructions from and on behalf of my client, I hereby serve upon you the following Legal Notice:\n\n1. That my client purchased goods / availed services from your establishment vide Invoice No. INV-2026-904 dated 05/11/2026 upon paying full consideration of Rs. 32,500/-.\n\n2. That immediately after delivery, the said product/service was found to be defective and non-functional. Despite lodging written complaints and service tickets, you have failed to replace the defective item or refund the paid amount.\n\n3. You are hereby called upon to refund Rs. 32,500/- along with compensation for mental agony and harassment within the notice period, failing which my client shall file a formal complaint before the District Consumer Disputes Redressal Commission under the Consumer Protection Act, 2019.`
+      },
+      contract: {
+        subject: 'LEGAL NOTICE FOR BREACH OF TERMS & CONDITIONS OF AGREEMENT',
+        body: `Under instructions from and on behalf of my client, I hereby serve upon you the following Legal Notice:\n\n1. That both parties executed a written Agreement dated 15/07/2026 containing binding obligations, delivery timelines, and payment milestones.\n\n2. That my client has duly performed his part of the contract, whereas you have wilfully violated Clauses 3 and 5 of the said Agreement, causing substantial financial loss to my client.\n\n3. You are hereby called upon to rectify the breach and compensate my client for the losses sustained within the notice period, failing which appropriate legal proceedings for specific performance and damages shall be initiated against you.`
+      },
+      defamation: {
+        subject: 'LEGAL NOTICE TO CEASE & DESIST FROM DEFAMATION, FALSE ALLEGATIONS & HARASSMENT',
+        body: `Under instructions from and on behalf of my client, I hereby serve upon you the following Legal Notice:\n\n1. That my client enjoys high respect, goodwill, and reputation in society and professional circles.\n\n2. That you have deliberately circulated false, baseless, and defamatory statements/messages against my client with malicious intent to tarnish my client's image and reputation.\n\n3. You are hereby called upon to immediately cease and desist from making or publishing any further defamatory remarks and tender an unconditional written apology within the notice period, failing which civil suit for damages and criminal defamation proceedings shall be initiated against you.`
+      },
+      custom: {
+        subject: 'LEGAL NOTICE',
+        body: `Under instructions from and on behalf of my client named above, I hereby serve upon you the following Legal Notice:\n\n1. That [State the background facts, dates, transaction/agreement details clearly].\n\n2. That despite repeated requests and reminders, you have failed to comply with your legal obligations.\n\n3. You are hereby called upon to comply with the above demand within the stipulated notice period from the receipt of this notice, failing which my client shall be constrained to initiate appropriate legal proceedings against you in the competent Court of Law at your entire risk, cost, and consequences.`
+      }
+    };
+
+    function loadLegalNoticeTemplate(key, chipEl) {
+      if (chipEl) {
+        document.querySelectorAll('#ln-chips .tpl-chip').forEach(c => c.classList.remove('active'));
+        chipEl.classList.add('active');
+      }
+      const t = LEGAL_NOTICE_TEMPLATES[key] || LEGAL_NOTICE_TEMPLATES.cheque;
+      const subjEl = document.getElementById('ln-subject');
+      const bodyEl = document.getElementById('ln-body');
+      if (subjEl) subjEl.value = t.subject;
+      if (bodyEl) bodyEl.value = t.body;
+      renderLegalNoticePreview();
+    }
+
+    function renderLegalNoticePreview() {
+      const canvas = document.getElementById('ln-canvas');
+      if (!canvas) return;
+      canvas.width = 1240;
+      canvas.height = 1754;
+      const ctx = canvas.getContext('2d');
+
+      // Crisp off-white legal bond surface
+      ctx.fillStyle = '#fcfbf7';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Formal outer legal border
+      ctx.strokeStyle = '#1e293b';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(48, 44, canvas.width - 96, canvas.height - 88);
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(56, 52, canvas.width - 112, canvas.height - 104);
+
+      let y = 98;
+      // Top Dispatch Mode Banner
+      const dispatchTxt = (document.getElementById('ln-dispatch')?.value || 'BY REGISTERED POST A/D / SPEED POST').toUpperCase();
+      ctx.fillStyle = '#991b1b';
+      ctx.textAlign = 'center';
+      ctx.font = '800 18px Arial, sans-serif';
+      ctx.fillText(dispatchTxt, 620, y);
+
+      y += 42;
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '800 32px Georgia, serif';
+      ctx.fillText('LEGAL NOTICE', 620, y);
+
+      ctx.beginPath();
+      ctx.moveTo(460, y + 10);
+      ctx.lineTo(780, y + 10);
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      y += 38;
+      ctx.font = '700 18px Georgia, serif';
+      ctx.fillStyle = '#334155';
+      ctx.fillText(document.getElementById('ln-ref-date')?.value || '', 620, y);
+
+      y += 28;
+      ctx.beginPath();
+      ctx.moveTo(85, y);
+      ctx.lineTo(1155, y);
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // Sender & Recipient Side-by-Side Formal Block
+      y += 32;
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#0b3b75';
+      ctx.font = '800 18px Arial, sans-serif';
+      ctx.fillText('FROM (SENDER / ADVOCATE):', 90, y);
+      ctx.fillText('TO (RECIPIENT / OPPOSITE PARTY):', 640, y);
+
+      y += 26;
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '400 18.5px Georgia, serif';
+      const yLeftEnd = drawWrappedLines(ctx, document.getElementById('ln-sender')?.value || '', 90, y, 510, 26);
+      const yRightEnd = drawWrappedLines(ctx, document.getElementById('ln-recipient')?.value || '', 640, y, 510, 26);
+      y = Math.max(yLeftEnd, yRightEnd) + 18;
+
+      // Subject Box
+      const subjText = 'SUB: ' + (document.getElementById('ln-subject')?.value || '').toUpperCase();
+      ctx.fillStyle = '#f1f5f9';
+      ctx.fillRect(85, y - 16, 1070, 68);
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(85, y - 16, 1070, 68);
+
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '700 18.5px Georgia, serif';
+      y = drawWrappedLines(ctx, subjText, 100, y + 10, 1040, 26) + 26;
+
+      // Salutation
+      ctx.font = '700 20px Georgia, serif';
+      ctx.fillText('Sir / Madam,', 90, y);
+      y += 32;
+
+      // Notice Body
+      const daysVal = document.getElementById('ln-days')?.value || '15 days';
+      const rawBody = (document.getElementById('ln-body')?.value || '').replace(/within the notice period/gi, `within ${daysVal}`);
+      ctx.font = '400 20px Georgia, serif';
+      y = drawWrappedLines(ctx, rawBody, 90, y, 1060, 31);
+
+      // Footer Signature Block
+      y = Math.max(y + 44, 1450);
+      if (y > 1620) y = 1620;
+
+      ctx.textAlign = 'left';
+      ctx.font = '700 18px Georgia, serif';
+      ctx.fillText('Copy Retained for Record.', 90, y + 26);
+
+      ctx.textAlign = 'right';
+      ctx.font = '700 19.5px Georgia, serif';
+      ctx.fillText('______________________________', 1145, y);
+      ctx.fillText(document.getElementById('ln-sign')?.value || 'Signature of Sender / Advocate', 1145, y + 28);
+    }
+
+    async function downloadLegalNoticePdf() {
+      renderLegalNoticePreview();
+      await canvasToA4Pdf(document.getElementById('ln-canvas'), 'DSR-OGGY-Legal-Notice.pdf');
+      showToast('✅ Legal Notice A4 PDF downloaded!');
+    }
+
+    function printLegalNoticeDirect() {
+      renderLegalNoticePreview();
+      const dataUrl = document.getElementById('ln-canvas').toDataURL('image/png');
+      const w = window.open('', '_blank');
+      if (!w) { showToast('Allow popups to print directly, or download PDF.'); return; }
+      w.document.write(`<html><head><title>Print Legal Notice — DSR OGGY</title><style>@page{size:A4;margin:0;}body{margin:0;display:flex;justify-content:center;align-items:center;}img{width:100%;height:auto;}</style></head><body><img src="${dataUrl}" onload="window.print();window.close();"></body></html>`);
+      w.document.close();
     }
 
     // ==========================================
@@ -11344,6 +11648,7 @@ Passport Photo &amp; Mobile Number</textarea></div>
       { id: 'pdf-editor', label: '✏️ PDF Editor & Unlocker' },
       { id: 'agreement-maker', label: '📜 Agreement Paper Maker' },
       { id: 'affidavit-maker', label: '⚖️ Affidavit & Oath Studio' },
+      { id: 'legal-notice-maker', label: '📩 Legal Notice Writer (PDF)' },
       { id: 'letter-studio', label: '✉️ Letter Ideas & Templates' },
       { id: 'resume-builder', label: '👔 Professional Resume / CV' },
       { id: 'certificate-maker', label: '🏆 Certificate Maker Studio' },
@@ -11404,7 +11709,7 @@ Passport Photo &amp; Mobile Number</textarea></div>
           id: 'plan_pro',
           name: 'Pro Legal & PDF Studio Plan',
           price: 149,
-          tools: ['pdf-editor', 'agreement-maker', 'affidavit-maker', 'pvc-card', 'visiting-card', 'pdf-merge-split', 'pdf-compress', 'img-pdf-convert']
+          tools: ['pdf-editor', 'agreement-maker', 'affidavit-maker', 'legal-notice-maker', 'pvc-card', 'visiting-card', 'pdf-merge-split', 'pdf-compress', 'img-pdf-convert']
         },
         {
           id: 'plan_all',
@@ -11420,6 +11725,10 @@ Passport Photo &amp; Mobile Number</textarea></div>
         subtitle: 'Official Privacy Policy, Zero Data Leak Guarantee & Refund Promise',
         body: '1. ZERO DATA LEAK & 100% PRIVACY GUARANTEE\nDigital Systems Revolution (DSR OGGY — CSC & Cyber Cafe Digital Studio) respects the privacy and security of every customer and operator. All documents, photos, PDFs, ID cards, agreements, and customer details processed on our platform remain completely private and confidential. We never sell, rent, leak, or share your personal data, uploaded files, or customer records with any unauthorized third party.\n\n2. LOCAL BROWSER PROCESSING & SECURE CLOUD SYNC\n• All PDF editing, password unlocking, passport photo resizing, and document generation happen directly inside your secure browser session.\n• Account and subscription records are protected with encrypted cloud storage so your Customer ID and plan remain safe across sessions.\n\n3. TRANSPARENT REFUND & SUPPORT PROMISE\n• If any technical issue or duplicate payment occurs during subscription activation, Digital Systems Revolution guarantees prompt resolution or full refund verification through our official Admin Support desk.\n• Once a subscription plan is verified and activated, users enjoy uninterrupted access to all included digital tools for the full validity period.\n• For any billing, account, or technical assistance, users can contact us directly via the Contact Us section with their Customer ID and Transaction Reference.\n\n4. FAIR USE & CUSTOMER TRUST COMMITMENT\n• Users are responsible for lawful use of generated forms, letters, and ID printouts in accordance with Indian IT and CSC guidelines.\n• Digital Systems Revolution continuously upgrades security and service quality to ensure zero problems and complete peace of mind.',
         updatedAt: '29/11/2026'
+      },
+      termsAndConditions: {
+        title: 'TERMS & CONDITIONS — DSR (DIGITAL SYSTEMS REVOLUTION)',
+        disclaimer: 'IMPORTANT LEGAL DISCLAIMER: Any illegal, unlawful, forged, fraudulent, or unauthorized activity/work performed by any user or operator is strictly prohibited. DSR (Digital Systems Revolution / DSR OGGY) will NOT be responsible or liable in any way for any illegal work, misuse of tools, or unlawful acts committed by any user.'
       }
     };
 
@@ -13320,6 +13629,40 @@ Passport Photo &amp; Mobile Number</textarea></div>
       return String(100000 + h);
     }
 
+
+    function checkAndRenderUserBanOverlay(st) {
+      const banScreen = document.getElementById('dsr-user-ban-screen');
+      if (!banScreen) return false;
+      const u = getCurrentActiveUserRecord(st || readPlanSystemState());
+      if (u && u.banned === true) {
+        const isPerm = String(u.banType || '').toLowerCase() === 'permanent';
+        const cid = String(u.customerId || generateCustomerIdFromPhone(u.phone)).replace(/^DSR-/i, '');
+        const badgeEl = document.getElementById('dsr-ban-type-badge');
+        const headEl = document.getElementById('dsr-ban-heading');
+        const metaEl = document.getElementById('dsr-ban-user-meta');
+        const reasonEl = document.getElementById('dsr-ban-reason-text');
+        const durEl = document.getElementById('dsr-ban-duration-text');
+
+        if (badgeEl) badgeEl.textContent = isPerm ? '⛔ PERMANENTLY BANNED BY ADMIN' : '⏳ TEMPORARILY BANNED BY ADMIN';
+        if (headEl) headEl.textContent = isPerm ? 'PERMANENT ACCOUNT BAN' : 'TEMPORARY ACCOUNT BAN';
+        if (metaEl) metaEl.textContent = `User: ${u.name || 'User'}  |  Mobile: ${u.phone || '-'}  |  ID: ${cid}`;
+        if (reasonEl) reasonEl.textContent = u.banReason || 'Violation of DSR Portal Terms & Conditions.';
+        if (durEl) durEl.textContent = isPerm ? '⛔ Ban Status: Permanent Ban (Contact Admin to Appeal)' : `⏳ Ban Duration: ${u.banDuration || 'Temporary Suspension'}`;
+
+        banScreen.style.display = 'flex';
+        return true;
+      } else {
+        banScreen.style.display = 'none';
+        return false;
+      }
+    }
+
+    function logoutBannedUserFromScreen() {
+      logoutCurrentUser();
+      const banScreen = document.getElementById('dsr-user-ban-screen');
+      if (banScreen) banScreen.style.display = 'none';
+    }
+
     function getCurrentActiveUserRecord(st) {
       const phone = (localStorage.getItem('dsr_active_user_phone') || '').trim();
       const cid = (localStorage.getItem('dsr_active_user_cid') || '').trim();
@@ -13567,6 +13910,7 @@ Passport Photo &amp; Mobile Number</textarea></div>
       if (typeof refreshUserNotificationBadge === 'function') {
         refreshUserNotificationBadge();
       }
+      checkAndRenderUserBanOverlay(st);
       const activeUser = getCurrentActiveUserRecord(st);
       const activePlan = activeUser && activeUser.paymentReceived
         ? (st.plans || []).find(p => p.id === activeUser.planId)
@@ -13829,7 +14173,85 @@ Passport Photo &amp; Mobile Number</textarea></div>
       }
     }
 
+
+    // ==========================================
+    // GUEST 3-USE LIMIT BEFORE LOGIN + T&C GUARD
+    // ==========================================
+    const GUEST_USAGE_KEY = 'dsr_guest_option_usage_v1';
+    const GUEST_MAX_USES_PER_OPT = 3;
+
+    function isUserLoggedInOnIndex() {
+      const p = (localStorage.getItem('dsr_active_user_phone') || '').trim();
+      const cid = (localStorage.getItem('dsr_active_user_cid') || '').trim();
+      return Boolean(p || cid);
+    }
+
+    function getGuestUsageMap() {
+      try {
+        const raw = localStorage.getItem(GUEST_USAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return (parsed && typeof parsed === 'object') ? parsed : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveGuestUsageMap(map) {
+      try {
+        localStorage.setItem(GUEST_USAGE_KEY, JSON.stringify(map || {}));
+      } catch (e) {}
+    }
+
+    function consumeGuestOptionUse(toolId) {
+      if (isUserLoggedInOnIndex()) return { allowed: true, remaining: 999 };
+      if (!toolId || toolId === 'dashboard' || toolId === 'user-account' || toolId === 'subscription-plans' || toolId === 'privacy-policy' || toolId === 'contact-us' || toolId === 'notices-board') {
+        return { allowed: true, remaining: GUEST_MAX_USES_PER_OPT };
+      }
+      const map = getGuestUsageMap();
+      const used = Number(map[toolId] || 0);
+      if (used >= GUEST_MAX_USES_PER_OPT) {
+        return { allowed: false, remaining: 0 };
+      }
+      const nextUsed = used + 1;
+      map[toolId] = nextUsed;
+      saveGuestUsageMap(map);
+      const rem = Math.max(0, GUEST_MAX_USES_PER_OPT - nextUsed);
+      return { allowed: true, remaining: rem };
+    }
+
+    function promptLoginRequiredAfterThreeUses(toolId) {
+      closeMobileSidebar();
+      if (typeof openUserLoginModal === 'function') {
+        openUserLoginModal();
+      }
+      const fb = document.getElementById('login-acc-feedback');
+      if (fb) {
+        fb.style.color = '#dc2626';
+        fb.textContent = '⚠️ Bina login ke is option ka 3-baar ka limit poora ho gaya hai! Aage use karne ke liye Login karein (login ke baad sabhi options khul jayenge). Note: Kisi bhi illegal kaam ke liye DSR zimmedar nahi hoga.';
+      }
+      showToast('🔐 3 free guest uses complete! Please Login to continue using options.');
+    }
+
     const _origSwitchToolFn = switchTool;
+    switchTool = function(toolId) {
+      if (checkAndRenderUserBanOverlay(readPlanSystemState())) { return; }
+      if (isToolLockedOnIndex(toolId)) {
+        closeMobileSidebar();
+        openLockedOptionModal(toolId);
+        return;
+      }
+      if (!isUserLoggedInOnIndex()) {
+        const check = consumeGuestOptionUse(toolId);
+        if (!check.allowed) {
+          promptLoginRequiredAfterThreeUses(toolId);
+          return;
+        }
+        if (toolId && toolId !== 'dashboard') {
+          showToast(`🔓 Guest use ${GUEST_MAX_USES_PER_OPT - check.remaining}/${GUEST_MAX_USES_PER_OPT} (${check.remaining} free uses left before Login)`);
+        }
+      }
+      _origSwitchToolFn(toolId);
+    };
     switchTool = function(toolId) {
       if (isToolLockedOnIndex(toolId)) {
         closeMobileSidebar();
@@ -15573,6 +15995,13 @@ Passport Photo &amp; Mobile Number</textarea></div>
           openLockedOptionModal(tid);
           return;
         }
+        if (typeof isUserLoggedInOnIndex === 'function' && !isUserLoggedInOnIndex() && typeof consumeGuestOptionUse === 'function') {
+          const gChk = consumeGuestOptionUse(tid);
+          if (!gChk.allowed) {
+            promptLoginRequiredAfterThreeUses(tid);
+            return;
+          }
+        }
         document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.tool === tid));
         document.querySelectorAll('.tool-panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + tid));
         if (tid === 'subscription-plans') {
@@ -15673,6 +16102,13 @@ Passport Photo &amp; Mobile Number</textarea></div>
         ctx.fillStyle = '#0f172a';
         ctx.font = '400 21px Arial, sans-serif';
         let y = drawWrappedLines(ctx, pp.body || DEFAULT_PLAN_SYSTEM.privacyPolicy.body, 75, 290, 1090, 34);
+        y += 22;
+        ctx.fillStyle = '#991b1b';
+        ctx.font = '800 20px Arial, sans-serif';
+        y = drawWrappedLines(ctx, '5. TERMS & CONDITIONS — NO RESPONSIBILITY FOR ILLEGAL WORK (DSR)', 75, y, 1090, 30);
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '600 18.5px Arial, sans-serif';
+        y = drawWrappedLines(ctx, 'Any illegal, unlawful, fraudulent, or unauthorized activity is strictly prohibited. Our company DSR (Digital Systems Revolution / DSR OGGY) is NOT responsible or liable in any way for any illegal work or misuse performed by any user.', 75, y, 1090, 28);
 
         // Official Stamp / Signature Footer
         y = Math.max(y + 70, 1520);
@@ -15716,6 +16152,7 @@ Passport Photo &amp; Mobile Number</textarea></div>
 
     loadAgreementTemplate('rent');
     loadAffidavitTemplate('name');
+      if (typeof loadLegalNoticeTemplate === 'function') loadLegalNoticeTemplate('cheque');
     filterLetterIdeas();
     renderResumePreview();
     renderSchemesGrid();
@@ -17998,7 +18435,7 @@ Passport Photo &amp; Mobile Number</textarea></div>
     let activeHubCat = 'all';
     const HUB_CAT_MAP = {
       govt: ['cyber-help', 'govt-schemes', 'scholarship-hub', 'trade-license', 'cm-help', 'job-apply', 'passport-apply', 'pan-apply', 'aadhaar-service', 'voter-services', 'ration-caste', 'gst-udyam', 'dbt-link'],
-      docs: ['pdf-editor', 'agreement-maker', 'affidavit-maker', 'letter-studio', 'resume-builder', 'pdf-merge-split', 'pdf-compress', 'img-pdf-convert', 'self-attest', 'privacy-policy'],
+      docs: ['pdf-editor', 'agreement-maker', 'affidavit-maker', 'legal-notice-maker', 'letter-studio', 'resume-builder', 'pdf-merge-split', 'pdf-compress', 'img-pdf-convert', 'self-attest', 'privacy-policy'],
       design: ['passport-maker', 'img-crop-studio', 'logo-maker', 'banner-maker', 'leaflet-maker', 'poster-maker', 'announcement-maker', 'invitation-studio', 'visiting-card', 'qr-url-updater', 'photo-sizer', 'pvc-card', 'img-kb-resizer'],
       cafe: ['subscription-plans', 'cafe-billing', 'form-checklist', 'status-tracker', 'rate-combos', 'profit-ledger', 'staff-shifts', 'white-label', 'contact-us']
     };
@@ -18650,6 +19087,34 @@ Passport Photo &amp; Mobile Number</textarea></div>
     #dsr-idx-pop-x:hover { background: #ef4444 !important; color: #ffffff !important; }
     #dsr-idx-pop-close-btn:hover { opacity: 1 !important; }
   </style>
+
+  <!-- FULL-SCREEN USER BAN OVERLAY (TEMPORARY / PERMANENT BAN + REASON) -->
+  <div id="dsr-user-ban-screen" style="display:none; position:fixed; inset:0; z-index:1000000; background:radial-gradient(circle at top, #7f1d1d 0%, #1a0404 62%, #050101 100%); color:#ffffff; align-items:center; justify-content:center; padding:24px; text-align:center; overflow-y:auto;">
+    <div style="max-width:580px; width:100%; background:rgba(15, 23, 42, 0.95); border:2.5px solid #ef4444; border-radius:24px; padding:34px 26px; box-shadow:0 24px 60px rgba(0,0,0,0.82);">
+      <img src="dsr-logo.jpg" alt="DSR OGGY" style="width:86px; height:86px; border-radius:50%; object-fit:contain; background:#ffffff; padding:4px; border:3px solid #ef4444; margin:0 auto 14px; display:block;">
+      <div id="dsr-ban-type-badge" style="display:inline-block; background:rgba(239,68,68,0.22); border:1px solid #f87171; color:#fecaca; font-size:12px; font-weight:900; padding:5px 14px; border-radius:999px; letter-spacing:0.6px; margin-bottom:12px;">
+        🚫 ACCOUNT SUSPENDED / BANNED
+      </div>
+      <div style="font-size:46px; margin-bottom:6px;">⛔</div>
+      <h1 id="dsr-ban-heading" style="font-size:25px; font-weight:900; color:#ffffff; margin-bottom:8px; line-height:1.25;">YOUR ACCOUNT HAS BEEN BANNED</h1>
+      <div id="dsr-ban-user-meta" style="font-size:13px; color:#fca5a5; font-weight:700; margin-bottom:14px;">User: -</div>
+
+      <div style="background:rgba(220,38,38,0.14); border:1.5px solid rgba(248,113,113,0.45); border-radius:14px; padding:14px 16px; text-align:left; margin-bottom:14px;">
+        <div style="font-size:11.5px; font-weight:800; color:#fca5a5; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:4px;">📋 Ban Reason (Admin Remark):</div>
+        <div id="dsr-ban-reason-text" style="font-size:14.5px; font-weight:700; color:#ffffff; line-height:1.55;">Violation of DSR Portal Terms &amp; Conditions.</div>
+        <div id="dsr-ban-duration-text" style="font-size:12.5px; font-weight:700; color:#fde047; margin-top:8px;">⏳ Duration: Temporary</div>
+      </div>
+
+      <p style="font-size:12.5px; color:#cbd5e1; line-height:1.55; margin-bottom:18px;">
+        Note: Kisi bhi illegal ya unauthorized kaam ke liye company <strong>DSR (Digital Systems Revolution)</strong> zimmedar nahi hogi. Agar aapko lagta hai yeh ban galti se hua hai, to Admin se sampark karein.
+      </p>
+
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <button type="button" class="btn" style="background:#ef4444; color:#ffffff; border:none; padding:10px 18px; font-weight:800;" onclick="logoutBannedUserFromScreen()">🚪 Logout Account</button>
+        <button type="button" class="btn" style="background:rgba(255,255,255,0.12); color:#ffffff; border:1px solid rgba(255,255,255,0.28); padding:10px 16px;" onclick="pullRemotePlanState().then(()=>refreshPlanLocksOnIndex())">🔄 Check Unban Status</button>
+      </div>
+    </div>
+  </div>
 
   <!-- FULL-SCREEN WEBSITE STATUS OVERLAYS (MAINTENANCE / WEBSITE DOWNTIME / SERVER DOWN) -->
   <div id="dsr-maintenance-screen" style="display:none; position:fixed; inset:0; z-index:999999; background:radial-gradient(circle at top, #0b3b75 0%, #050a18 65%, #02040a 100%); color:#ffffff; align-items:center; justify-content:center; padding:24px; text-align:center; overflow-y:auto;">
