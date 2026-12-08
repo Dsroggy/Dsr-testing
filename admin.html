@@ -1101,7 +1101,62 @@ service cloud.firestore {
         </div>
       </div>
 
-      <!-- Users & Assigned Plans Manager -->
+      <!-- Data Entry Salary & Shortfall Admin Control -->
+      <div class="card" style="border-top:4px solid #0b3b75;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <div>
+            <h3 style="margin:0; color:#0b3b75;">💼 Data Entry Salary &amp; Shortfall Records (Admin Access)</h3>
+            <p style="margin:2px 0 0; font-size:12px; color:var(--text-secondary);">Operators ki target vs actual entries, kitni entry kam aayi aur kitni final salary banegi — yahan se dekhein, bonus/cut adjust karein ya clear karein.</p>
+          </div>
+          <button type="button" class="btn" style="padding:4px 9px; font-size:11px; color:#dc2626;" onclick="clearDataEntrySalaryAdmin()">🧹 Clear Salary Logs</button>
+        </div>
+        <div style="overflow-x:auto; max-height:260px; overflow-y:auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Operator &amp; Period</th>
+                <th>Target / Actual</th>
+                <th>Kam Aayi (Shortfall)</th>
+                <th>Salary Cut</th>
+                <th>Final Salary</th>
+                <th>Admin Action</th>
+              </tr>
+            </thead>
+            <tbody id="admin-des-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+            <!-- Excel-Style Work Ledger & Monthly / Per-Person Hisab (Admin Access) -->
+      <div class="card" style="border-top:4px solid #059669;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <div>
+            <h3 style="margin:0; color:#059669;">📊 Excel-Style Work Ledger &amp; Monthly / Per-Person Hisab (Admin Access)</h3>
+            <p style="margin:2px 0 0; font-size:12px; color:var(--text-secondary);">Mahine mein kitna kaam hua, kisne kitna kaam kiya aur sab entries — Admin yahan se dekh, PDF download ya clear kar sakta hai.</p>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" style="padding:4px 9px; font-size:11.5px;" onclick="downloadAdminExcelHisabPdf()">⬇️ Download Hisab PDF</button>
+            <button type="button" class="btn" style="padding:4px 9px; font-size:11.5px; color:#dc2626;" onclick="clearAdminExcelHisab()">🧹 Clear Hisab</button>
+          </div>
+        </div>
+        <div id="admin-ewl-summary-box" style="margin-bottom:10px; font-size:12.5px;"></div>
+        <div style="overflow-x:auto; max-height:250px; overflow-y:auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Date &amp; Month</th>
+                <th>Kisne Kaam Kiya</th>
+                <th>Kaam</th>
+                <th>Qty / Rate</th>
+                <th>Amount (₹)</th>
+              </tr>
+            </thead>
+            <tbody id="admin-ewl-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+            <!-- Users & Assigned Plans Manager -->
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
           <h3 style="margin:0;">👥 Created Users &amp; Master Plan Control (Full Control: Activate Any Plan, Lock/Unlock, Edit, Delete)</h3>
@@ -1412,6 +1467,9 @@ service cloud.firestore {
       { id: 'voter-services', label: '🗳️ Voter Services (ECI / Form / PDF)' },
       { id: 'dbt-link', label: '🏦 DBT Bank Link' },
       { id: 'farmer-id', label: '🌾 Farmer ID (AgriStack)' },
+      { id: 'annapurna-yuvashakti', label: '🌾 Annapurna & Yuva Shakti Portal' },
+      { id: 'data-entry-salary', label: '💼 Data Entry Salary & Shortfall' },
+      { id: 'excel-work-ledger', label: '📊 Excel-Style Data & Monthly Hisab' },
       { id: 'user-account', label: '👤 User Account & Profile Page' },
       { id: 'ration-caste', label: '🍚 Ration Card & Caste/Income Cert' },
       { id: 'gst-udyam', label: '🏢 MSME Udyam & GST Registration' },
@@ -3203,6 +3261,120 @@ service cloud.firestore {
       }
     }
 
+    function renderDataEntrySalaryAdminTable(st) {
+      const tbody = document.getElementById('admin-des-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+      const logs = Array.isArray(st.dataEntrySalaryLogs) ? st.dataEntrySalaryLogs : [];
+      if (!logs.length) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--text-secondary);">No data entry salary calculations saved yet. Index ke "Data Entry Salary & Shortfall" option se save karne par yahan dikhega.</td></tr>';
+        return;
+      }
+      logs.forEach(item => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${String(item.name || 'Operator').replace(/</g, '&lt;')}</strong><br><span style="font-size:11px; color:var(--text-secondary);">${String(item.period || '-').replace(/</g, '&lt;')} • ${item.time || ''}</span></td>
+          <td>${Number(item.actualCount || 0)} / ${Number(item.targetCount || 0)}</td>
+          <td><strong style="color:#dc2626;">${Number(item.shortfallCount || 0)}</strong> (${item.shortfallPct || 0}% kam)</td>
+          <td style="color:#ea580c; font-weight:700;">-₹${Number(item.salaryDiff || 0).toLocaleString('en-IN')}</td>
+          <td style="color:#059669; font-weight:800;">₹${Number(item.finalSalary || 0).toLocaleString('en-IN')}</td>
+          <td><button type="button" class="btn" style="padding:3px 8px; font-size:11px; color:#dc2626;" onclick="deleteDataEntrySalaryItemAdmin('${item.id}')">🗑️</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function deleteDataEntrySalaryItemAdmin(id) {
+      if (!isAdminAuthenticated) return;
+      const st = getState();
+      st.dataEntrySalaryLogs = (st.dataEntrySalaryLogs || []).filter(x => x.id !== id);
+      setState(st);
+      if (rtdbRef) rtdbRef.child('dataEntrySalaryLogs').set(st.dataEntrySalaryLogs).catch(() => {});
+      showAdminToast('🗑️ Deleted salary log');
+    }
+
+    function clearDataEntrySalaryAdmin() {
+      if (!isAdminAuthenticated) return;
+      const st = getState();
+      st.dataEntrySalaryLogs = [];
+      setState(st);
+      if (rtdbRef) rtdbRef.child('dataEntrySalaryLogs').set([]).catch(() => {});
+      showAdminToast('🧹 Cleared data entry salary logs');
+    }
+
+    function renderExcelWorkAdminSection(st) {
+      const rows = Array.isArray(st.excelWorkRows) ? st.excelWorkRows : [];
+      const byMonth = {};
+      const byPerson = {};
+      for (const r of rows) {
+        const m = r.month || (r.date ? r.date.slice(0, 7) : 'Unknown');
+        if (!byMonth[m]) byMonth[m] = { qty: 0, amt: 0 };
+        byMonth[m].qty += Number(r.qty || 1);
+        byMonth[m].amt += Number(r.amount || 0);
+
+        const p = r.worker || 'Unassigned';
+        if (!byPerson[p]) byPerson[p] = { qty: 0, amt: 0 };
+        byPerson[p].qty += Number(r.qty || 1);
+        byPerson[p].amt += Number(r.amount || 0);
+      }
+
+      const sumBox = document.getElementById('admin-ewl-summary-box');
+      if (sumBox) {
+        const mTxt = Object.keys(byMonth).map(k => `${k}: ${byMonth[k].qty} kaam (₹${byMonth[k].amt.toLocaleString('en-IN')})`).join(' | ') || 'None';
+        const pTxt = Object.keys(byPerson).map(k => `${k}: ${byPerson[k].qty} kaam (₹${byPerson[k].amt.toLocaleString('en-IN')})`).join(' | ') || 'None';
+        sumBox.innerHTML =
+          `<div><strong>📅 Monthly Hisab:</strong> ${mTxt}</div>` +
+          `<div><strong>👤 Per-Person Hisab:</strong> ${pTxt}</div>`;
+      }
+
+      const tbody = document.getElementById('admin-ewl-tbody');
+      if (tbody) {
+        tbody.innerHTML = '';
+        if (!rows.length) {
+          tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--text-secondary);">No work ledger rows yet.</td></tr>';
+        } else {
+          rows.forEach(r => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td>${r.date || '-'} (${r.month || '-'})</td>
+              <td><strong>${String(r.worker || '').replace(/</g, '&lt;')}</strong></td>
+              <td>${String(r.work || '').replace(/</g, '&lt;')}</td>
+              <td>${Number(r.qty || 1)} × ₹${Number(r.rate || 0)}</td>
+              <td><strong>₹${Number(r.amount || 0).toLocaleString('en-IN')}</strong></td>
+            `;
+            tbody.appendChild(tr);
+          });
+        }
+      }
+    }
+
+    async function downloadAdminExcelHisabPdf() {
+      if (!isAdminAuthenticated) { showAdminToast('🔐 Please login as Admin first.'); return; }
+      const st = getState();
+      const rows = Array.isArray(st.excelWorkRows) ? st.excelWorkRows : [];
+      const pdfRows = rows.map(r => ({
+        heading: `${r.date || '-'} [${r.month || '-'}] — ${r.worker || 'User'}: ${r.work || 'Work'}`,
+        badge: `Qty: ${r.qty || 1} | Rs. ${Number(r.amount || 0).toLocaleString('en-IN')}`,
+        detail: `Rate: Rs. ${r.rate || 0} | Logged: ${r.createdAt || '-'}`
+      }));
+      const bytes = await buildAdminReportPdfBytes(
+        'DSR DIGITAL SYSTEMS REVOLUTION - ADMIN WORK LEDGER & MONTHLY HISAB',
+        `Generated: ${new Date().toLocaleString('en-IN')} | Total Entries: ${rows.length}`,
+        pdfRows
+      );
+      triggerAdminPdfBlob(bytes, 'DSR-Admin-Work-Hisab.pdf');
+      showAdminToast('⬇️ Admin Work Hisab PDF downloaded!');
+    }
+
+    function clearAdminExcelHisab() {
+      if (!isAdminAuthenticated) return;
+      const st = getState();
+      st.excelWorkRows = [];
+      setState(st);
+      if (rtdbRef) rtdbRef.child('excelWorkRows').set([]).catch(() => {});
+      showAdminToast('🧹 Cleared work ledger in Admin');
+    }
+
     function renderAllAdmin() {
       const st = getState();
       populatePlanDropdowns(st);
@@ -3382,7 +3554,9 @@ service cloud.firestore {
           `<div><strong>Net Profit:</strong> <span style="color:#059669;font-weight:800;">₹${net.toLocaleString('en-IN')}</span></div>`;
       }
 
-      const kpiRow = document.getElementById('admin-kpi-row');
+      renderDataEntrySalaryAdminTable(st);
+      renderExcelWorkAdminSection(st);
+            const kpiRow = document.getElementById('admin-kpi-row');
       if (kpiRow) {
         const usersArr = Array.isArray(st.users) ? st.users : [];
         const activeUsersCnt = usersArr.filter(u => u.paymentReceived && (!u.expiresAt || Number(u.expiresAt) > Date.now())).length;

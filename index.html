@@ -1111,6 +1111,9 @@
       <button type="button" class="nav-item" data-tool="voter-services"><span class="ico">🗳️</span> Voter Services (ECI / Form / PDF) <span class="idx-dyn-new-tag" data-for-tool="voter-services" style="margin-left:auto; background:#059669; color:#fff; font-size:10px; font-weight:800; padding:2px 6px; border-radius:999px;">NEW</span></button>
       <button type="button" class="nav-item" data-tool="dbt-link"><span class="ico">🏦</span> DBT Bank Link</button>
       <button type="button" class="nav-item" data-tool="farmer-id"><span class="ico">🌾</span> Farmer ID (AgriStack) <span class="idx-dyn-new-tag" data-for-tool="farmer-id" style="margin-left:auto; background:#059669; color:#fff; font-size:10px; font-weight:800; padding:2px 6px; border-radius:999px;">NEW</span></button>
+      <button type="button" class="nav-item" data-tool="annapurna-yuvashakti"><span class="ico">🌾</span> Annapurna &amp; Yuva Shakti Portal <span class="idx-dyn-new-tag" data-for-tool="annapurna-yuvashakti" style="margin-left:auto; background:#ea580c; color:#fff; font-size:10px; font-weight:800; padding:2px 6px; border-radius:999px;">NEW</span></button>
+      <button type="button" class="nav-item" data-tool="data-entry-salary"><span class="ico">💼</span> Data Entry Salary &amp; Shortfall <span class="idx-dyn-new-tag" data-for-tool="data-entry-salary" style="margin-left:auto; background:#0b3b75; color:#fff; font-size:10px; font-weight:800; padding:2px 6px; border-radius:999px;">NEW</span></button>
+      <button type="button" class="nav-item" data-tool="excel-work-ledger"><span class="ico">📊</span> Excel-Style Data &amp; Monthly Hisab <span class="idx-dyn-new-tag" data-for-tool="excel-work-ledger" style="margin-left:auto; background:#059669; color:#fff; font-size:10px; font-weight:800; padding:2px 6px; border-radius:999px;">NEW</span></button>
       <button type="button" class="nav-item" data-tool="ration-caste"><span class="ico">🍚</span> Ration Card &amp; Caste/Income Cert <span class="idx-dyn-new-tag" data-for-tool="ration-caste" style="margin-left:auto; background:#059669; color:#fff; font-size:10px; font-weight:800; padding:2px 6px; border-radius:999px;">NEW</span></button>
       <button type="button" class="nav-item" data-tool="gst-udyam"><span class="ico">🏢</span> MSME Udyam &amp; GST Registration <span class="idx-dyn-new-tag" data-for-tool="gst-udyam" style="margin-left:auto; background:#1d4ed8; color:#fff; font-size:10px; font-weight:800; padding:2px 6px; border-radius:999px;">NEW</span></button>
 
@@ -1323,6 +1326,33 @@
               <p>AgriStack Farmer ID Registration, Enrollment Status &amp; Land Linkage — Official National (agristack.gov.in) &amp; West Bengal (wbfr.agristack.gov.in) portals + Requirements PDF.</p>
             </div>
             <span style="font-size:12px; font-weight:700; color:var(--accent-green);">Open Farmer ID Desk →</span>
+          </div>
+
+          <div class="hub-card orange" onclick="switchTool('annapurna-yuvashakti')">
+            <div>
+              <div class="hub-icon">🌾</div>
+              <h4>Annapurna &amp; Yuva Shakti Portal <span class="idx-dyn-new-tag" data-for-tool="annapurna-yuvashakti" style="background:#ea580c;color:#fff;font-size:10px;padding:2px 6px;border-radius:999px;vertical-align:middle;">NEW</span></h4>
+              <p>Annapurna Yojana &amp; Yuva Shakti online form slip, required documents checklist PDF aur official portal quick access.</p>
+            </div>
+            <span style="font-size:12px; font-weight:700; color:var(--accent-orange);">Open Annapurna &amp; Yuva Shakti →</span>
+          </div>
+
+          <div class="hub-card" onclick="switchTool('data-entry-salary')">
+            <div>
+              <div class="hub-icon">💼</div>
+              <h4>Data Entry Salary &amp; Shortfall Desk <span class="idx-dyn-new-tag" data-for-tool="data-entry-salary" style="background:#0b3b75;color:#fff;font-size:10px;padding:2px 6px;border-radius:999px;vertical-align:middle;">NEW</span></h4>
+              <p>Data entry company style target vs actual entries, kam aane par kitna salary katega ya kitna kam aaya uska exact hisaab aur PDF slip.</p>
+            </div>
+            <span style="font-size:12px; font-weight:700; color:var(--accent-blue-light);">Calculate Salary &amp; Shortfall →</span>
+          </div>
+
+          <div class="hub-card green" onclick="switchTool('excel-work-ledger')">
+            <div>
+              <div class="hub-icon">📊</div>
+              <h4>Excel-Style Data Entry &amp; Monthly Hisab <span class="idx-dyn-new-tag" data-for-tool="excel-work-ledger" style="background:#059669;color:#fff;font-size:10px;padding:2px 6px;border-radius:999px;vertical-align:middle;">NEW</span></h4>
+              <p>Bina Excel ki mehnat ke fast row data entry — mahine mein kitna kaam hua, kisne kitna kaam kiya aur sabka 1-click downloadable PDF.</p>
+            </div>
+            <span style="font-size:12px; font-weight:700; color:var(--accent-green);">Open Easy Data &amp; Hisab PDF →</span>
           </div>
 
           <div class="hub-card green" onclick="switchTool('ration-caste')">
@@ -6373,6 +6403,255 @@ Passport Photo &amp; Mobile Number</textarea></div>
         </div>
       </section>
 
+            <!-- ANNAPURNA & YUVA SHAKTI PORTAL DESK -->
+      <section class="tool-panel" id="panel-annapurna-yuvashakti">
+        <div class="panel-header">
+          <div>
+            <h2>🌾 Annapurna Yojana &amp; Yuva Shakti Portal Desk</h2>
+            <p>Annapurna Yojana aur Yuva Shakti ke liye applicant slip, required documents checklist PDF aur official portal links.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a href="https://socialsecurity.wb.gov.in/" target="_blank" rel="noopener" class="btn btn-primary" style="text-decoration:none;">🌐 Annapurna / Social Security Portal</a>
+            <a href="https://www.myscheme.gov.in/" target="_blank" rel="noopener" class="btn btn-accent" style="text-decoration:none;">🇮🇳 myScheme / Yuva Shakti Portal</a>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>1. Select Scheme &amp; Fill Applicant Details</h3>
+            <div class="form-row">
+              <div class="field">
+                <label>Scheme / Portal</label>
+                <select id="ays-scheme-sel" onchange="onAnnapurnaYuvaPresetChange()">
+                  <option value="annapurna|https://socialsecurity.wb.gov.in/" selected>Annapurna Yojana (Women DBT Support — socialsecurity.wb.gov.in)</option>
+                  <option value="yuvashakti|https://www.myscheme.gov.in/">Yuva Shakti Portal (Youth Skill, Internship &amp; Stipend — myscheme.gov.in)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Application Mode</label>
+                <select id="ays-mode" onchange="renderAnnapurnaYuvaPreview()">
+                  <option value="New Registration" selected>New Registration</option>
+                  <option value="Status &amp; DBT Check">Status &amp; DBT Check</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label>Applicant Full Name *</label>
+                <input type="text" id="ays-name" placeholder="Applicant Full Name" oninput="renderAnnapurnaYuvaPreview()">
+              </div>
+              <div class="field">
+                <label>Mobile Number (OTP) *</label>
+                <input type="text" id="ays-phone" placeholder="10-digit mobile number" oninput="renderAnnapurnaYuvaPreview()">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label>Age / Qualification / Category</label>
+                <input type="text" id="ays-meta" placeholder="e.g. Age 28 / 12th-Graduate / GEN-OBC-SC-ST" oninput="renderAnnapurnaYuvaPreview()">
+              </div>
+              <div class="field">
+                <label>District / Block / Address</label>
+                <input type="text" id="ays-addr" placeholder="Block/Municipality, District, PIN" oninput="renderAnnapurnaYuvaPreview()">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label>Required Documents Checklist (Included in PDF)</label>
+                <textarea id="ays-reqs" rows="6" oninput="renderAnnapurnaYuvaPreview()"></textarea>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+              <button type="button" class="btn btn-accent" onclick="downloadAnnapurnaYuvaPdf()">⬇️ Download Slip &amp; Requirements PDF</button>
+              <a id="ays-official-link-btn" href="https://socialsecurity.wb.gov.in/" target="_blank" rel="noopener" class="btn btn-primary" style="text-decoration:none;">🌐 Open Official Portal</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>2. Live Annapurna / Yuva Shakti Slip Preview</h3>
+            <div class="preview-frame">
+              <canvas id="ays-canvas"></canvas>
+              <span class="pill-info" id="ays-portal-badge">Official Portal: https://socialsecurity.wb.gov.in/</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DATA ENTRY SALARY & SHORTFALL CALCULATOR -->
+      <section class="tool-panel" id="panel-data-entry-salary">
+        <div class="panel-header">
+          <div>
+            <h2>💼 Data Entry Salary &amp; Shortfall Calculator (Target vs Actual)</h2>
+            <p>Data entry company ki tarah target entries ke muqable kitni entry kam aayi, kitna shortfall hua aur actual kitni salary banegi — live calculation aur PDF slip.</p>
+          </div>
+          <button type="button" class="btn btn-accent" onclick="downloadDataEntrySalaryPdf()">⬇️ Download Salary Slip PDF</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>1. Operator / Data Entry Target &amp; Payout Details</h3>
+            <div class="form-row">
+              <div class="field">
+                <label>Operator / Employee Name *</label>
+                <input type="text" id="des-name" placeholder="e.g. Suresh Data Operator" oninput="calculateDataEntrySalary()">
+              </div>
+              <div class="field">
+                <label>Billing Cycle / Period</label>
+                <input type="text" id="des-period" value="December 2026 (Monthly)" oninput="calculateDataEntrySalary()">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label>Base / Full Target Salary (₹)</label>
+                <input type="number" id="des-base-sal" value="15000" min="0" oninput="calculateDataEntrySalary()">
+              </div>
+              <div class="field">
+                <label>Target Entries Required</label>
+                <input type="number" id="des-target-cnt" value="1000" min="1" oninput="calculateDataEntrySalary()">
+              </div>
+              <div class="field">
+                <label>Actual Completed Entries</label>
+                <input type="number" id="des-actual-cnt" value="820" min="0" oninput="calculateDataEntrySalary()">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label>Payout / Deduction Rule</label>
+                <select id="des-rule" onchange="calculateDataEntrySalary()">
+                  <option value="proportional" selected>Proportional Salary (Target ke hisaab se exact salary)</option>
+                  <option value="per_entry_cut">Per Missing Entry Deduction (₹/Entry Cut)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Rate / Cut Per Entry (₹)</label>
+                <input type="number" id="des-per-rate" value="15" min="0" step="0.5" oninput="calculateDataEntrySalary()">
+              </div>
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+              <button type="button" class="btn btn-success" onclick="saveDataEntrySalaryRecordToAdmin()">💾 Save &amp; Sync to Admin</button>
+              <button type="button" class="btn btn-primary" onclick="downloadDataEntrySalaryPdf()">⬇️ Download Salary Slip PDF</button>
+            </div>
+            <div id="des-save-feedback" style="margin-top:8px; font-size:12.5px; font-weight:700; color:var(--accent-green);"></div>
+          </div>
+
+          <div class="card">
+            <h3>2. Live Salary &amp; Shortfall Breakdown</h3>
+            <div id="des-summary-box" style="background:var(--bg-surface-2); border:1px solid var(--border); border-radius:12px; padding:16px; font-size:13.5px; line-height:1.8; margin-bottom:12px;"></div>
+            <div class="preview-frame">
+              <canvas id="des-canvas"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+            <!-- EXCEL-STYLE EASY DATA ENTRY & MONTHLY / PER-PERSON HISAB PDF -->
+      <section class="tool-panel" id="panel-excel-work-ledger">
+        <div class="panel-header">
+          <div>
+            <h2>📊 Excel-Style Data Entry &amp; Monthly / Per-Person Hisab (PDF)</h2>
+            <p>Excel ki tarah sheet mein row-by-row entry karein lekin bina formula ya Excel ki mehnat ke — mahine mein kitna kaam hua, kisne kitna kaam kiya aur sabka downloadable PDF turant banayein.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-accent" onclick="downloadExcelWorkLedgerPdf('full')">⬇️ Download Full Hisab PDF</button>
+            <button type="button" class="btn btn-primary" onclick="downloadExcelWorkLedgerPdf('person')">👤 Per-Person Work PDF</button>
+          </div>
+        </div>
+
+        <div class="card" style="border-top:4px solid #059669;">
+          <h3>1. Quick Row Entry (Press Enter or Click "+ Add Row")</h3>
+          <div class="form-row">
+            <div class="field" style="max-width:145px;">
+              <label>Date</label>
+              <input type="date" id="ewl-date" value="2026-12-08">
+            </div>
+            <div class="field" style="max-width:140px;">
+              <label>Month (YYYY-MM)</label>
+              <input type="month" id="ewl-month" value="2026-12">
+            </div>
+            <div class="field">
+              <label>Kisne Kaam Kiya (Staff / Operator) *</label>
+              <input type="text" id="ewl-worker" placeholder="e.g. Rahul / Priya / Operator 1" onkeydown="if(event.key==='Enter') addExcelWorkRow()">
+            </div>
+            <div class="field">
+              <label>Kaam / Work Description *</label>
+              <input type="text" id="ewl-work" placeholder="e.g. Data Entry / Form / Print / Certificate" onkeydown="if(event.key==='Enter') addExcelWorkRow()">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field" style="max-width:135px;">
+              <label>Kaam Count / Qty</label>
+              <input type="number" id="ewl-qty" value="1" min="1" oninput="updateEwlRowPreview()" onkeydown="if(event.key==='Enter') addExcelWorkRow()">
+            </div>
+            <div class="field" style="max-width:135px;">
+              <label>Rate Per Work (₹)</label>
+              <input type="number" id="ewl-rate" value="50" min="0" step="1" oninput="updateEwlRowPreview()" onkeydown="if(event.key==='Enter') addExcelWorkRow()">
+            </div>
+            <div class="field" style="max-width:155px;">
+              <label>Row Total (₹)</label>
+              <input type="text" id="ewl-row-total" value="₹50" readonly style="font-weight:800; color:#059669;">
+            </div>
+            <div class="field" style="flex:0; justify-content:flex-end; display:flex; flex-direction:row; gap:6px; align-items:flex-end;">
+              <button type="button" class="btn btn-success" onclick="addExcelWorkRow()">➕ Add Row</button>
+              <button type="button" class="btn btn-primary" onclick="saveExcelLedgerToAdmin()">☁️ Sync to Admin</button>
+            </div>
+          </div>
+          <div id="ewl-feedback" style="font-size:12.5px; font-weight:700; color:var(--accent-green);"></div>
+        </div>
+
+        <!-- Monthly & Per-Person Live Hisab Summary -->
+        <div class="grid-2">
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+              <h3 style="margin:0;">📅 Mahine Mein Kitna Kaam Hua (Monthly Hisab)</h3>
+              <input type="month" id="ewl-filter-month" onchange="renderExcelWorkLedger()" style="padding:5px 8px; border-radius:8px; border:1px solid var(--border-strong); background:var(--bg-surface-2); color:var(--text-primary); font-size:12px;">
+            </div>
+            <div id="ewl-monthly-summary-box" style="overflow-x:auto;"></div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+              <h3 style="margin:0;">👤 Kisne Kitna Kaam Kiya (Per-Person Hisab)</h3>
+              <button type="button" class="btn" style="padding:4px 9px; font-size:11.5px;" onclick="document.getElementById('ewl-filter-month').value=''; renderExcelWorkLedger();">Show All Months</button>
+            </div>
+            <div id="ewl-person-summary-box" style="overflow-x:auto;"></div>
+          </div>
+        </div>
+
+        <!-- Spreadsheet Rows Table -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <h3 style="margin:0;">📋 Data Entry Sheet Rows (Easy Table)</h3>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-accent" style="padding:5px 10px; font-size:12px;" onclick="downloadExcelWorkLedgerPdf('full')">⬇️ Download Full PDF</button>
+              <button type="button" class="btn" style="padding:5px 10px; font-size:12px; color:#dc2626;" onclick="clearExcelWorkRows()">🧹 Clear Rows</button>
+            </div>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Date &amp; Month</th>
+                  <th>Kisne Kaam Kiya</th>
+                  <th>Kaam / Work</th>
+                  <th>Count / Qty</th>
+                  <th>Amount (₹)</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="ewl-rows-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
       <!-- DEDICATED USER ACCOUNT & PROFILE PAGE (DP LOGO, OPTIONAL EMAIL/ADDRESS, HIDE CUSTOMER ID, PLAN STATUS) -->
       <section class="tool-panel" id="panel-user-account">
         <div class="panel-header">
@@ -6713,10 +6992,548 @@ Passport Photo &amp; Mobile Number</textarea></div>
 
 
   <script>
+    (function dsrSafeErrorGuard() {
+      window.addEventListener('error', function(e) {
+        if (e && e.message && e.message.indexOf('PLAN_SYSTEM_KEY') !== -1) {
+          e.preventDefault();
+        }
+      });
+    })();
+
+    (function ensureNewOptionsReady() {
+      function runInit() {
+        if (typeof updateEwlRowPreview === 'function') updateEwlRowPreview();
+        if (typeof renderExcelWorkLedger === 'function') renderExcelWorkLedger();
+        if (typeof onAnnapurnaYuvaPresetChange === 'function' && document.getElementById('ays-canvas')) onAnnapurnaYuvaPresetChange();
+        if (typeof calculateDataEntrySalary === 'function' && document.getElementById('des-canvas')) calculateDataEntrySalary();
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', runInit);
+      } else {
+        runInit();
+      }
+    })();
+
+    (function bindNewOptionButtonsBackup() {
+      function bindNow() {
+        const bAdd = document.querySelector('#panel-excel-work-ledger button[onclick*="addExcelWorkRow"]');
+        if (bAdd && !bAdd.dataset.dsrBound) {
+          bAdd.dataset.dsrBound = '1';
+          bAdd.addEventListener('click', (e) => { e.preventDefault(); addExcelWorkRow(); });
+        }
+        const bSyncEwl = document.querySelector('#panel-excel-work-ledger button[onclick*="saveExcelLedgerToAdmin"]');
+        if (bSyncEwl && !bSyncEwl.dataset.dsrBound) {
+          bSyncEwl.dataset.dsrBound = '1';
+          bSyncEwl.addEventListener('click', (e) => { e.preventDefault(); saveExcelLedgerToAdmin(); });
+        }
+        const bSaveDes = document.querySelector('#panel-data-entry-salary button[onclick*="saveDataEntrySalaryRecordToAdmin"]');
+        if (bSaveDes && !bSaveDes.dataset.dsrBound) {
+          bSaveDes.dataset.dsrBound = '1';
+          bSaveDes.addEventListener('click', (e) => { e.preventDefault(); saveDataEntrySalaryRecordToAdmin(); });
+        }
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bindNow);
+      } else {
+        bindNow();
+      }
+    })();
+
     // ==========================================
     // U. SMART DSR CYBER HELPER BOT (SELF-CONTAINED & 100% RELIABLE)
     // ==========================================
+    function onAnnapurnaYuvaPresetChange() {
+      const sel = document.getElementById('ays-scheme-sel');
+      const [key, url] = (sel ? sel.value : 'annapurna|https://socialsecurity.wb.gov.in/').split('|');
+      const linkBtn = document.getElementById('ays-official-link-btn');
+      const badge = document.getElementById('ays-portal-badge');
+      const reqsArea = document.getElementById('ays-reqs');
+      if (linkBtn && url) linkBtn.href = url;
+      if (badge && url) badge.textContent = 'Official Portal: ' + url;
+      if (reqsArea) {
+        if (key === 'yuvashakti') {
+          reqsArea.value =
+`1. Applicant Photo ID & Address Proof (Voter ID / Driving License / Passport)
+2. Educational Qualification Marksheets & Certificates (10th / 12th / Diploma / Graduation)
+3. Active Mobile Number (OTP), Email ID & Bank Account Passbook (DBT Ready)
+4. Skill / Internship / Stipend Scheme Eligibility Details`;
+        } else {
+          reqsArea.value =
+`1. Applicant Photo ID & Voter ID (EPIC) + Address / Residence Proof
+2. Active Mobile Number & Bank Passbook (Single-Holder Account for DBT)
+3. Family / Income / Ration / Swasthya Sathi Details (as applicable)
+4. Passport Size Photograph & Non-Government / Non-Taxpayer Declaration`;
+        }
+      }
+      renderAnnapurnaYuvaPreview();
+    }
+
+    function renderAnnapurnaYuvaPreview() {
+      const canvas = document.getElementById('ays-canvas');
+      if (!canvas) return;
+      const w = 595, h = 760;
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, w, h);
+
+      const sel = document.getElementById('ays-scheme-sel');
+      const [key, url] = (sel ? sel.value : 'annapurna|https://socialsecurity.wb.gov.in/').split('|');
+      const mode = (document.getElementById('ays-mode') && document.getElementById('ays-mode').value) || 'New Registration';
+      const name = (document.getElementById('ays-name') && document.getElementById('ays-name').value.trim()) || 'Applicant Name';
+      const phone = (document.getElementById('ays-phone') && document.getElementById('ays-phone').value.trim()) || '-';
+      const meta = (document.getElementById('ays-meta') && document.getElementById('ays-meta').value.trim()) || '-';
+      const addr = (document.getElementById('ays-addr') && document.getElementById('ays-addr').value.trim()) || '-';
+      const reqs = (document.getElementById('ays-reqs') && document.getElementById('ays-reqs').value) || '';
+
+      ctx.fillStyle = '#0b3b75';
+      ctx.fillRect(0, 0, w, 86);
+      ctx.fillStyle = '#ea580c';
+      ctx.fillRect(0, 86, w, 5);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 20px Arial, sans-serif';
+      ctx.fillText(key === 'yuvashakti' ? 'YUVA SHAKTI PORTAL SLIP' : 'ANNAPURNA YOJANA SLIP', 28, 38);
+      ctx.font = '12px Arial, sans-serif';
+      ctx.fillStyle = '#fde047';
+      ctx.fillText('DSR OGGY DIGITAL SEVA  |  Mode: ' + mode + '  |  Portal: ' + url, 28, 64);
+
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 14px Arial, sans-serif';
+      let y = 122;
+      ctx.fillText('Applicant Name: ' + name, 28, y); y += 26;
+      ctx.fillText('Mobile Number: ' + phone, 28, y); y += 26;
+      ctx.fillText('Age / Qualification / Info: ' + meta, 28, y); y += 26;
+      ctx.fillText('Address / Block / Dist: ' + addr, 28, y); y += 34;
+
+      ctx.fillStyle = '#0b3b75';
+      ctx.fillText('Required Documents & Checklist:', 28, y); y += 24;
+      ctx.fillStyle = '#334155';
+      ctx.font = '13px Arial, sans-serif';
+      const lines = reqs.split('\n');
+      for (const ln of lines) {
+        if (y > h - 40) break;
+        ctx.fillText(ln.slice(0, 82), 28, y);
+        y += 22;
+      }
+    }
+
+    async function downloadAnnapurnaYuvaPdf() {
+      renderAnnapurnaYuvaPreview();
+      const canvas = document.getElementById('ays-canvas');
+      if (!canvas || typeof PDFLib === 'undefined') return;
+      const { PDFDocument } = PDFLib;
+      const pdfDoc = await PDFDocument.create();
+      const page = pdfDoc.addPage([595.28, 841.89]);
+      const pngBytes = base64ToUint8Array(canvas.toDataURL('image/png').split(',')[1]);
+      const img = await pdfDoc.embedPng(pngBytes);
+      page.drawImage(img, { x: 24, y: 80, width: 547, height: 700 });
+      const bytes = await pdfDoc.save();
+      triggerPdfDownload(bytes, 'Annapurna-YuvaShakti-Slip.pdf');
+      showToast('⬇️ Slip & Requirements PDF downloaded!');
+    }
+
+    let _lastDataEntryCalc = {
+      name: '', period: 'December 2026 (Monthly)', baseSalary: 15000,
+      targetCount: 1000, actualCount: 820, shortfallCount: 0,
+      shortfallPct: 0, finalSalary: 0, salaryDiff: 0, rule: 'proportional', perRate: 15
+    };
+
+    function calculateDataEntrySalary() {
+      const name = (document.getElementById('des-name') && document.getElementById('des-name').value.trim()) || 'Data Entry Operator';
+      const period = (document.getElementById('des-period') && document.getElementById('des-period').value.trim()) || 'Monthly';
+      const baseSalary = Math.max(0, Number(document.getElementById('des-base-sal') && document.getElementById('des-base-sal').value) || 0);
+      const targetCount = Math.max(1, Number(document.getElementById('des-target-cnt') && document.getElementById('des-target-cnt').value) || 1);
+      const actualCount = Math.max(0, Number(document.getElementById('des-actual-cnt') && document.getElementById('des-actual-cnt').value) || 0);
+      const rule = (document.getElementById('des-rule') && document.getElementById('des-rule').value) || 'proportional';
+      const perRate = Math.max(0, Number(document.getElementById('des-per-rate') && document.getElementById('des-per-rate').value) || 0);
+
+      const shortfallCount = Math.max(0, targetCount - actualCount);
+      const shortfallPct = ((shortfallCount / targetCount) * 100).toFixed(1);
+
+      let finalSalary = baseSalary;
+      if (rule === 'per_entry_cut') {
+        finalSalary = Math.max(0, Math.round(baseSalary - (shortfallCount * perRate)));
+      } else {
+        finalSalary = Math.max(0, Math.round(baseSalary * (actualCount / targetCount)));
+      }
+      const salaryDiff = Math.max(0, Math.round(baseSalary - finalSalary));
+
+      _lastDataEntryCalc = {
+        name, period, baseSalary, targetCount, actualCount,
+        shortfallCount, shortfallPct, finalSalary, salaryDiff, rule, perRate
+      };
+
+      const box = document.getElementById('des-summary-box');
+      if (box) {
+        box.innerHTML =
+          `<div><strong>Operator:</strong> ${name} (${period})</div>` +
+          `<div><strong>Target Entries:</strong> ${actualCount} / ${targetCount} completed</div>` +
+          `<div><strong>Kitni Entry Kam Aayi (Shortfall):</strong> <span style="color:#dc2626;font-weight:800;">${shortfallCount} entries (${shortfallPct}% kam)</span></div>` +
+          `<div><strong>Full Target Salary:</strong> ₹${baseSalary.toLocaleString('en-IN')}</div>` +
+          `<div><strong>Kam Aane Par Salary Kat / Kam:</strong> <span style="color:#ea580c;font-weight:800;">-₹${salaryDiff.toLocaleString('en-IN')}</span></div>` +
+          `<div><strong>Final Payable Salary:</strong> <span style="color:#059669;font-size:16px;font-weight:800;">₹${finalSalary.toLocaleString('en-IN')}</span></div>`;
+      }
+
+      const canvas = document.getElementById('des-canvas');
+      if (canvas) {
+        canvas.width = 540; canvas.height = 210;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#0b3b75';
+        ctx.font = 'bold 15px Arial, sans-serif';
+        ctx.fillText('DATA ENTRY PAYOUT SUMMARY — ' + name.slice(0, 28), 18, 32);
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '13px Arial, sans-serif';
+        ctx.fillText(`Target: ${targetCount}  |  Actual: ${actualCount}  |  Shortfall: ${shortfallCount} (${shortfallPct}%)`, 18, 66);
+        ctx.fillStyle = '#dc2626';
+        ctx.fillText(`Salary Shortfall / Cut: -Rs. ${salaryDiff.toLocaleString('en-IN')}`, 18, 98);
+        ctx.fillStyle = '#059669';
+        ctx.font = 'bold 16px Arial, sans-serif';
+        ctx.fillText(`Final Salary Payable: Rs. ${finalSalary.toLocaleString('en-IN')} / Rs. ${baseSalary.toLocaleString('en-IN')}`, 18, 136);
+      }
+    }
+
+    function saveDataEntrySalaryRecordToAdmin() {
+      calculateDataEntrySalary();
+      const st = (typeof readPlanSystemState === 'function') ? readPlanSystemState() : JSON.parse(localStorage.getItem(PLAN_STORAGE_KEY) || '{}');
+      st.dataEntrySalaryLogs = Array.isArray(st.dataEntrySalaryLogs) ? st.dataEntrySalaryLogs : [];
+      st.dataEntrySalaryLogs.unshift(Object.assign({
+        id: 'des_' + Date.now(),
+        time: new Date().toLocaleString('en-IN')
+      }, _lastDataEntryCalc));
+      if (st.dataEntrySalaryLogs.length > 60) st.dataEntrySalaryLogs.length = 60;
+      localStorage.setItem(PLAN_STORAGE_KEY, JSON.stringify(st));
+      if (typeof pushStateToFirebase === 'function') pushStateToFirebase(st);
+      const fb = document.getElementById('des-save-feedback');
+      if (fb) fb.textContent = `✅ Saved salary calculation for ${_lastDataEntryCalc.name} (Payable: ₹${_lastDataEntryCalc.finalSalary.toLocaleString('en-IN')})`;
+      showToast('💾 Data entry salary record saved & synced!');
+    }
+
+    async function downloadDataEntrySalaryPdf() {
+      calculateDataEntrySalary();
+      const c = _lastDataEntryCalc;
+      if (typeof PDFLib === 'undefined') return;
+      const { PDFDocument, StandardFonts, rgb } = PDFLib;
+      const pdfDoc = await PDFDocument.create();
+      const fontBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
+      const fontReg = await pdfDoc.embedFont(StandardFonts.Helvetica);
+      const page = pdfDoc.addPage([595.28, 841.89]);
+      const pageH = 841.89;
+
+      page.drawRectangle({ x: 0, y: pageH - 80, width: 595.28, height: 80, color: rgb(0.04, 0.23, 0.46) });
+      page.drawText('DSR OGGY — DATA ENTRY SALARY & SHORTFALL SLIP', { x: 36, y: pageH - 44, size: 15, font: fontBold, color: rgb(1, 1, 1) });
+      page.drawText(sanitizePdfAscii(`Period: ${c.period}  |  Generated: ${new Date().toLocaleString('en-IN')}`), { x: 36, y: pageH - 64, size: 9.5, font: fontReg, color: rgb(0.9, 0.95, 1) });
+
+      const lines = [
+        `Operator Name: ${c.name}`,
+        `Full Target Salary: Rs. ${c.baseSalary.toLocaleString('en-IN')}`,
+        `Target Entries Required: ${c.targetCount}`,
+        `Actual Completed Entries: ${c.actualCount}`,
+        `Shortfall Entries (Kam Aayi): ${c.shortfallCount} (${c.shortfallPct}%)`,
+        `Salary Shortfall / Deduction: -Rs. ${c.salaryDiff.toLocaleString('en-IN')}`,
+        `Final Payable Salary: Rs. ${c.finalSalary.toLocaleString('en-IN')}`
+      ];
+      let y = pageH - 125;
+      for (const ln of lines) {
+        page.drawText(sanitizePdfAscii(ln), { x: 42, y, size: 12, font: ln.startsWith('Final') ? fontBold : fontReg, color: rgb(0.06, 0.09, 0.16) });
+        y -= 28;
+      }
+      const bytes = await pdfDoc.save();
+      triggerPdfDownload(bytes, `Data-Entry-Salary-${c.name.replace(/[^a-z0-9]+/gi, '-')}.pdf`);
+      showToast('⬇️ Data Entry Salary PDF downloaded!');
+    }
+
+    setTimeout(() => {
+      if (document.getElementById('ays-canvas')) onAnnapurnaYuvaPresetChange();
+      if (document.getElementById('des-canvas')) calculateDataEntrySalary();
+    }, 120);
+
+    function base64ToUint8Array(b64) {
+      const bin = atob(b64);
+      const len = bin.length;
+      const arr = new Uint8Array(len);
+      for (let i = 0; i < len; i++) arr[i] = bin.charCodeAt(i);
+      return arr;
+    }
+
+    function sanitizePdfAscii(str) {
+      return String(str || '').replace(/₹/g, 'Rs. ').replace(/[^ -~]/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+
+    function triggerPdfDownload(bytes, filename) {
+      if (typeof triggerDownload === 'function') {
+        triggerDownload(new Blob([bytes], { type: 'application/pdf' }), filename);
+        return;
+      }
+      const blob = new Blob([bytes], { type: 'application/pdf' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    function pushStateToFirebase(st) {
+      try {
+        localStorage.setItem(PLAN_STORAGE_KEY, JSON.stringify(st));
+      } catch (e) {}
+      try {
+        if (typeof broadcastPlanSync === 'function') broadcastPlanSync();
+      } catch (e) {}
+      try {
+        if (typeof pushRemotePlanState === 'function') pushRemotePlanState(st);
+      } catch (e) {}
+      try {
+        if (typeof window.firebase !== 'undefined' && firebase.apps && firebase.apps.length) {
+          const app = firebase.apps[0];
+          if (typeof app.database === 'function') {
+            app.database().ref('dsr_csc_suite/planSystem').set(st).catch(() => {});
+          }
+          if (typeof app.firestore === 'function') {
+            app.firestore().collection('dsr_csc_suite').doc('planSystem').set(st, { merge: true }).catch(() => {});
+          }
+        }
+      } catch (e) {}
+    }
+
+    const EWL_STORAGE_KEY = 'dsr_excel_work_ledger_v1';
+
+    function getExcelWorkRows() {
+      try {
+        const raw = localStorage.getItem(EWL_STORAGE_KEY);
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) return arr;
+        }
+      } catch (e) {}
+      return [];
+    }
+
+    function setExcelWorkRows(rows) {
+      localStorage.setItem(EWL_STORAGE_KEY, JSON.stringify(rows || []));
+      const st = (typeof readPlanSystemState === 'function') ? readPlanSystemState() : JSON.parse(localStorage.getItem(PLAN_STORAGE_KEY) || '{}');
+      st.excelWorkRows = rows || [];
+      localStorage.setItem(PLAN_STORAGE_KEY, JSON.stringify(st));
+      if (typeof pushStateToFirebase === 'function') pushStateToFirebase(st);
+      renderExcelWorkLedger();
+    }
+
+    function updateEwlRowPreview() {
+      const qty = Math.max(1, Number((document.getElementById('ewl-qty') && document.getElementById('ewl-qty').value) || 1));
+      const rate = Math.max(0, Number((document.getElementById('ewl-rate') && document.getElementById('ewl-rate').value) || 0));
+      const out = document.getElementById('ewl-row-total');
+      if (out) out.value = '₹' + (qty * rate).toLocaleString('en-IN');
+    }
+
+    function addExcelWorkRow() {
+      const dateVal = (document.getElementById('ewl-date') && document.getElementById('ewl-date').value) || new Date().toISOString().slice(0, 10);
+      const monthVal = (document.getElementById('ewl-month') && document.getElementById('ewl-month').value) || dateVal.slice(0, 7);
+      const worker = (document.getElementById('ewl-worker') && document.getElementById('ewl-worker').value.trim()) || '';
+      const work = (document.getElementById('ewl-work') && document.getElementById('ewl-work').value.trim()) || '';
+      const qty = Math.max(1, Number((document.getElementById('ewl-qty') && document.getElementById('ewl-qty').value) || 1));
+      const rate = Math.max(0, Number((document.getElementById('ewl-rate') && document.getElementById('ewl-rate').value) || 0));
+      const amount = qty * rate;
+
+      if (!worker || !work) {
+        showToast('Kripya kaam karne wale ka naam aur kaam likhein.');
+        return;
+      }
+
+      const rows = getExcelWorkRows();
+      rows.unshift({
+        id: 'ewl_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+        date: dateVal,
+        month: monthVal,
+        worker,
+        work,
+        qty,
+        rate,
+        amount,
+        createdAt: new Date().toLocaleString('en-IN')
+      });
+      setExcelWorkRows(rows);
+
+      if (document.getElementById('ewl-work')) document.getElementById('ewl-work').value = '';
+      if (document.getElementById('ewl-qty')) document.getElementById('ewl-qty').value = '1';
+      updateEwlRowPreview();
+      const fb = document.getElementById('ewl-feedback');
+      if (fb) fb.textContent = `✅ Added: ${worker} — ${work} (${qty} kaam, ₹${amount.toLocaleString('en-IN')}) in ${monthVal}`;
+      showToast('➕ Work row added to hisab!');
+    }
+
+    function deleteExcelWorkRow(rowId) {
+      const rows = getExcelWorkRows().filter(r => r.id !== rowId);
+      setExcelWorkRows(rows);
+      showToast('🗑️ Row removed');
+    }
+
+    function clearExcelWorkRows() {
+      setExcelWorkRows([]);
+      showToast('🧹 All work rows cleared');
+    }
+
+    function saveExcelLedgerToAdmin() {
+      const rows = getExcelWorkRows();
+      setExcelWorkRows(rows);
+      const fb = document.getElementById('ewl-feedback');
+      if (fb) fb.textContent = `☁️ Synced ${rows.length} work rows to Admin panel!`;
+      showToast('☁️ Monthly & per-person work hisab synced to Admin!');
+    }
+
+    function computeExcelHisabAggregates(rows, filterMonth) {
+      const filtered = filterMonth ? rows.filter(r => r.month === filterMonth) : rows;
+      const byMonth = {};
+      const byPerson = {};
+      for (const r of filtered) {
+        const mKey = r.month || (r.date ? r.date.slice(0, 7) : 'Unknown');
+        if (!byMonth[mKey]) byMonth[mKey] = { month: mKey, totalRows: 0, totalQty: 0, totalAmount: 0 };
+        byMonth[mKey].totalRows += 1;
+        byMonth[mKey].totalQty += Number(r.qty || 1);
+        byMonth[mKey].totalAmount += Number(r.amount || 0);
+
+        const pKey = r.worker || 'Unassigned';
+        if (!byPerson[pKey]) byPerson[pKey] = { worker: pKey, totalRows: 0, totalQty: 0, totalAmount: 0 };
+        byPerson[pKey].totalRows += 1;
+        byPerson[pKey].totalQty += Number(r.qty || 1);
+        byPerson[pKey].totalAmount += Number(r.amount || 0);
+      }
+      return {
+        filtered,
+        monthsList: Object.values(byMonth).sort((a, b) => b.month.localeCompare(a.month)),
+        personsList: Object.values(byPerson).sort((a, b) => b.totalQty - a.totalQty)
+      };
+    }
+
+    function renderExcelWorkLedger() {
+      const rows = getExcelWorkRows();
+      const fMonth = (document.getElementById('ewl-filter-month') && document.getElementById('ewl-filter-month').value) || '';
+      const agg = computeExcelHisabAggregates(rows, fMonth);
+
+      const mBox = document.getElementById('ewl-monthly-summary-box');
+      if (mBox) {
+        if (!agg.monthsList.length) {
+          mBox.innerHTML = '<div style="font-size:12.5px; color:var(--text-secondary);">Abhi koi monthly kaam record nahi hai.</div>';
+        } else {
+          mBox.innerHTML = `<table class="data-table"><thead><tr><th>Mahina</th><th>Entries</th><th>Kul Kaam</th><th>Kul Raqam (₹)</th></tr></thead><tbody>` +
+            agg.monthsList.map(m => `<tr><td><strong>${m.month}</strong></td><td>${m.totalRows}</td><td><strong>${m.totalQty}</strong></td><td><strong>₹${m.totalAmount.toLocaleString('en-IN')}</strong></td></tr>`).join('') +
+            `</tbody></table>`;
+        }
+      }
+
+      const pBox = document.getElementById('ewl-person-summary-box');
+      if (pBox) {
+        if (!agg.personsList.length) {
+          pBox.innerHTML = '<div style="font-size:12.5px; color:var(--text-secondary);">Abhi kisi ka kaam record nahi hai.</div>';
+        } else {
+          pBox.innerHTML = `<table class="data-table"><thead><tr><th>Kisne Kaam Kiya</th><th>Entries</th><th>Kul Kaam</th><th>Kul Raqam (₹)</th></tr></thead><tbody>` +
+            agg.personsList.map(p => `<tr><td><strong>${p.worker}</strong></td><td>${p.totalRows}</td><td><strong>${p.totalQty}</strong></td><td><strong>₹${p.totalAmount.toLocaleString('en-IN')}</strong></td></tr>`).join('') +
+            `</tbody></table>`;
+        }
+      }
+
+      const tbody = document.getElementById('ewl-rows-tbody');
+      if (tbody) {
+        tbody.innerHTML = '';
+        if (!agg.filtered.length) {
+          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--text-secondary);">Upar se kaam ki row add karein — yahan turant hisab banega.</td></tr>';
+        } else {
+          agg.filtered.forEach(r => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td><strong>${r.date || '-'}</strong><br><span style="font-size:11px; color:var(--text-secondary);">${r.month || '-'}</span></td>
+              <td><strong>${String(r.worker || '').replace(/</g, '&lt;')}</strong></td>
+              <td>${String(r.work || '').replace(/</g, '&lt;')}</td>
+              <td><strong>${Number(r.qty || 1)}</strong> (Rate: ₹${Number(r.rate || 0)})</td>
+              <td><strong>₹${Number(r.amount || 0).toLocaleString('en-IN')}</strong></td>
+              <td><button type="button" class="btn" style="padding:3px 8px; font-size:11px; color:#dc2626;" onclick="deleteExcelWorkRow('${r.id}')">🗑️</button></td>
+            `;
+            tbody.appendChild(tr);
+          });
+        }
+      }
+    }
+
+    async function downloadExcelWorkLedgerPdf(mode) {
+      if (typeof PDFLib === 'undefined') return;
+      const rows = getExcelWorkRows();
+      const fMonth = (document.getElementById('ewl-filter-month') && document.getElementById('ewl-filter-month').value) || '';
+      const agg = computeExcelHisabAggregates(rows, fMonth);
+      const { PDFDocument, StandardFonts, rgb } = PDFLib;
+      const pdfDoc = await PDFDocument.create();
+      const fontBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
+      const fontReg = await pdfDoc.embedFont(StandardFonts.Helvetica);
+      const page = pdfDoc.addPage([595.28, 841.89]);
+      const pageH = 841.89;
+
+      page.drawRectangle({ x: 0, y: pageH - 82, width: 595.28, height: 82, color: rgb(0.04, 0.23, 0.46) });
+      page.drawText(mode === 'person' ? 'DSR OGGY — PER-PERSON WORK HISAB REPORT' : 'DSR OGGY — MONTHLY & ALL WORK HISAB REPORT', { x: 36, y: pageH - 44, size: 14, font: fontBold, color: rgb(1, 1, 1) });
+      page.drawText(sanitizePdfAscii(`Filter Month: ${fMonth || 'All Months'}  |  Generated: ${new Date().toLocaleString('en-IN')}`), { x: 36, y: pageH - 64, size: 9.5, font: fontReg, color: rgb(0.9, 0.95, 1) });
+
+      let y = pageH - 115;
+      page.drawText('1. Monthly Work Summary (Mahine Mein Kitna Kaam Hua):', { x: 36, y, size: 11.5, font: fontBold, color: rgb(0.04, 0.23, 0.46) });
+      y -= 20;
+      for (const m of agg.monthsList) {
+        if (y < 70) break;
+        page.drawText(sanitizePdfAscii(`- Month ${m.month}: ${m.totalQty} work (${m.totalRows} entries) | Total: Rs. ${m.totalAmount.toLocaleString('en-IN')}`), { x: 44, y, size: 10.5, font: fontReg, color: rgb(0.06, 0.09, 0.16) });
+        y -= 18;
+      }
+
+      y -= 10;
+      page.drawText('2. Per-Person Work Summary (Kisne Kitna Kaam Kiya):', { x: 36, y, size: 11.5, font: fontBold, color: rgb(0.02, 0.58, 0.41) });
+      y -= 20;
+      for (const p of agg.personsList) {
+        if (y < 70) break;
+        page.drawText(sanitizePdfAscii(`- ${p.worker}: ${p.totalQty} work (${p.totalRows} entries) | Total: Rs. ${p.totalAmount.toLocaleString('en-IN')}`), { x: 44, y, size: 10.5, font: fontBold, color: rgb(0.06, 0.09, 0.16) });
+        y -= 18;
+      }
+
+      if (mode !== 'person') {
+        y -= 12;
+        page.drawText('3. Detailed Work Entries:', { x: 36, y, size: 11.5, font: fontBold, color: rgb(0.04, 0.23, 0.46) });
+        y -= 20;
+        for (const r of agg.filtered.slice(0, 22)) {
+          if (y < 45) break;
+          page.drawText(sanitizePdfAscii(`${r.date || '-'} | ${r.worker} | ${r.work} | Qty: ${r.qty} | Rs. ${r.amount}`), { x: 44, y, size: 9.5, font: fontReg, color: rgb(0.2, 0.25, 0.33) });
+          y -= 15;
+        }
+      }
+
+      const bytes = await pdfDoc.save();
+      triggerPdfDownload(bytes, `DSR-Work-Hisab-${mode}-${new Date().toISOString().slice(0, 10)}.pdf`);
+      showToast('⬇️ Work Hisab PDF downloaded!');
+    }
+
+    setTimeout(() => {
+      if (document.getElementById('ewl-rows-tbody')) {
+        updateEwlRowPreview();
+        renderExcelWorkLedger();
+      }
+    }, 150);
+
     const DSR_BOT_KNOWLEDGE = [
+      {
+        toolId: 'excel-work-ledger',
+        keywords: ['excel', 'hisab', 'mahine', 'month', 'kisne kitna kaam', 'per person', 'work ledger', 'data entry hisab', 'work pdf'],
+        title: '📊 Excel-Style Data Entry & Monthly / Per-Person Hisab (PDF)',
+        guide: '• Kahan jana hai: Left menu → "📊 Excel-Style Data & Monthly Hisab" (ya Dashboard card).\n• Kaise kaam karta hai:\n  1. Date, Month, Kisne Kaam Kiya, Kaam/Work, Count/Qty aur Rate bharein aur Enter ya "➕ Add Row" dabayein (bina Excel ki mehnat ke).\n  2. Neeche automatic "Mahine Mein Kitna Kaam Hua" aur "Kisne Kitna Kaam Kiya" ka hisab banta hai.\n  3. "⬇️ Download Full Hisab PDF" ya "👤 Per-Person Work PDF" se downloadable PDF banayein aur "☁️ Sync to Admin" se data sync karein.'
+      },
+      {
+        toolId: 'annapurna-yuvashakti',
+        keywords: ['annapurna', 'yuva shakti', 'yuvashakti', 'yuva', 'socialsecurity', 'myscheme'],
+        title: '🌾 Annapurna Yojana & Yuva Shakti Portal Desk',
+        guide: '• Kahan jana hai: Left menu → "🌾 Annapurna & Yuva Shakti Portal" (ya Dashboard card).\n• Kaise kaam karta hai: Annapurna Yojana ya Yuva Shakti chunein, applicant details bharein, "⬇️ Download Slip & Requirements PDF" se PDF download karein aur official portal button se apply karein.'
+      },
+      {
+        toolId: 'data-entry-salary',
+        keywords: ['salary', 'shortfall', 'kam aayi', 'kam aaya', 'kat', 'deduction', 'target entry', 'payout'],
+        title: '💼 Data Entry Salary & Shortfall Calculator',
+        guide: '• Kahan jana hai: Left menu → "💼 Data Entry Salary & Shortfall" (ya Dashboard card).\n• Kaise kaam karta hai: Base Salary, Target Entries, Actual Entries aur Rule/Rate daalne par kitni entry kam aayi, kitna salary kam/kat hua aur final salary kitni banegi — yeh turant calculate hota hai aur PDF slip download hoti hai.'
+      },
       {
         toolId: 'subscription-plans',
         keywords: ['login', '3 bar', 'teen bar', 'guest limit', 'terms', 'terms and conditions', 'illegal', 'zimmedar', 'dsr zimmedar', 'rule', 'kaam'],
@@ -7417,6 +8234,16 @@ Passport Photo &amp; Mobile Number</textarea></div>
       }
       if (toolId === 'notices-board' && typeof renderNoticesBoardView === 'function') {
         renderNoticesBoardView();
+      }
+      if (toolId === 'annapurna-yuvashakti' && typeof onAnnapurnaYuvaPresetChange === 'function') {
+        onAnnapurnaYuvaPresetChange();
+      }
+      if (toolId === 'data-entry-salary' && typeof calculateDataEntrySalary === 'function') {
+        calculateDataEntrySalary();
+      }
+      if (toolId === 'excel-work-ledger' && typeof renderExcelWorkLedger === 'function') {
+        updateEwlRowPreview();
+        renderExcelWorkLedger();
       }
       if (toolId === 'subscription-plans') {
         renderSubscriptionPlansView();

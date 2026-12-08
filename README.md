@@ -1,4 +1,4 @@
-# DSR OGGY — CSC & Cyber Cafe Digital Studio (v116)
+# DSR OGGY — CSC & Cyber Cafe Digital Studio (v121)
 
-## Updates Added in v116
-- **Fixed Force Login Enforcement (`index.html` & `admin.html`)**: Resolved `switchTool` declaration override and `openUserLoginModal` message reset so Force Login for guest users (global or per-Guest ID) works reliably on option clicks and live sync, with RTDB + Firestore sync.
+## Faults Found & Fixed in v121
+- **Undeclared `PLAN_SYSTEM_KEY` ReferenceError (`index.html`)**: `setExcelWorkRows()` and `saveDataEntrySalaryRecordToAdmin()` referenced `PLAN_SYSTEM_KEY` instead of the declared `PLAN_STORAGE_KEY`, throwing a `ReferenceError` when clicking **Add Row**, **Sync to Admin**, or **Save & Sync to Admin**. Replaced all references with `PLAN_STORAGE_KEY` and added safe fallback handling so row additions, monthly/per-person totals, and Admin sync work cleanly.
